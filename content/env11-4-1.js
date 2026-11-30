@@ -16,10 +16,11 @@ window.LESSONS["env11-4-1"] = {
 
   note: "قاعدة الدرس: نصنّف الكائنات في تسلسل هرمي من ثمانية مستويات (من النطاق إلى النوع)، ونسمّي كل نوع باسم لاتيني ثنائي (الجنس ثم النوع)، ونستعين بمفتاح التشعيب الثنائي لتحديد النوع، ونسجّل سماته برسم بيولوجي بخطوط واضحة بلا تظليل.",
 
-  slides: "slides/env11-4-1.html",
+  slides: "slides/env11-4-1a.html",
 
   explain: `
-  <section class="sec" id="s-deck"><h2>عرض الدرس</h2><div data-widget="slides"></div></section>
+  <section class="sec" id="s-deck"><h2>عرض الدرس: التسلسل الهرمي والتسمية الثنائية</h2><div data-widget="slides"></div></section>
+  <section class="sec" id="s-deck2"><h2>عرض الجزء الثاني: مفتاح التشعيب والرسم البيولوجي</h2><div data-widget="slides" data-src="slides/env11-4-1b.html"></div></section>
 
   <section class="sec" id="s-why">
     <h2>لماذا نصنّف الكائنات الحية البحرية؟</h2>
