@@ -360,3 +360,72 @@ function marineSnow(){let s=3;const r=()=>(s=(s*9301+49297)%233280)/233280;const
 
 return {REL,symb,oceanZones,vent,pyramid,energyFate,nutCycle,upwelling,PROC,replenish,marineSnow};
 })());
+
+/* ===== رسومات الوحدة الرابعة: التصنيف (تُضاف إلى window.ENVART) ===== */
+Object.assign(window.ENVART,(function(){
+const K="#16302B",LEAF="#3F8A5E",RED="#C8473A";
+const T=(x,y,t,fs=22,c=K,ex="")=>`<text x="${x}" y="${y}" font-family="Baloo Bhaijaan 2, Tahoma, sans-serif" font-weight="700" font-size="${fs}" fill="${c}" text-anchor="middle" ${ex}>${t}</text>`;
+const svg=(w,h,lab,body)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto" role="img" aria-label="${lab}">${body}</svg>`;
+
+/* 1) الشكل 4-1: التسلسل الهرمي التصنيفي للقرش الأزرق Prionace glauca */
+const TX=[["النطاق","Domain","حقيقية النوى","#6A5ACD"],["المملكة","Kingdom","الحيوانية","#2E7DB5"],["الشعبة","Phylum","الحبليات","#1f9aa8"],["الطائفة","Class","الغضروفية","#3F8A5E"],["الرتبة","Order","قرشيات الشكل","#7FA03C"],["العائلة","Family","القروشية","#C99512"],["الجنس","Genus","Prionace","#D9822B"],["النوع","Species","glauca","#C8473A"]];
+function taxLadder(o={}){const hl=o.hl,W=900,rowH=50,top=14,H=top*2+rowH*8+34;
+ let b=`<rect width="${W}" height="${H}" rx="22" fill="#F6FBF9"/>`;
+ TX.forEach((r,i)=>{const w=520-i*54,x=610-w/2,y=top+i*rowH+10,on=hl==null||hl===i,it=/^[A-Za-z]/.test(r[2]);
+  b+=`<g class="txr" data-i="${i}" style="opacity:${on?1:.35}"><rect x="${x}" y="${y}" width="${w}" height="${rowH-8}" rx="14" fill="${r[3]}"/>${T(610,y+29,`${r[0]} • ${r[1]}`,w>300?22:19,"#fff")}
+  <rect x="40" y="${y}" width="230" height="${rowH-8}" rx="14" fill="#fff" stroke="${r[3]}" stroke-width="3"/>${T(155,y+29,r[2],22,r[3],it?'font-style="italic" direction="ltr"':"")}<path d="M270 ${y+21}H${x}" stroke="${r[3]}" stroke-width="3" stroke-dasharray="3 6"/></g>`});
+ b+=T(450,H-12,"من المجموعة الأكبر إلى الأصغر: تصغر المجموعات تدريجيًا ولا تتداخل",19,"#2D6B47");
+ return svg(W,H,"التسلسل الهرمي التصنيفي للقرش الأزرق: النطاق حقيقية النوى، المملكة الحيوانية، الشعبة الحبليات، الطائفة الغضروفية، الرتبة قرشيات الشكل، العائلة القروشية، الجنس Prionace، النوع glauca",b)}
+
+/* 2) كتابة الاسم الثنائي */
+function binomial(o={}){const hand=!!o.hand;
+ const w=(x,t,c)=>`<text x="${x}" y="140" font-size="62" font-style="italic" direction="ltr" fill="${c}" text-anchor="middle" font-family="Georgia,serif" font-weight="700">${t}</text>`;
+ const ul=hand?`<path d="M120 154H420" stroke="#D9822B" stroke-width="5"/><path d="M490 154H800" stroke="#C8473A" stroke-width="5"/>`:"";
+ return svg(900,320,"الاسم الثنائي لبطريق جالاباجوس Spheniscus mendiculus: الجنس بحرف كبير والنوع بحرف صغير، ويُكتب بخط مائل عند الطباعة، وبخط تحت كل كلمة عند الكتابة اليدوية",
+ `<rect width="900" height="320" rx="22" fill="#F6FBF9"/>${w(270,"Spheniscus","#D9822B")}${w(645,"mendiculus","#C8473A")}${ul}
+ <rect x="120" y="186" width="300" height="50" rx="14" fill="#D9822B"/>${T(270,220,"الجنس: يبدأ بحرف كبير",23,"#fff")}
+ <rect x="490" y="186" width="310" height="50" rx="14" fill="#C8473A"/>${T(645,220,"النوع: يبدأ بحرف صغير",23,"#fff")}
+ ${T(450,46,"بطريق جالاباجوس",26,K)}${T(450,268,hand?"كتابة يدوية: خط تحت كل كلمة":"عند الطباعة: خط مائل",23,"#2D6B47")}
+ ${T(450,300,"الاسم الثنائي = الجنس + النوع (باللاتينية)",18,"#6B5B45")}`)}
+
+/* 3) مفتاح تشعيب ثنائي لأنواع القرش (نشاط 1-4) على شكل مخطط تدفق */
+function dichKey(o={}){const W=1130,H=480;
+ const Q=[[500,40,"شكل الجسم يشبه الطائرة الورقية؟"],[260,140,"زوائد تشبه القرن على الخطم؟"],[680,140,"ستة شقوق خيشومية؟"],[680,240,"أشواك على الزعنفة الظهرية؟"],[680,340,"نقطة طويلة في نهاية الخطم؟"]];
+ const R=[[130,250,"شيطان البحر","Cephalopterus manta"],[390,250,"الشفنين البحري","Dasyatis pastinaca"],[1000,140,"القرش الأفطس سداسي الخياشيم","Hexanchus griseus"],[1000,240,"قرش القرن","Heterodontus francisci"],[1000,340,"القرش العفريت","Mitsukurina owstoni"],[680,430,"قرش المطرقة","Sphyrna zygaena"]];
+ const L=(a,b,c,d,col)=>`<path d="M${a} ${b}L${c} ${d}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ let b=`<rect width="${W}" height="${H}" rx="22" fill="#F6FBF9"/>`;
+ b+=L(500,64,260,116,LEAF)+L(500,64,680,116,RED)+T(360,78,"نعم",17,LEAF)+T(610,78,"لا",17,RED);
+ b+=L(260,164,130,220,LEAF)+L(260,164,390,220,RED)+T(176,186,"نعم",17,LEAF)+T(340,186,"لا",17,RED);
+ b+=L(830,140,880,140,LEAF)+L(830,240,880,240,LEAF)+L(830,340,880,340,LEAF)+T(855,128,"نعم",17,LEAF)+T(855,228,"نعم",17,LEAF)+T(855,328,"نعم",17,LEAF);
+ b+=L(680,164,680,216,RED)+L(680,264,680,316,RED)+L(680,364,680,400,RED)+T(700,194,"لا",17,RED)+T(700,294,"لا",17,RED)+T(700,388,"لا",17,RED);
+ Q.forEach(a=>b+=`<rect x="${a[0]-150}" y="${a[1]-24}" width="300" height="48" rx="24" fill="#1b5c86"/>${T(a[0],a[1]+7,a[2],19,"#fff")}`);
+ R.forEach(a=>b+=`<rect x="${a[0]-(a[0]>900?120:98)}" y="${a[1]-30}" width="${a[0]>900?240:196}" height="60" rx="14" fill="#fff" stroke="#3F8A5E" stroke-width="3"/>${T(a[0],a[1]-4,a[2],a[2].length>16?16:18,"#2D6B47")}<text x="${a[0]}" y="${a[1]+20}" font-size="14" font-style="italic" direction="ltr" fill="#6B5B45" text-anchor="middle" font-family="Georgia,serif">${a[3]}</text>`);
+ return svg(W,H,"مفتاح تشعيب ثنائي لتحديد ستة أنواع من القرش بأسئلة نعم ولا: شكل الجسم، الزوائد على الخطم، عدد الشقوق الخيشومية، أشواك الزعنفة الظهرية، نهاية الخطم",b)}
+
+/* 4) الرسم البيولوجي لسمكة شائكة الظهر (الصورة 2-4) */
+function stickle(x,y,bad){const c=bad?"#8d8d8d":"#16302B";const sh=bad?`<path d="M${x-120} ${y}C${x-60} ${y-40} ${x+90} ${y-34} ${x+150} ${y}C${x+90} ${y+36} ${x-60} ${y+44} ${x-120} ${y}z" fill="#99a" opacity=".55"/>`:"";
+ return `${sh}<path d="M${x-120} ${y}C${x-70} ${y-46} ${x+80} ${y-40} ${x+150} ${y-4}L${x+215} ${y-40}V${y+40}L${x+150} ${y+4}C${x+80} ${y+40} ${x-70} ${y+46} ${x-120} ${y}z" fill="${bad?"#c5d6a1":"none"}" stroke="${c}" stroke-width="3.2" stroke-linejoin="round"/>
+ <path d="M${x-40} ${y-38}L${x-48} ${y-70}L${x-18} ${y-40}L${x-12} ${y-72}L${x+14} ${y-40}L${x+24} ${y-66}L${x+44} ${y-34}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M${x+60} ${y-34}C${x+80} ${y-62} ${x+110} ${y-58} ${x+120} ${y-24}" fill="none" stroke="${c}" stroke-width="3"/>
+ <path d="M${x+60} ${y+34}C${x+82} ${y+60} ${x+104} ${y+56} ${x+116} ${y+22}" fill="none" stroke="${c}" stroke-width="3"/>
+ <path d="M${x-26} ${y+10}C${x-8} ${y+26} ${x+18} ${y+22} ${x+30} ${y+8}C${x+14} ${y} ${x-10} ${y} ${x-26} ${y+10}z" fill="none" stroke="${c}" stroke-width="3"/>
+ <path d="M${x-70} ${y-14}C${x-56} ${y+6} ${x-60} ${y+22} ${x-72} ${y+30}" fill="none" stroke="${c}" stroke-width="3"/>
+ <path d="M${x-52} ${y-4}C${x+20} ${y+4} ${x+100} ${y+2} ${x+148} ${y}" fill="none" stroke="${c}" stroke-width="2.4" stroke-dasharray="${bad?"2 5":"0"}"/>
+ <circle cx="${x-92}" cy="${y-10}" r="9" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${x-92}" cy="${y-10}" r="3" fill="${c}"/>`}
+function bioDraw(o={}){const bad=!!o.bad,cx=450,cy=262,s=1.25,x=cx-35,y=cy;
+ const m=(px,py)=>[Math.round(cx+(px-cx)*s),Math.round(cy+(py-cy)*s)];
+ const P=(a,b)=>m(x+a,y+b);
+ const GL=[["الأشواك الظهرية",P(-12,-72),"L"],["العين",P(-92,-19),"L"],["الفم",P(-118,2),"L"],["الغطاء الخيشومي",P(-66,22),"L"],["الزعنفة الظهرية",P(95,-56),"R"],["الزعنفة الذيلية",P(215,-22),"R"],["الخط الجانبي",P(80,3),"R"],["الزعنفة الصدرية",P(10,22),"R"],["الزعنفة الشرجية",P(88,46),"R"]];
+ const BL=[["زعنفة ظهرية",P(20,-40),"L",110],["عين",P(-92,-10),"L",170],["فم",P(-118,2),"L",330],["زعنفة ذيلية",P(150,30),"R",350]];
+ const L=bad?BL:GL;
+ let b=`<rect width="900" height="460" rx="22" fill="${bad?"#FBF1EE":"#F6FBF9"}" stroke="${bad?RED:"#3F8A5E"}" stroke-width="3"/>`;
+ b+=T(450,36,bad?"رسم غير جيد: تظليل وألوان وخطوط مسميات متعرجة":"رسم بيولوجي جيد: خطوط متصلة وبلا تظليل ومسميات أفقية",22,bad?RED:"#2D6B47");
+ b+=`<g transform="translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})">${stickle(x,y,bad)}</g>`;
+ L.forEach(a=>{const left=a[2]==="L",lx=left?120:780,ex=left?lx+88:lx-88,[px,py]=a[1],ty=a[3]||py;
+  b+=bad?`<path d="M${ex} ${ty}Q${(ex+px)/2} ${ty+70} ${px} ${py}" stroke="${RED}" stroke-width="2.6" fill="none"/>`:`<path d="M${ex} ${ty}H${px}" stroke="#16302B" stroke-width="2.2" fill="none"/><circle cx="${px}" cy="${ty}" r="3" fill="#16302B"/>`;
+  b+=T(lx,ty+7,a[0],19,K)});
+ b+=T(450,446,bad?"لا تظلّلي ولا تلوّني، وارسمي خطوط المسميات أفقية مستقيمة بالمسطرة":"سمكة شائكة الظهر: لا تظهر الزعنفة الحوضية في الصورة فلا تُرسم",18,"#6B5B45");
+ return svg(900,460,bad?"رسم بيولوجي غير جيد لسمكة شائكة الظهر بتظليل وألوان وخطوط مسميات متعرجة":"رسم بيولوجي جيد لسمكة شائكة الظهر بخطوط متصلة ومسميات أفقية: الأشواك الظهرية والزعنفة الظهرية والعين والفم والغطاء الخيشومي والخط الجانبي والزعنفة الصدرية والشرجية والذيلية",b)}
+
+return {TX,taxLadder,binomial,dichKey,bioDraw};
+})());
