@@ -19,8 +19,7 @@ window.LESSONS["env11-4-1"] = {
   slides: "slides/env11-4-1a.html",
 
   explain: `
-  <section class="sec" id="s-deck"><h2>عرض الدرس: التسلسل الهرمي والتسمية الثنائية</h2><div data-widget="slides"></div></section>
-  <section class="sec" id="s-deck2"><h2>عرض الجزء الثاني: مفتاح التشعيب والرسم البيولوجي</h2><div data-widget="slides" data-src="slides/env11-4-1b.html"></div></section>
+  <section class="sec" id="s-deck"><h2>عرض الدرس: التسلسل الهرمي والتسمية الثنائية ومفتاح التشعيب والرسم البيولوجي</h2><div data-widget="slides"></div></section>
 
   <section class="sec" id="s-why">
     <h2>لماذا نصنّف الكائنات الحية البحرية؟</h2>
