@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حسابات تتضمن حجوم الغازات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@400;500;600;700&family=Readex+Pro:wght@500;700&display=swap">
+<style>
+:root{
+  --paper:#f2f6f7;--card:#ffffff;--ink:#0c1a2e;--navy:#14305c;--navy-2:#24467d;
+  --teal:#0b7f80;--teal-soft:#d9efee;--gold:#b98a1f;--gold-soft:#f6ebcc;--line:#c9d6de;--muted:#46586b;
+  --ok:#1b6e44;--ok-soft:#dcf0e3;--warn:#9a4a12;--warn-soft:#fbe7d6;--pink:#c2185b;
+  --ruqaa:"Baloo Bhaijaan 2","Traditional Arabic","Tahoma",serif;
+  --display:"Lalezar","Baloo Bhaijaan 2","Tahoma",sans-serif;
+  --num:"Readex Pro","Segoe UI","Tahoma",sans-serif;
+  --fs:1;color-scheme:light;
+}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);overflow:hidden;font-family:var(--ruqaa)}
+[hidden]{display:none!important}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+#stage{width:1920px;height:1080px;flex:none;position:relative;transform-origin:center center;background:var(--paper);display:flex;flex-direction:column;direction:rtl;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+button{font-family:var(--ruqaa);cursor:pointer;color:inherit}
+button:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
+.n{font-family:var(--num);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:.5px}
+.eq{font-family:var(--num);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+sub{font-size:.62em;vertical-align:-.25em}
+/* top bar */
+#top{height:96px;flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:0 28px}
+#brand{font-family:var(--display);font-size:44px;white-space:nowrap}
+#brand b{color:#f2cf73;font-weight:400}
+#where{flex:1;min-width:0;font-size:32px;color:#d8e4f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{background:#ffffff1a;border:2px solid #ffffff55;color:#fff;border-radius:14px;font-size:28px;padding:8px 18px;min-height:64px;white-space:nowrap}
+.tb:hover{background:#ffffff2e}
+.tb[aria-pressed="true"]{background:#f2cf73;color:var(--navy);border-color:#f2cf73}
+/* phase strip */
+#phases{height:56px;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card);border-bottom:2px solid var(--line);font-size:28px}
+.ph{padding:4px 20px;border-radius:999px;color:var(--muted);border:2px solid transparent;white-space:nowrap}
+.ph.on{background:var(--teal);color:#fff}
+.ph.done{color:var(--teal);border-color:var(--teal-soft)}
+.ph .tm{font-family:var(--num);font-size:20px;opacity:.8;margin-inline-start:6px}
+.arrow{color:var(--line);font-size:26px}
+#screen{flex:1;min-height:0;overflow:hidden;padding:24px 48px;box-sizing:border-box;font-size:calc(40px*var(--fs));line-height:1.5}
+/* teams */
+#teams{flex:none;display:flex;align-items:center;gap:12px;padding:10px 28px;background:var(--gold-soft);border-top:2px solid #e3cf98}
+.team{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid #e3cf98;border-radius:16px;padding:6px 10px}
+.team .tn{flex:1;min-width:0;font-size:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .ts{font-family:var(--num);font-weight:700;font-size:38px;color:var(--navy);min-width:52px;text-align:center}
+.team button{width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-family:var(--num);font-size:30px;font-weight:700}
+.team button.plus{background:var(--teal);color:#fff;border-color:var(--teal)}
+#timer{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:16px;padding:6px 12px}
+#timer .tv{font-family:var(--num);font-weight:700;font-size:40px;min-width:110px;text-align:center}
+#timer.end .tv{color:#f2cf73}
+#timer button{font-size:24px;border-radius:10px;border:2px solid #ffffff66;background:#ffffff1a;color:#fff;padding:4px 12px;min-height:50px}
+/* bottom */
+#bottom{height:116px;flex:none;display:flex;align-items:center;gap:16px;padding:0 28px;background:var(--card);border-top:3px solid var(--navy)}
+.cb{font-size:34px;min-height:84px;padding:6px 26px;border-radius:18px;border:3px solid var(--navy);background:var(--card);color:var(--navy);white-space:nowrap}
+.cb.primary{background:var(--navy);color:#fff}
+.cb.reveal{background:var(--teal);border-color:var(--teal);color:#fff}
+.cb.hint{border-color:var(--gold);color:#7a5a0f;background:var(--gold-soft)}
+.cb:disabled{opacity:.35;cursor:default}
+#prog{flex:1;text-align:center;font-size:30px;color:var(--muted)}
+/* overlays */
+.ov{position:absolute;inset:0;background:#0c1a2ecc;display:flex;align-items:center;justify-content:center;z-index:20}
+.panel{background:var(--card);border-radius:28px;padding:36px 44px;width:1300px;max-height:900px;overflow:auto;font-size:36px;box-sizing:border-box}
+.panel h2{margin:0 0 18px;font-size:56px;color:var(--navy);font-family:var(--display);font-weight:400}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.menu-item{display:flex;align-items:center;gap:18px;text-align:right;font-size:34px;padding:14px 22px;border-radius:18px;border:3px solid var(--line);background:var(--paper);min-height:90px}
+.menu-item .k{font-family:var(--num);font-weight:700;background:var(--navy);color:#fff;border-radius:12px;min-width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.menu-item .tm{font-family:var(--num);font-weight:700;color:var(--teal);font-size:28px;margin-inline-start:auto}
+.menu-item.cur{border-color:var(--gold);background:var(--gold-soft)}
+.set-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 0;border-bottom:2px solid var(--line)}
+.set-row label{min-width:300px}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{font-size:30px;padding:6px 22px;border-radius:14px;border:3px solid var(--line);background:var(--paper);min-height:64px}
+.seg button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.names input{font-family:var(--ruqaa);font-size:28px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);min-width:0}
+/* content */
+h1.t{font-family:var(--display);font-weight:400;font-size:calc(62px*var(--fs));line-height:1.2;color:var(--navy);margin:0 0 14px}
+h1.t small{font-family:var(--ruqaa);font-size:.5em;color:var(--teal);font-weight:700;margin-inline-start:14px}
+.ask{background:var(--navy);color:#fff;border-radius:22px;padding:14px 28px;font-size:calc(38px*var(--fs))}
+.card2{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 24px}
+.memo{background:var(--gold-soft);border:3px dashed var(--gold);border-radius:20px;padding:12px 26px}
+.memo .lab{font-size:calc(26px*var(--fs));color:#7a5a0f}
+.rule{background:var(--teal-soft);border-radius:20px;padding:12px 26px;font-size:calc(38px*var(--fs));color:var(--navy);font-weight:700;text-align:center}
+.fb{border-radius:16px;padding:10px 22px;font-size:calc(34px*var(--fs))}
+.fb.ok{background:var(--ok-soft);color:var(--ok);border:3px solid var(--ok)}
+.fb.hintbox{background:var(--gold-soft);color:#6b4f0d;border:3px solid var(--gold);margin-top:12px}
+.r{transition:opacity .25s}
+.r.hide{visibility:hidden;opacity:0}
+.opts{display:grid;gap:18px}
+.opts.c3{grid-template-columns:1fr 1fr 1fr}
+.opt{font-size:calc(40px*var(--fs));min-height:96px;padding:10px 26px;border-radius:20px;border:3px solid var(--navy-2);background:var(--card);text-align:center}
+.opt:hover{background:#eef3fa}
+.opt.sel{background:var(--teal-soft);border-color:var(--teal)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);opacity:.8}
+.qa{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 20px;margin-bottom:12px}
+.qa-q{display:flex;gap:14px;align-items:center;font-size:calc(36px*var(--fs));cursor:pointer;line-height:1.4}
+.qa-n{flex:none;background:var(--navy);color:#fff;border-radius:12px;padding:0 16px;font-family:var(--num);font-size:28px}
+.qa-a{background:var(--teal-soft);color:var(--navy);border-radius:12px;padding:6px 18px;margin-top:8px;font-size:calc(36px*var(--fs));font-weight:700}
+/* home */
+.home{display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:center;height:100%}
+.home h1{font-family:var(--display);font-weight:400;font-size:calc(100px*var(--fs));line-height:1.15;color:var(--navy);margin:0}
+.home h1 span{color:var(--gold)}
+.home .sub{font-size:40px;color:var(--teal);margin:12px 0 6px}
+.home .by{font-size:36px;color:var(--muted);margin-bottom:26px}
+.big{font-size:44px;min-height:100px;padding:10px 50px;border-radius:22px;border:none;background:var(--navy);color:#fff}
+.fig{margin:0;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:18px;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:calc(28px*var(--fs));color:var(--muted);margin-top:6px}
+/* criteria */
+.crit{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin:6px 0 22px}
+.crit div{background:var(--card);border:2px solid var(--line);border-right:10px solid var(--teal);border-radius:16px;padding:10px 20px;font-size:calc(34px*var(--fs));line-height:1.35}
+.plan{display:flex;gap:6px}
+.pl{flex:var(--w);background:var(--teal-soft);border-radius:12px;padding:6px 8px;font-size:24px;line-height:1.25;text-align:center;color:var(--navy);min-width:0}
+.pl b{display:block;font-family:var(--num);font-size:24px;color:var(--teal)}
+/* overview */
+.ovw{display:flex;align-items:stretch;gap:10px;height:570px}
+.ov-col{flex:1;border:3px solid;border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;background:#fff}
+.ov-num{position:absolute;top:12px;right:14px;width:56px;height:56px;border-radius:50%;color:#fff;font-family:var(--display);font-size:34px;display:flex;align-items:center;justify-content:center}
+.ov-img{height:170px;display:flex;align-items:center}
+.ov-img svg{height:170px;width:auto}
+.ov-t{font-family:var(--display);font-size:calc(44px*var(--fs));line-height:1.1;text-align:center}
+.ov-list{margin:0;padding:0 30px 0 0;font-size:calc(33px*var(--fs));line-height:1.45;align-self:stretch}
+.ov-ar{align-self:center;font-size:52px;color:#ec4f86}
+/* element circles & flow */
+.flow{display:flex;align-items:center;justify-content:center;gap:18px}
+.flow .ar{font-size:60px;color:#ec4f86;font-family:var(--num)}
+.lump{display:flex;flex-direction:column;align-items:center;gap:4px}
+.lc{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:700;font-size:56px;color:#fff;box-shadow:inset 0 -8px 0 #0002}
+.ln{font-size:calc(30px*var(--fs));color:var(--navy)}
+.lp{font-family:var(--num);font-weight:700;font-size:calc(40px*var(--fs));color:var(--pink);direction:ltr;white-space:nowrap}
+.stepbox{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px 22px;text-align:center;min-width:220px}
+.stepbox .lab{font-size:calc(26px*var(--fs));color:var(--teal)}
+.stepbox .v{font-family:var(--num);font-weight:700;font-size:calc(42px*var(--fs));color:var(--navy);direction:ltr;white-space:nowrap}
+.formula{font-family:var(--num);font-weight:700;font-size:calc(110px*var(--fs));color:var(--navy);background:var(--gold-soft);border:4px solid var(--gold);border-radius:30px;padding:0 40px;line-height:1.3;direction:ltr}
+/* steps */
+.steps{display:flex;flex-direction:column;gap:8px}
+.st{display:flex;align-items:center;gap:18px;background:var(--card);border:2px solid var(--line);border-right:12px solid var(--teal);border-radius:18px;padding:3px 22px;font-size:calc(34px*var(--fs))}
+.st .k{flex:none;font-family:var(--display);font-size:40px;color:#fff;background:var(--teal);width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.st.fin{border-right-color:var(--gold);background:var(--gold-soft)}
+.st.fin .k{background:var(--gold)}
+.eqline{text-align:center;font-family:var(--num);font-weight:700;font-size:calc(54px*var(--fs));color:var(--navy);direction:ltr;background:#fff;border:2px solid var(--line);border-radius:20px;padding:6px 0;margin-bottom:12px}
+.eqline .u{display:inline-block;margin:0 10px;color:var(--pink)}
+/* bridge */
+.bridge{display:grid;grid-template-columns:1fr 210px 1fr 210px 1fr 210px 1fr;align-items:center;gap:0}
+.bb{border:4px solid;border-radius:26px;padding:16px 10px;text-align:center;font-size:calc(38px*var(--fs));font-weight:700;min-height:170px;display:flex;flex-direction:column;justify-content:center;background:#fff}
+.bb small{font-weight:500;font-size:.7em;color:var(--muted)}
+.ba{display:flex;flex-direction:column;align-items:center;color:#ec4f86;font-size:28px;font-weight:700;text-align:center;line-height:1.2}
+.ba .arr{font-size:64px;line-height:1;font-family:var(--num)}
+.ba .op{font-family:var(--num);color:var(--navy);font-size:30px;direction:ltr}
+/* memory cards */
+.hk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hk-c{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;min-height:380px;justify-content:center;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.hk-c svg{height:150px;width:auto}
+.hk-n{font-family:var(--display);font-size:calc(42px*var(--fs));color:var(--navy);line-height:1.15}
+.hk-h{font-size:calc(38px*var(--fs));font-weight:700;line-height:1.35}
+.hk-h b{color:var(--pink)}
+.hk-u{font-size:calc(30px*var(--fs));color:var(--muted)}
+/* assessment banners */
+.assess{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+.as-tag{font-family:var(--display);font-size:70px;color:#fff;background:var(--navy);border-radius:999px;padding:6px 60px}
+.as-line{font-size:56px;color:var(--navy);font-weight:700}
+.as-sub{font-size:44px;color:var(--teal)}
+.as-ph{font-size:34px;color:var(--warn);background:var(--warn-soft);border:3px dashed var(--warn);border-radius:20px;padding:14px 30px;max-width:1300px}
+/* mind map */
+.mm{position:relative;height:560px}
+.mm-root{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--navy);color:#fff;font-family:var(--display);font-size:46px;border-radius:999px;padding:18px 46px;text-align:center;line-height:1.15;z-index:2}
+.mm svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.mm-b{position:absolute;width:640px;min-height:190px;border:4px solid;border-radius:26px;background:#fff;padding:12px 22px;box-sizing:border-box;cursor:zoom-in;z-index:2}
+.mm-b .t{font-family:var(--display);font-size:42px;line-height:1.1}
+.mm-b .a{font-size:33px;line-height:1.5}
+.blank{display:inline-block;min-width:150px;border-bottom:3px dotted var(--muted);color:transparent}
+.mm.sol .blank{color:var(--pink);border-bottom-color:transparent;font-weight:700}
+.mmbtns{display:flex;gap:14px;justify-content:center;margin-top:6px}
+#zoom .zin{background:#fff;border-radius:30px;padding:40px 56px;width:1400px;box-sizing:border-box;border:6px solid}
+#zoom .zin .t{font-family:var(--display);font-size:72px}
+#zoom .zin .a{font-size:52px;line-height:1.6}
+/* sandwich grid */
+.two{display:grid;grid-template-columns:860px 1fr;gap:40px;align-items:start}
+.two>*{min-width:0}
+.tag{display:inline-block;background:var(--gold-soft);color:#6b4f0d;border-radius:999px;padding:0 22px;font-size:calc(28px*var(--fs));font-weight:700}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.def{border-radius:20px;padding:12px 22px;font-size:calc(32px*var(--fs));line-height:1.4}
+.def b{font-family:var(--display);font-weight:400;font-size:1.25em;display:block}
+.tbl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;direction:ltr}
+.tbl div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:2px 6px;font-family:var(--num);font-weight:700;font-size:calc(40px*var(--fs));color:var(--navy)}
+.tbl .h{background:var(--teal-soft);font-size:calc(34px*var(--fs))}
+.tbl .q{color:var(--pink)}
+.ft{display:grid;grid-template-columns:420px 1fr 1fr;gap:8px;direction:rtl}
+.ft>div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:0 14px;font-size:calc(34px*var(--fs));text-align:center}
+.ft .lb{background:var(--teal-soft);color:var(--navy);font-weight:700;text-align:right}
+.ft .hd{background:var(--navy);color:#fff;font-family:var(--num);font-weight:700}
+.ft .v{font-family:var(--num);font-weight:700;color:var(--navy);direction:ltr}
+.ft .f{background:var(--gold-soft);border-color:var(--gold);color:var(--navy);font-family:var(--num);font-weight:700;font-size:calc(44px*var(--fs));grid-column:2/4;direction:ltr;line-height:1.3}
+.xm{display:inline-grid;grid-template-columns:auto auto auto;gap:2px 18px;align-items:center;justify-items:center;font-family:var(--num);font-weight:700;direction:ltr;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 26px;font-size:calc(40px*var(--fs));color:var(--navy);position:relative}
+.xm .c{color:#c0392b}.xm .s{color:var(--pink);font-family:var(--ruqaa)}
+.xm .x{grid-column:1/4;font-size:.72em;color:#1b6e44;font-family:var(--num);direction:rtl}
+.cmp{display:flex;align-items:center;justify-content:center;gap:30px;font-family:var(--num);font-weight:700;direction:ltr}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font-size:calc(48px*var(--fs));color:var(--navy)}
+.fr .d{border-top:4px solid var(--navy);color:#c0392b;padding:0 16px}
+.lim{border-radius:999px;padding:4px 26px;font-family:var(--ruqaa);font-size:calc(32px*var(--fs));font-weight:700;direction:rtl}
+.lim.a{background:#fde3d6;color:#9a4a12;border:3px solid #e8a27c}.lim.b{background:#dcecf7;color:#14305c;border:3px solid #8db8db}
+.tf .qa{margin-bottom:8px;padding:4px 20px}.tf .qa-a{margin-top:4px;padding:2px 18px}
+.cmpt{display:grid;grid-template-columns:330px 1fr 1fr;gap:8px}
+.cmpt>div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 16px;font-size:calc(32px*var(--fs));text-align:center}
+.cmpt .ch{color:#fff;font-weight:700;border:none}.cmpt .ch:first-child{background:none}
+.cmpt .cl{background:var(--teal-soft);font-weight:700;color:var(--navy);text-align:right}
+.trib svg{height:600px;width:auto;display:block;margin:0 auto}
+.bigx .ask{font-size:calc(40px*var(--fs))}
+.bigx .eqline{font-size:calc(62px*var(--fs))}
+.bigx .st{font-size:calc(44px*var(--fs));padding:6px 22px}
+.bigx .st .k{width:62px;height:62px;font-size:42px}
+.bigx .qa-q,.bigx .qa-a{font-size:calc(46px*var(--fs))}
+.cmpt.g4,.cmpt.g3,.cmpt.g4b{direction:ltr}
+.cmpt.g4 .cl{direction:rtl;text-align:left}
+.cmpt.g4{grid-template-columns:330px 1fr 1fr 1fr}
+.cmpt.g3{grid-template-columns:1fr 1fr 1fr}
+.cmpt.g4b{grid-template-columns:1fr 1fr 1fr 1fr}
+.bigx .cmpt>div{font-size:calc(42px*var(--fs))}
+.cmpt .q2{color:var(--pink);font-weight:700}
+#screen.chm .bigx{zoom:.86}
+#screen.chm .lawbig{font-size:110px;margin:4px auto 14px}
+#screen.chm .cmpt>div{padding:2px 16px}
+#screen.chm .rule{padding:6px 26px}
+#screen.chm .trib svg{height:540px}
+#screen.chm .fig.short svg{height:195px}
+#screen.chm .fig.tiny svg{height:190px}
+.cmpt.g3h{grid-template-columns:330px 1fr 1fr}
+.cmpt.g3h>div{font-size:calc(42px*var(--fs));padding:8px 16px}
+.lawbig{font-family:var(--num);font-weight:700;font-size:calc(130px*var(--fs));color:var(--navy);text-align:center;background:var(--gold-soft);border:5px solid var(--gold);border-radius:34px;margin:10px auto 22px;width:max-content;padding:0 60px;direction:ltr}
+.defs3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.defs3>div{background:#fff;border:3px solid var(--line);border-radius:22px;padding:12px;text-align:center;font-size:calc(36px*var(--fs));display:flex;flex-direction:column;align-items:center}
+.defs3 b{font-family:var(--num);font-size:calc(64px*var(--fs));color:var(--pink)}
+.defs3 span{color:var(--teal);font-size:.85em}
+.tder{display:flex;flex-direction:column;gap:22px}
+.tder>div{background:#fff;border:3px solid var(--line);border-right:14px solid var(--teal);border-radius:22px;padding:12px 26px;font-size:calc(58px*var(--fs));display:flex;flex-direction:column}
+.tder span.lb{font-size:calc(28px*var(--fs));color:var(--teal);font-weight:700}
+.units{display:grid;grid-template-columns:300px 1fr 300px;gap:24px;align-items:center;margin-top:10px}
+.ub{border:5px solid;border-radius:30px;background:#fff;text-align:center;padding:16px;font-size:calc(32px*var(--fs))}
+.ub .ubig{font-family:var(--num);font-weight:700;font-size:calc(110px*var(--fs));color:var(--navy);line-height:1.1}
+.uar{display:flex;flex-direction:column;gap:26px;font-size:calc(40px*var(--fs));font-weight:700;text-align:center}
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 18px;margin-top:6px}
+.bln{background:none;border:none;padding:0;border-radius:24px}
+.bln svg{width:100%;height:255px;display:block}
+.fig.tiny svg{height:215px;width:auto;margin:0 auto}
+.fig.tiny figcaption{margin-top:0}
+.fig.short svg{height:235px;width:auto;margin:0 auto}
+.fig.mid svg{max-height:470px;width:auto;margin:0 auto}
+.bln:hover svg{transform:translateY(-8px);transition:transform .2s}
+.bln.pop{opacity:.6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage" dir="rtl" lang="ar">
+  <header id="top">
+    <div id="brand">حجوم <b>الغازات</b></div>
+    <div id="where"></div>
+    <button class="tb" id="bMenu">قائمة المراحل</button>
+    <button class="tb" id="bMode" aria-pressed="false">وضع الشرح</button>
+    <button class="tb" id="bFsDown" aria-label="تصغير الخط">أ−</button>
+    <button class="tb" id="bFsUp" aria-label="تكبير الخط">أ+</button>
+    <button class="tb" id="bSound" aria-pressed="false">الصوت مغلق</button>
+    <button class="tb" id="bFull">ملء الشاشة</button>
+    <button class="tb" id="bSet">الإعدادات</button>
+  </header>
+  <nav id="phases" aria-label="مراحل الحصة"></nav>
+  <main id="screen" tabindex="-1"></main>
+  <div id="teams" hidden></div>
+  <footer id="bottom">
+    <button class="cb" id="bPrev">→ السابق</button>
+    <button class="cb hint" id="bHint">تلميح</button>
+    <button class="cb reveal" id="bReveal">إظهار التفسير</button>
+    <button class="cb" id="bRetry">إعادة المحاولة</button>
+    <div id="prog"></div>
+    <button class="cb primary" id="bNext">التالي ←</button>
+  </footer>
+  <div class="ov" id="ovMenu" hidden><div class="panel"><h2>قائمة المراحل</h2><div class="menu-grid" id="menuGrid"></div>
+    <div style="margin-top:20px;text-align:left"><button class="cb" data-close="ovMenu">إغلاق</button></div></div></div>
+  <div class="ov" id="ovSet" hidden><div class="panel" id="setPanel"></div></div>
+  <div class="ov" id="zoom" hidden></div>
+</div>
+</div>
+
+<script>
+/* ---------- small helpers ---------- */
+const $=s=>document.querySelector(s);
+const N=x=>'<span class="n">'+x+'</span>';
+const E=x=>'<span class="eq">'+x+'</span>';
+function lump(sym,name,mass,color){return '<div class="lump"><div class="lc" style="background:'+color+'">'+sym+'</div><div class="ln">'+name+'</div>'+(mass?'<div class="lp">'+mass+'</div>':'')+'</div>';}
+
+/* ---------- illustrations (inline SVG) ---------- */
+function bal(x,y,r,col,txt,sub,fs){
+ fs=fs||Math.round(r*.55);
+ return `<g><path d="M${x} ${y+r} Q${x-14} ${y+r+60} ${x+6} ${y+r+120}" fill="none" stroke="#46586b" stroke-width="3"/>
+ <ellipse cx="${x}" cy="${y}" rx="${Math.round(r*.86)}" ry="${r}" fill="${col}"/>
+ <ellipse cx="${x-r*.32}" cy="${y-r*.42}" rx="${Math.round(r*.16)}" ry="${Math.round(r*.26)}" fill="#fff" opacity=".45"/>
+ <path d="M${x-9} ${y+r+12} L${x} ${y+r-2} L${x+9} ${y+r+12}Z" fill="${col}"/>
+ ${txt?`<text x="${x}" y="${y+fs*.1}" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="${fs}" fill="#fff">${txt}</text>`:''}
+ ${sub?`<text x="${x}" y="${y+fs*.1+fs*.95}" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="${Math.round(fs*.6)}" fill="#fff">${sub}</text>`:''}</g>`;}
+const SVG={
+ home:`<svg viewBox="0 0 760 520" role="img" aria-label="بالونات غازات مختلفة بالحجم نفسه" style="direction:ltr">
+  <rect width="760" height="520" rx="26" fill="#e3f1f6"/>
+  <circle cx="660" cy="80" r="44" fill="#f6ebcc"/>
+  ${bal(150,170,90,'#0b7f80','H<tspan baseline-shift="sub" font-size="28">2</tspan>','24 L')}
+  ${bal(380,150,90,'#c2185b','O<tspan baseline-shift="sub" font-size="28">2</tspan>','24 L')}
+  ${bal(610,190,90,'#24467d','CO<tspan baseline-shift="sub" font-size="28">2</tspan>','24 L')}
+  <text x="380" y="490" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="34" fill="#14305c">مول واحد من أي غاز = 24 لترًا</text>
+ </svg>`,
+ warm:`<svg viewBox="0 0 760 470" role="img" aria-label="بالونان بالحجم نفسه: هيليوم وثاني أكسيد الكربون" style="direction:ltr">
+  <rect width="760" height="470" rx="26" fill="#e3f1f6"/>
+  ${bal(220,190,120,'#f2b33d','He','',70)}
+  ${bal(540,190,120,'#5d6d7e','CO<tspan baseline-shift="sub" font-size="40">2</tspan>','',64)}
+  <text x="380" y="450" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="32" fill="#14305c">بالونان بالحجم نفسه … ودرجة الحرارة والضغط نفسهما</text>
+ </svg>`,
+ cube:`<svg viewBox="0 0 760 500" role="img" aria-label="صندوق مكعب حجمه 24 لترًا ضلعه 29 سم تقريبًا" style="direction:ltr">
+  <rect width="760" height="500" rx="26" fill="#eef5f7"/>
+  <path d="M170 170 L390 170 L390 390 L170 390Z" fill="#d9efee" stroke="#0b7f80" stroke-width="6"/>
+  <path d="M170 170 L250 110 L470 110 L390 170Z" fill="#bfe3e1" stroke="#0b7f80" stroke-width="6"/>
+  <path d="M390 170 L470 110 L470 330 L390 390Z" fill="#a8d6d3" stroke="#0b7f80" stroke-width="6"/>
+  <text x="280" y="300" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="64" fill="#14305c">24 L</text>
+  <text x="280" y="430" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="30" fill="#0b7f80">ضلعه ≈ 29 cm</text>
+  ${[0,1,2,3].map(i=>`<g transform="translate(${525+(i%2)*95},${110+Math.floor(i/2)*170})"><rect x="0" y="30" width="62" height="120" rx="16" fill="#cfe8f7" stroke="#24467d" stroke-width="4"/><rect x="18" y="8" width="26" height="26" rx="6" fill="#24467d"/></g>`).join('')}
+  <text x="610" y="465" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="28" fill="#24467d">≈ 12 قنينة ماء (2 لتر)</text>
+ </svg>`,
+ four:`<svg viewBox="0 0 1820 330" role="img" aria-label="أربعة بالونات بالحجم نفسه لغازات مختلفة" style="direction:ltr">
+  <rect width="1820" height="330" rx="26" fill="#eef5f7"/>
+  ${[['H<tspan baseline-shift="sub" font-size="30">2</tspan>','#0b7f80','2 g'],['O<tspan baseline-shift="sub" font-size="30">2</tspan>','#c2185b','32 g'],['CO<tspan baseline-shift="sub" font-size="30">2</tspan>','#24467d','44 g'],['C<tspan baseline-shift="sub" font-size="30">2</tspan>H<tspan baseline-shift="sub" font-size="30">6</tspan>','#b98a1f','30 g']].map((g,i)=>bal(230+i*455,120,95,g[1],g[0],g[2],52)).join('')}
+ </svg>`,
+ tri:`<svg viewBox="0 0 520 420" role="img" aria-label="مثلث الحجم والمولات" style="direction:ltr">
+  <rect width="520" height="420" rx="24" fill="#eef5f7"/>
+  <path d="M260 40 L470 380 L50 380Z" fill="#fff" stroke="#14305c" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="140" y1="235" x2="380" y2="235" stroke="#14305c" stroke-width="6"/><line x1="260" y1="235" x2="260" y2="380" stroke="#14305c" stroke-width="6"/>
+  <text x="260" y="180" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="62" fill="#c2185b">V</text>
+  <text x="260" y="218" text-anchor="middle" font-family="Readex Pro" font-size="26" fill="#46586b">(L)</text>
+  <text x="185" y="315" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="54" fill="#0b7f80">n</text>
+  <text x="185" y="355" text-anchor="middle" font-family="Readex Pro" font-size="24" fill="#46586b">(mol)</text>
+  <text x="340" y="312" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="50" fill="#24467d">V<tspan baseline-shift="sub" font-size="30">m</tspan></text>
+  <text x="340" y="352" text-anchor="middle" font-family="Readex Pro" font-size="24" fill="#46586b">24 L/mol</text>
+ </svg>`,
+ thermo:`<svg viewBox="0 0 300 220" aria-hidden="true"><rect width="300" height="220" rx="20" fill="#fdf3f6"/>
+  <rect x="135" y="25" width="30" height="140" rx="15" fill="#fff" stroke="#14305c" stroke-width="5"/><rect x="143" y="80" width="14" height="90" fill="#d6455d"/><circle cx="150" cy="175" r="26" fill="#d6455d" stroke="#14305c" stroke-width="5"/>
+  <text x="225" y="80" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="30" fill="#14305c">RTP</text></svg>`,
+ mole3:`<svg viewBox="0 0 1100 380" role="img" aria-label="مول من الكربون ومول من الماء ومول من الأكسجين" style="direction:ltr">
+  <rect width="1100" height="380" rx="26" fill="#eef5f7"/>
+  <path d="M110 230 Q100 170 160 150 Q200 120 250 150 Q310 160 300 220 Q300 260 240 265 L150 265 Q105 262 110 230Z" fill="#2b2b2b"/>
+  <circle cx="170" cy="190" r="10" fill="#555"/><circle cx="235" cy="205" r="7" fill="#555"/>
+  <text x="205" y="318" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="46" fill="#14305c">كربون صلب C</text>
+  <text x="205" y="368" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="44" fill="#c2185b">12 g</text>
+  <path d="M480 110 L620 110 L605 270 L495 270Z" fill="#fff" stroke="#24467d" stroke-width="6"/>
+  <path d="M488 190 L612 190 L605 270 L495 270Z" fill="#7fc4ec"/>
+  <text x="550" y="318" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="46" fill="#14305c">ماء سائل H₂O</text>
+  <text x="550" y="368" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="44" fill="#c2185b">18 g</text>
+  ${bal(895,140,95,'#c2185b','O<tspan baseline-shift="sub" font-size="30">2</tspan>','',60)}
+  <text x="895" y="318" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="46" fill="#14305c">غاز الأكسجين</text>
+  <text x="895" y="368" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="44" fill="#c2185b">32 g</text>
+ </svg>`,
+ vols:`<svg viewBox="0 0 900 330" role="img" aria-label="مول ماء سائل حجمه صغير ومول غاز حجمه 24 لترًا" style="direction:ltr">
+  <rect width="900" height="330" rx="26" fill="#fdf3f6"/>
+  <path d="M110 170 L170 170 L165 240 L115 240Z" fill="#fff" stroke="#24467d" stroke-width="5"/><path d="M113 205 L167 205 L165 240 L115 240Z" fill="#7fc4ec"/>
+  <text x="140" y="280" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="38" fill="#14305c">≈ 18 mL</text>
+  <text x="140" y="318" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="30" fill="#46586b">1 mol ماء سائل</text>
+  <rect x="365" y="125" width="70" height="70" rx="6" fill="#7b8794"/>
+  <text x="400" y="245" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="38" fill="#14305c">≈ 7 mL</text>
+  <text x="400" y="290" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="30" fill="#46586b">1 mol حديد صلب</text>
+  <path d="M520 110 L740 110 L740 290 L520 290Z" fill="#d9efee" stroke="#0b7f80" stroke-width="6"/>
+  <path d="M520 110 L570 70 L790 70 L740 110Z" fill="#bfe3e1" stroke="#0b7f80" stroke-width="6"/><path d="M740 110 L790 70 L790 250 L740 290Z" fill="#a8d6d3" stroke="#0b7f80" stroke-width="6"/>
+  <text x="630" y="210" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="48" fill="#14305c">24 L</text>
+  <text x="655" y="318" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="30" fill="#46586b">1 mol من أي غاز</text>
+ </svg>`,
+ icon1:`<svg viewBox="0 0 300 220" aria-hidden="true" style="direction:ltr"><rect width="300" height="220" rx="20" fill="#e3f1f6"/>${bal(150,95,62,'#0b7f80','24 L','',30)}</svg>`,
+ icon2:`<svg viewBox="0 0 300 220" aria-hidden="true" style="direction:ltr"><rect width="300" height="220" rx="20" fill="#fdf3f6"/>
+  <text x="150" y="95" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="50" fill="#c2185b">V ↔ n</text>
+  <text x="150" y="160" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="34" fill="#14305c">÷ 24  × 24</text></svg>`,
+ icon3:`<svg viewBox="0 0 300 220" aria-hidden="true" style="direction:ltr"><rect width="300" height="220" rx="20" fill="#f6ebcc"/>
+  ${bal(85,85,42,'#0b7f80','','',20)}${bal(160,85,42,'#c2185b','','',20)}<text x="210" y="98" font-family="Readex Pro" font-weight="700" font-size="40" fill="#14305c">→</text>${bal(262,85,42,'#24467d','','',20)}</svg>`,
+ icon4:`<svg viewBox="0 0 300 220" aria-hidden="true" style="direction:ltr"><rect width="300" height="220" rx="20" fill="#eef1f4"/>
+  ${bal(150,92,62,'#b98a1f','?','',50)}</svg>`,
+ gasOnly:`<svg viewBox="0 0 1000 360" role="img" aria-label="بالون هيدروجين وبالون كلور ينتجان بالونين من كلوريد الهيدروجين" style="direction:ltr">
+  <rect width="1000" height="360" rx="26" fill="#eef5f7"/>
+  ${bal(110,130,72,'#0b7f80','H<tspan baseline-shift="sub" font-size="22">2</tspan>','',40)}
+  <text x="225" y="145" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="56" fill="#3aa64a">+</text>
+  ${bal(340,130,72,'#d4b106','Cl<tspan baseline-shift="sub" font-size="22">2</tspan>','',40)}
+  <text x="490" y="148" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="60" fill="#ec4f86">→</text>
+  ${bal(660,130,72,'#24467d','HCl','',36)}${bal(860,130,72,'#24467d','HCl','',36)}
+  <text x="225" y="340" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="30" fill="#14305c">1 : 1</text>
+  <text x="760" y="340" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="30" fill="#14305c">2</text>
+ </svg>`,
+ shrink:`<svg viewBox="0 0 1000 330" role="img" aria-label="ثلاثة بالونات تصبح بالونين" style="direction:ltr">
+  <rect width="1000" height="330" rx="26" fill="#eef5f7"/>
+  ${bal(90,120,62,'#7b8794','CO','',34)}${bal(230,120,62,'#7b8794','CO','',34)}${bal(370,120,62,'#c2185b','O<tspan baseline-shift="sub" font-size="20">2</tspan>','',34)}
+  <text x="520" y="135" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="60" fill="#ec4f86">→</text>
+  ${bal(700,120,62,'#24467d','CO<tspan baseline-shift="sub" font-size="20">2</tspan>','',30)}${bal(860,120,62,'#24467d','CO<tspan baseline-shift="sub" font-size="20">2</tspan>','',30)}
+  <text x="230" y="315" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="32" fill="#14305c">3 mol = 72 L</text>
+  <text x="780" y="315" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="32" fill="#c2185b">2 mol = 48 L</text>
+ </svg>`
+};
+
+/* ---------- phases ---------- */
+const PHASES=[
+ {k:'crit',name:'معايير النجاح',min:2},
+ {k:'warm',name:'التمهيد',min:4},
+ {k:'exp',name:'الشرح',min:11},
+ {k:'game',name:'لعبة البالونات',min:6},
+ {k:'form',name:'نشاط جماعي',min:6},
+ {k:'sum',name:'نشاط فردي',min:8},
+ {k:'map',name:'الخريطة الذهنية',min:3}
+];
+
+/* ---------- slides ---------- */
+const S=[];
+S.push({ph:'crit',title:'البداية',html:()=>`<div class="home"><div>
+  <h1>حسابات تتضمن<br><span>حجوم الغازات</span></h1>
+  <div class="sub">الكيمياء • الصف العاشر • الوحدة الثالثة • الدرس ٣-٤ (صـ ${N('65–69')})</div>
+  <div class="by">إعداد: أ. رتاج الراسبي</div>
+  <button class="big" onclick="go(1)">ابدئي الدرس ←</button></div>
+  <figure class="fig">${SVG.home}</figure></div>`});
+S.push({ph:'crit',title:'معايير النجاح',html:()=>`<h1 class="t">معايير النجاح <small>في نهاية الحصة أستطيع أن:</small></h1>
+ <div class="crit">
+  <div>أعرّف الحجم المولي وأذكر قيمته (${E('24 L')} عند درجة حرارة الغرفة والضغط القياسي).</div>
+  <div>أذكر نص قانون أفوجادرو.</div>
+  <div>أحوّل بين حجم الغاز وعدد مولاته (${E('n = V ÷ 24')}).</div>
+  <div>أحوّل بين ${E('mL')} و ${E('L')}.</div>
+  <div>أحسب حجم غاز ناتج من كتلة مادة متفاعلة، والعكس.</div>
+  <div>أحسب حجوم الغازات في تفاعلات تحتوي على غازات فقط.</div>
+ </div>
+ <div class="plan">${PHASES.map(p=>`<div class="pl" style="--w:${p.min}"><b>${p.min} د</b>${p.name}</div>`).join('')}</div>`});
+S.push({ph:'warm',title:'تمهيد: المول وعدد أفوجادرو',steps:3,hint:'كم جسيمًا في مول واحد من أي مادة؟',html:()=>`<h1 class="t">تمهيد: تذكّري المول <small>من الدرس ٣-٢</small></h1>
+ <figure class="fig tiny" style="padding:6px">${SVG.mole3}<figcaption>كل واحد منها = ${E('1 mol')} … الكتلة مختلفة</figcaption></figure>
+ <div class="rule r" data-r="1" style="margin-top:12px">${E('1 mol')} من أي مادة = ${E('6.02 × 10<sup>23</sup>')} جسيم (عدد أفوجادرو)</div>
+ <div class="memo r" data-r="2" style="margin-top:10px;font-size:32px"><div class="lab">الصورة القياسية (العلمية) لكتابة الأعداد الكبيرة</div>${E('6.02 × 10<sup>23</sup> = 602 000 000 000 000 000 000 000')}</div>
+ <div class="ask r" data-r="3" style="margin-top:10px;font-size:34px;text-align:center">وكم حجم بالون الأكسجين؟ هذا سؤال درس اليوم!</div>`});
+S.push({ph:'warm',title:'تمهيد: بالونان',steps:3,hint:'كتلة 1 mol من He = 4 g، ومن CO₂ = 44 g.',html:()=>`<h1 class="t">تمهيد: بالونان متساويان</h1>
+ <div class="two" style="grid-template-columns:780px 1fr"><figure class="fig">${SVG.warm}</figure>
+ <div>
+  <div class="qa"><div class="qa-q" data-q="1"><span class="qa-n">1</span>أي البالونين أثقل؟</div><div class="qa-a r" data-r="1">بالون ${E('CO<sub>2</sub>')} (جزيئاته أثقل: ${E('44')} مقابل ${E('4')})</div></div>
+  <div class="qa"><div class="qa-q" data-q="2"><span class="qa-n">2</span>أيهما فيه جسيمات أكثر؟</div><div class="qa-a r" data-r="2">نفس العدد! هذا قانون أفوجادرو</div></div>
+  <div class="qa"><div class="qa-q" data-q="3"><span class="qa-n">3</span>تذكّري: كم مولًا في ${E('8 g')} كبريت؟ ${E('(S = 32)')}</div><div class="qa-a r" data-r="3">${E('n = 8 ÷ 32 = 0.25 mol')}</div></div>
+ </div></div>`});
+S.push({ph:'exp',title:'١) الهيدروجين والأكسجين: تشابه واختلاف',steps:4,hint:'الكتلة تختلف، أما عدد الجزيئات والحجم فنفسهما.',html:()=>`<h1 class="t">١) مول من ${E('H<sub>2</sub>')} ومول من ${E('O<sub>2</sub>')}</h1>
+ <div class="cmpt g3h">
+  <div class="ch"></div><div class="ch" style="background:#0b7f80">${E('H<sub>2</sub>')}</div><div class="ch" style="background:#c2185b">${E('O<sub>2</sub>')}</div>
+  <div class="cl r" data-r="1">الكتلة المولية</div><div class="r" data-r="1">${E('2 × 1 = 2 g/mol')}</div><div class="r" data-r="1">${E('2 × 16 = 32 g/mol')}</div>
+  <div class="cl r" data-r="2">عدد الجزيئات</div><div class="r" data-r="2">${E('6.02 × 10<sup>23</sup>')}</div><div class="r" data-r="2">${E('6.02 × 10<sup>23</sup>')}</div>
+  <div class="cl r" data-r="3">الحجم</div><div class="r q2" data-r="3">${E('24 L')}</div><div class="r q2" data-r="3">${E('24 L')}</div>
+ </div>
+ <div class="defs r" data-r="4" style="margin-top:16px">
+  <div class="def" style="background:var(--gold-soft)"><b style="color:#7a5a0f">الكتلة تختلف</b>وقياس كتلة الغاز صعب ويحتاج تجارب كثيرة</div>
+  <div class="def" style="background:var(--teal-soft)"><b style="color:var(--teal)">الحجم نفسه</b>وقياس الحجم أسهل … ${E('24 L')} لأي غاز</div></div>`});
+S.push({ph:'exp',title:'١) الحجم المولي',steps:2,hint:'الحجم المولي = حجم مول واحد من الغاز.',html:()=>`<h1 class="t">١) الحجم المولي <small>صـ ${N(65)}</small></h1>
+ <div class="two" style="grid-template-columns:820px 1fr"><figure class="fig mid">${SVG.cube}<figcaption>رسم تقريبي: كم يشغل 24 لترًا؟</figcaption></figure>
+ <div style="display:flex;flex-direction:column;gap:18px">
+  <div class="card2"><b>الحجم المولي:</b> الحجم الذي يشغله مول واحد من غاز.</div>
+  <div class="rule r" data-r="1">${E('1 mol')} من أي غاز = ${E('24 L')}<br><span style="font-size:.75em">عند درجة حرارة الغرفة والضغط القياسي</span></div>
+  <div class="memo r" data-r="2"><div class="lab">تذكّري</div>${E('1 L = 1000 mL')} &nbsp;إذن ${E('24 L = 24000 mL')}</div>
+ </div></div>`});
+S.push({ph:'exp',title:'١) الجملة الذهبية',steps:3,hint:'الحجم 24 L للغاز فقط.',html:()=>`<h1 class="t">الجملة الذهبية</h1>
+ <div class="flow" style="gap:14px">
+  <div class="stepbox" style="border-color:#0b7f80"><div class="lab">كمية</div><div class="v">1 mol</div><div class="lab">من أي غاز</div></div><div class="ar">=</div>
+  <div class="stepbox r" data-r="1" style="border-color:#c2185b"><div class="lab">عدد الجزيئات</div><div class="v">6.02 × 10<sup>23</sup></div><div class="lab">عدد أفوجادرو</div></div><div class="ar r" data-r="1">=</div>
+  <div class="stepbox r" data-r="1" style="border-color:#24467d"><div class="lab">الحجم</div><div class="v">24 L</div><div class="lab">عند درجة حرارة الغرفة والضغط القياسي</div></div></div>
+ <div class="two r" data-r="2" style="grid-template-columns:860px 1fr;margin-top:10px;align-items:center">
+  <figure class="fig tiny" style="padding:6px">${SVG.vols}</figure>
+  <div class="card2" style="font-size:32px;line-height:1.45"><b style="color:var(--warn)">ما نقول «من أي مادة»!</b><br>عدد أفوجادرو لأي مادة، لكن ${E('24 L')} للغاز فقط.</div></div>
+ <div class="memo r" data-r="3" style="margin-top:12px;font-size:30px"><div class="lab">درجة حرارة الغرفة والضغط القياسي</div>تقريبًا ${E('20–25 °C')} و ${E('1 atm')}. أما «الظروف القياسية» ${E('(0 °C)')} فيصير الحجم ${E('22.4 L')}، وهذا ليس في كتابنا.</div>`});
+S.push({ph:'exp',title:'٢) قانون اليوم',steps:3,hint:'نستخدمه للغازات فقط.',html:()=>`<h1 class="t">٢) قانون اليوم <small>يربط الحجم بعدد المولات</small></h1>
+ <div class="lawbig">${E('n = V ÷ V<sub>m</sub>')}</div>
+ <div class="defs3">
+  <div class="r" data-r="1"><b>${E('n')}</b>عدد المولات<span>${E('mol')}</span></div>
+  <div class="r" data-r="2"><b>${E('V')}</b>حجم الغاز<span>${E('L')}</span></div>
+  <div class="r" data-r="3"><b>${E('V<sub>m</sub>')}</b>الحجم المولي = ${E('24')}<span>${E('L/mol')}</span></div>
+ </div>
+ <div class="rule" style="margin-top:18px">نستخدم هذا القانون فقط إذا كانت المادة <b>غازًا</b></div>`});
+S.push({ph:'exp',title:'٢) متى نستخدم 24؟',steps:2,quiz:true,hint:'24 L خاصة بالغازات.',html:()=>`<h1 class="t">انتبهي: متى نستخدم ${E('24')}؟</h1>
+ <div class="ask">هل ${E('1 mol')} من الماء السائل حجمه ${E('24 L')}؟</div>
+ <div class="opts" style="grid-template-columns:1fr 1fr;margin:18px 0"><button class="opt" data-ok="0">نعم</button><button class="opt" data-ok="1">لا</button></div>
+ <div class="two" style="grid-template-columns:1fr 300px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:14px">
+   <div class="fb ok r" data-r="1">لا! ${E('24 L')} للغازات فقط، وليس للمواد الصلبة أو السائلة.</div>
+   <div class="memo r" data-r="2"><div class="lab">وشرط ثاني</div>عند درجة حرارة الغرفة والضغط القياسي فقط. إذا زادت الحرارة يزيد الحجم المولي، وإذا قلّت ينقص.</div></div>
+  <div>${SVG.thermo}</div></div>`});
+S.push({ph:'exp',title:'ربط بالدرس السابق: تشابه واختلاف',steps:4,hint:'القانونان متشابهان: n = شيء ÷ شيء مولي.',html:()=>`<h1 class="t">ربط بالدرس السابق <small>قانون الكتل ↔ قانون الغازات</small></h1>
+ <div class="cmpt" style="grid-template-columns:330px 1fr 1fr">
+  <div class="ch"></div><div class="ch" style="background:#14305c">الكتل (الدرس السابق)</div><div class="ch" style="background:#0b7f80">الغازات (اليوم)</div>
+  <div class="cl">القانون</div><div style="font-size:44px">${E('n = m ÷ Mr')}</div><div style="font-size:44px">${E('n = V ÷ V<sub>m</sub>')}</div>
+  <div class="cl r" data-r="1">التشابه</div><div class="r" data-r="1" style="grid-column:2/4">في الاثنين: عدد المولات = الكمية ÷ قيمة لمول واحد</div>
+  <div class="cl r" data-r="2">نقسم على</div><div class="r" data-r="2">الكتلة المولية ${E('Mr')}</div><div class="r" data-r="2">الحجم المولي ${E('V<sub>m</sub>')}</div>
+  <div class="cl r" data-r="3">قيمتها</div><div class="r" data-r="3"><b>تختلف</b> من مادة لأخرى (من الجدول الدوري)</div><div class="r" data-r="3"><b>ثابتة</b> ${E('24 L/mol')} لكل الغازات</div>
+  <div class="cl r" data-r="4">نستخدمه لـ</div><div class="r" data-r="4">الكتل (${E('g')})</div><div class="r" data-r="4">حجوم الغازات (${E('L')})</div>
+ </div>`});
+S.push({ph:'exp',title:'٣) مثلث القانون',steps:3,hint:'غطّي المطلوب بإصبعك: الفوق ÷ التحت، والتحت × التحت.',html:()=>`<h1 class="t">٣) مثلث القانون <small>غطّي المطلوب</small></h1>
+ <div style="display:grid;grid-template-columns:720px 1fr;gap:40px;align-items:center">
+  <div class="trib">${SVG.tri}</div>
+  <div class="tder">
+   <div class="r" data-r="1"><span class="lb">المولات</span>${E('n = V ÷ V<sub>m</sub>')}</div>
+   <div class="r" data-r="2"><span class="lb">الحجم</span>${E('V = n × V<sub>m</sub>')}</div>
+   <div class="r" data-r="3"><span class="lb">الحجم المولي</span>${E('V<sub>m</sub> = V ÷ n')}</div>
+  </div></div>`});
+S.push({ph:'exp',title:'٣) تحويل الوحدات: L و mL',steps:4,hint:'L أكبر من mL: 1 L = 1000 mL',html:()=>`<h1 class="t">تحويل الوحدات <small>${E('1 L = 1000 mL')}</small></h1>
+ <div class="units">
+  <div class="ub" style="border-color:#24467d"><div class="ubig">L</div>لتر (كبيرة)</div>
+  <div class="uar">
+   <div class="r" data-r="1" style="color:#c2185b">← من الكبيرة إلى الصغيرة: نضرب ${E('× 1000')}</div>
+   <div class="r" data-r="2" style="color:#0b7f80">من الصغيرة إلى الكبيرة: نقسم ${E('÷ 1000')} →</div>
+  </div>
+  <div class="ub" style="border-color:#0b7f80"><div class="ubig">mL</div>ملّيلتر (صغيرة)</div>
+ </div>
+ <div class="defs" style="margin-top:22px">
+  <div class="def r" data-r="3" style="background:#fde3ec;font-size:40px;text-align:center">${E('36 L × 1000 = 36000 mL')}</div>
+  <div class="def r" data-r="4" style="background:var(--teal-soft);font-size:40px;text-align:center">${E('480 mL ÷ 1000 = 0.48 L')}</div></div>`});
+S.push({ph:'exp',title:'مثال: السؤال ١٢-٣ (أ)',steps:4,html:()=>`<h1 class="t">مثال: السؤال ١٢-٣ (أ) <small>صـ ${N(69)}</small></h1>
+ <div class="bigx"><div class="ask">احسبي الحجم بالـ ${E('mL')} لـ ${E('1.5 mol')} من النيتروجين</div>
+ <div class="steps" style="margin-top:14px"><div class="st r" data-r="1"><span class="k">1</span>المعطى: ${E('n = 1.5 mol')} &nbsp; المطلوب: ${E('V')} بالـ ${E('mL')}</div><div class="st r" data-r="2"><span class="k">2</span>القانون: ${E('V = n × V<sub>m</sub>')}</div><div class="st r" data-r="3"><span class="k">3</span>التعويض: ${E('1.5 × 24 = 36 L')}</div><div class="st fin r" data-r="4"><span class="k">✓</span>التحويل (كبيرة ← صغيرة): ${E('36 × 1000 = 36000 mL')}</div></div></div>`});
+S.push({ph:'exp',title:'مثال: السؤال ١٣-٣ (أ)',steps:4,html:()=>`<h1 class="t">مثال: السؤال ١٣-٣ (أ) <small>صـ ${N(69)}</small></h1>
+ <div class="bigx"><div class="ask">احسبي عدد مولات ${E('480 mL')} من غاز الأرغون</div>
+ <div class="steps" style="margin-top:14px"><div class="st r" data-r="1"><span class="k">1</span>المعطى: ${E('V = 480 mL')} &nbsp; المطلوب: ${E('n')}</div><div class="st r" data-r="2"><span class="k">2</span>التحويل (صغيرة ← كبيرة): ${E('480 ÷ 1000 = 0.48 L')}</div><div class="st r" data-r="3"><span class="k">3</span>القانون: ${E('n = V ÷ V<sub>m</sub>')}</div><div class="st fin r" data-r="4"><span class="k">✓</span>التعويض: ${E('0.48 ÷ 24 = 0.02 mol')}</div></div></div>`});
+S.push({ph:'exp',title:'٣) جسر الغازات',steps:5,hint:'نفس جسر المول في درس الكتل، لكن آخر خطوة × 24.',html:()=>`<h1 class="t">٣) جسر الغازات: ٣ خطوات <small>الشكل ٤-٣ صـ ${N(68)}</small></h1>
+ <div class="bridge" style="margin-top:20px">
+  <div class="bb" style="border-color:#24467d">كتلة المعطى<small>(g)</small></div>
+  <div class="ba r" data-r="1"><span>①</span><span class="arr">←</span><span class="op">÷ Mr</span></div>
+  <div class="bb r" data-r="1" style="border-color:#0b7f80">مولات المعطى<small>(mol)</small></div>
+  <div class="ba r" data-r="2"><span>②</span><span class="arr">←</span><span>النسبة<br>(ضرب تبادلي)</span></div>
+  <div class="bb r" data-r="2" style="border-color:#0b7f80">مولات الغاز<small>(mol)</small></div>
+  <div class="ba r" data-r="3"><span>③</span><span class="arr">←</span><span class="op">× 24</span></div>
+  <div class="bb r" data-r="3" style="border-color:#c2185b">حجم الغاز<small>(L)</small></div>
+ </div>
+ <div class="ask r" data-r="4" style="margin-top:34px;font-size:44px;text-align:center">عصف ذهني: وإذا أبغى أحوّل <b>حجم الغاز</b> إلى <b>كتلة</b>، إيش أسوي؟</div>
+ <div class="rule r" data-r="5" style="margin-top:16px;font-size:46px">نمشي على الجسر بالعكس: ${E('÷ 24')} ← النسبة ← ${E('× Mr')}</div>`});
+S.push({ph:'exp',title:'٣) مثال ٥-٣: احتراق الكبريت',steps:4,hint:'النسبة 1 : 1 فعدد المولات نفسه.',html:()=>`<h1 class="t">مثال ٥-٣ <small>صـ ${N(67)}</small></h1>
+ <div class="bigx">
+ <div class="ask">احترق ${E('8 g')} من الكبريت. ما حجم غاز ${E('SO<sub>2</sub>')} الناتج؟ ${E('(S = 32)')}</div>
+ <div class="eqline" style="margin-top:12px">S + O<sub>2</sub> → SO<sub>2</sub></div>
+ <div class="steps">
+  <div class="st r" data-r="1"><span class="k">1</span>مولات الكبريت: ${E('8 ÷ 32 = 0.25 mol')}</div>
+  <div class="st r" data-r="2"><span class="k">2</span>النسبة ${E('S : SO<sub>2</sub> = 1 : 1')} ← ${E('0.25 mol')}</div>
+  <div class="st r" data-r="3"><span class="k">3</span>الحجم: ${E('V = n × 24')}</div>
+  <div class="st fin r" data-r="4"><span class="k">✓</span>${E('0.25 × 24 = 6 L')}</div></div>
+ </div>`});
+S.push({ph:'exp',title:'٣) مثال ٦-٣: العكس',steps:5,hint:'ابدئي بتحويل 50 mL إلى L.',html:()=>`<h1 class="t">مثال ٦-٣: من حجم غاز إلى كتلة <small>صـ ${N(67)}</small></h1>
+ <div class="bigx">
+ <div class="ask">ما كتلة نترات الماغنيسيوم التي تنتج ${E('50 mL')} من ${E('NO<sub>2</sub>')}؟ ${E('(Mg = 24, N = 14, O = 16)')}</div>
+ <div class="eqline" style="margin-top:10px">2Mg(NO<sub>3</sub>)<sub>2</sub> → 2MgO + O<sub>2</sub> + 4NO<sub>2</sub></div>
+ <div class="steps">
+  <div class="st r" data-r="1"><span class="k">0</span>${E('50 ÷ 1000 = 0.05 L')}</div>
+  <div class="st r" data-r="2"><span class="k">1</span>${E('0.05 ÷ 24 = 0.00208 mol NO<sub>2</sub>')}</div>
+  <div class="st r" data-r="3"><span class="k">2</span>النسبة ${E('2 : 4')} ← ${E('0.00208 × 2 ÷ 4 = 0.00104 mol')}</div>
+  <div class="st r" data-r="4"><span class="k">3</span>${E('Mr = 24 + (14×2) + (16×6) = 148')}</div>
+  <div class="st fin r" data-r="5"><span class="k">✓</span>${E('0.00104 × 148 = 0.154 g')}</div></div>
+ </div>`});
+S.push({ph:'exp',title:'٤) تفاعلات غازات فقط: ليش بدون 24؟',steps:4,hint:'كل مول من أي غاز = 24 L.',html:()=>`<h1 class="t">٤) تفاعلات تحتوي على غازات فقط <small>صـ ${N(68)}</small></h1>
+ <figure class="fig short" style="padding:8px">${SVG.gasOnly}</figure>
+ <div class="cmpt g4" style="margin-top:12px">
+  <div class="ch"></div><div class="ch" style="background:#0b7f80">H<sub>2</sub></div><div class="ch" style="background:#b98a1f">Cl<sub>2</sub></div><div class="ch" style="background:#24467d">2HCl</div>
+  <div class="cl r" data-r="1">المولات (المعاملات)</div><div class="r" data-r="1">${E('1 mol')}</div><div class="r" data-r="1">${E('1 mol')}</div><div class="r" data-r="1">${E('2 mol')}</div>
+  <div class="cl r" data-r="2">الحجم (× 24)</div><div class="r" data-r="2">${E('24 L')}</div><div class="r" data-r="2">${E('24 L')}</div><div class="r" data-r="2">${E('48 L')}</div>
+  <div class="cl r" data-r="3">نسبة الحجوم</div><div class="r" data-r="3">${E('1')}</div><div class="r" data-r="3">${E('1')}</div><div class="r" data-r="3">${E('2')}</div>
+ </div>
+ <div class="rule r" data-r="4" style="margin-top:12px;font-size:38px">كل الغازات حجم مولها ${E('24 L')}، فنسبة الحجوم = نسبة المعاملات</div>`});
+S.push({ph:'exp',title:'٤) مثال: السؤال ١٤-٣ (أ)',steps:4,hint:'غازات فقط: نسبة الحجوم = نسبة المعاملات',html:()=>`<h1 class="t">مثال: السؤال ١٤-٣ (أ) <small>صـ ${N(69)}</small></h1>
+ <div class="bigx">
+ <div class="ask">احسبي حجوم الغازات اللازمة والناتجة إذا تفاعل ${E('2 L')} من الهيدروجين</div>
+ <div class="eqline" style="margin-top:12px">2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O(g)</div>
+ <div class="cmpt g3">
+  <div class="ch" style="background:#0b7f80">2H<sub>2</sub></div><div class="ch" style="background:#c2185b">O<sub>2</sub></div><div class="ch" style="background:#24467d">2H<sub>2</sub>O</div>
+  <div class="r" data-r="1">${E('2')}</div><div class="r" data-r="1">${E('1')}</div><div class="r" data-r="1">${E('2')}</div>
+  <div class="r" data-r="2"><span dir="rtl">${E('2 L')} (المعطى)</span></div><div class="r q2" data-r="3">${E('2 × 1 ÷ 2 = 1 L')}</div><div class="r q2" data-r="4">${E('2 × 2 ÷ 2 = 2 L')}</div>
+ </div></div>`});
+S.push({ph:'exp',title:'٤) الحجم الكلي: يتغيّر أو لا؟',steps:4,hint:'اجمعي معاملات الغازات قبل السهم وبعده.',html:()=>`<h1 class="t">الحجم الكلي للغاز: مرة يتغيّر ومرة لا <small>صـ ${N(68)}</small></h1>
+ <div class="bigx">
+ <div class="st" style="justify-content:space-between"><span>${E('H<sub>2</sub> + Cl<sub>2</sub> → 2HCl')}</span><span class="r" data-r="1">قبل ${E('1 + 1 = 2')} ← بعد ${E('2')} ← <b style="color:var(--teal)">ما تغيّر</b></span></div>
+ <div class="st" style="justify-content:space-between;margin-top:10px"><span>${E('2CO + O<sub>2</sub> → 2CO<sub>2</sub>')}</span><span class="r" data-r="2">قبل ${E('2 + 1 = 3')} ← بعد ${E('2')} ← <b style="color:var(--pink)">قلّ</b></span></div>
+ </div>
+ <figure class="fig tiny r" data-r="3" style="padding:6px;margin-top:10px">${SVG.shrink}</figure>
+ <div class="rule r" data-r="4" style="margin-top:10px;font-size:36px">نجمع معاملات الغازات قبل وبعد: إذا اختلف المجموع، يتغيّر الحجم الكلي (${E('72 L')} ← ${E('48 L')})</div>`});
+/* game */
+const GAME=[
+ ['كم لترًا يشغل ${E("1 mol")} من غاز الأكسجين؟','${E("24 L")}'],
+ ['حوّلي ${E("3 L")} إلى ${E("mL")}','${E("3 × 1000 = 3000 mL")}'],
+ ['ما حجم ${E("2 mol")} من غاز ${E("CO<sub>2</sub>")}؟','${E("2 × 24 = 48 L")}'],
+ ['كم مولًا في ${E("12 L")} من غاز الهيدروجين؟','${E("12 ÷ 24 = 0.5 mol")}'],
+ ['كم مولًا في ${E("240 mL")} من غاز؟','${E("0.24 L ÷ 24 = 0.01 mol")}'],
+ ['صح أم خطأ: ${E("1 mol")} من الماء السائل حجمه ${E("24 L")}','خطأ: ${E("24 L")} للغازات فقط'],
+ ['بالونا ${E("He")} و ${E("CO<sub>2</sub>")} بالحجم نفسه. أيهما فيه جزيئات أكثر؟','نفس العدد (قانون أفوجادرو)'],
+ ['${E("H<sub>2</sub> + Cl<sub>2</sub> → 2HCl")}: ${E("10 mL H<sub>2</sub>")} تنتج كم ${E("mL HCl")}؟','${E("20 mL")}'],
+ ['ما كتلة ${E("24 L")} من غاز ${E("O<sub>2</sub>")}؟ ${E("(O = 16)")}','${E("1 mol = 32 g")}'],
+ ['${E("4 g")} من ${E("He")} كم حجمها؟ ${E("(He = 4)")}','${E("1 mol = 24 L")}']
+];
+const GCOL=['#0b7f80','#c2185b','#24467d','#b98a1f','#7b3fa0','#d35400','#1b6e44','#c0392b','#2e86c1','#8e6c3a'];
+S.push({ph:'game',title:'لعبة البالونات',game:true,html:()=>{
+ const g=ST.game||{open:null,shown:false,popped:[]};
+ if(g.open!==null){const q=GAME[g.open];const fill=f=>Function('E','return `'+f+'`')(E);
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:22px;height:100%;justify-content:center">
+   <div style="display:flex;align-items:center;gap:26px"><svg viewBox="0 0 200 260" width="150" style="direction:ltr" aria-hidden="true">${bal(100,100,90,GCOL[g.open],String(g.open+1),'',70)}</svg>
+   <div class="ask" style="font-size:52px;max-width:1300px">${fill(q[0])}</div></div>
+   ${g.shown?`<div class="fb ok" style="font-size:52px">${fill(q[1])}</div>`:''}
+   <div style="display:flex;gap:20px"><button class="cb reveal" id="gShow">إظهار الإجابة</button><button class="cb primary" id="gBack">فرقعي البالون ← رجوع</button></div>
+   ${ST.mode!=='ch'?'<div class="note" style="font-size:28px;color:var(--muted)">لتسجيل النقاط: فعّلي «وضع التحدّي» من الأعلى</div>':''}</div>`;}
+ return `<h1 class="t">لعبة البالونات <small>كل مجموعة تختار بالونًا وتجاوب</small></h1>
+ <div class="bgrid">${GAME.map((q,i)=>{const pop=g.popped.includes(i);return `<button class="bln ${pop?'pop':''}" data-b="${i}" aria-label="بالون ${i+1}${pop?' (تمت)':''}">
+  <svg viewBox="0 0 200 270" style="direction:ltr" aria-hidden="true">${pop?`<text x="100" y="140" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="54" fill="#9aa7b2">تمّت</text>`:bal(100,100,88,GCOL[i],String(i+1),'',72)}</svg></button>`;}).join('')}</div>`;}});
+/* formative (group) */
+S.push({ph:'form',title:'نشاط جماعي',html:()=>`<div class="assess"><div class="as-tag">نشاط جماعي • مجموعات</div>
+ <div class="as-line">كتاب الطالب صـ ${N(69)} • السؤال ${N('12-3')} (ب، ج) والسؤال ${N('13-3')} (ب، ج)</div><div class="as-sub">بنفس خطوات المثالين: المعطى، القانون، التعويض، التحويل</div></div>`});
+S.push({ph:'form',title:'السؤال ١٢-٣ (ب، ج)',steps:2,html:()=>`<h1 class="t">السؤال ١٢-٣ (ب، ج) <small>الحجم بالـ mL</small></h1><div class="bigx"><div class="qa"><div class="qa-q" data-q="1"><span class="qa-n">ب</span>${E('0.06 mol')} من الأمونيا</div><div class="qa-a r" data-r="1">${E('V = 0.06 × 24 = 1.44 L')} ← ${E('1.44 × 1000 = 1440 mL')}</div></div><div class="qa"><div class="qa-q" data-q="2"><span class="qa-n">ج</span>${E('0.5 mol')} من الكلور</div><div class="qa-a r" data-r="2">${E('V = 0.5 × 24 = 12 L')} ← ${E('12 × 1000 = 12000 mL')}</div></div></div>`});
+S.push({ph:'form',title:'السؤال ١٣-٣ (ب، ج)',steps:2,html:()=>`<h1 class="t">السؤال ١٣-٣ (ب، ج) <small>عدد المولات</small></h1><div class="bigx"><div class="qa"><div class="qa-q" data-q="1"><span class="qa-n">ب</span>${E('48 L')} من ثاني أكسيد الكربون</div><div class="qa-a r" data-r="1">بدون تحويل (باللتر): ${E('n = 48 ÷ 24 = 2 mol')}</div></div><div class="qa"><div class="qa-q" data-q="2"><span class="qa-n">ج</span>${E('1689 mL')} من الأكسجين</div><div class="qa-a r" data-r="2">${E('1689 ÷ 1000 = 1.689 L')} ← ${E('n = 1.689 ÷ 24 = 0.0704 mol')}</div></div></div>`});
+/* summative (individual) */
+S.push({ph:'sum',title:'نشاط فردي',html:()=>`<div class="assess"><div class="as-tag">نشاط فردي • تقويم أقران</div>
+ <div class="as-line">كتاب الطالب صـ ${N(69)} • السؤال ${N('14-3')} (ب، ج)</div><div class="as-sub">وتحدٍّ لمن تنهي أولًا: السؤال ${N('15-3')}</div></div>`});
+S.push({ph:'sum',title:'السؤال ١٤-٣ (ب)',steps:3,html:()=>`<h1 class="t">السؤال ١٤-٣ (ب)</h1>
+ <div class="bigx">
+ <div class="eqline">C<sub>5</sub>H<sub>12</sub> + 8O<sub>2</sub> → 5CO<sub>2</sub> + 6H<sub>2</sub>O</div>
+ <div class="cmpt g4b"><div class="ch" style="background:#7b3fa0">C<sub>5</sub>H<sub>12</sub></div><div class="ch" style="background:#c2185b">8O<sub>2</sub></div><div class="ch" style="background:#24467d">5CO<sub>2</sub></div><div class="ch" style="background:#0b7f80">6H<sub>2</sub>O</div>
+  <div>${E('10 mL')}</div><div class="r q2" data-r="1">${E('10 × 8 = 80 mL')}</div><div class="r q2" data-r="2">${E('10 × 5 = 50 mL')}</div><div class="r q2" data-r="3">${E('10 × 6 = 60 mL')}</div></div>
+ </div>`});
+S.push({ph:'sum',title:'السؤال ١٤-٣ (ج)',steps:3,html:()=>`<h1 class="t">السؤال ١٤-٣ (ج)</h1>
+ <div class="bigx">
+ <div class="eqline">2C<sub>2</sub>H<sub>6</sub> + 7O<sub>2</sub> → 4CO<sub>2</sub> + 6H<sub>2</sub>O</div>
+ <div class="cmpt g4b"><div class="ch" style="background:#7b3fa0">2C<sub>2</sub>H<sub>6</sub></div><div class="ch" style="background:#c2185b">7O<sub>2</sub></div><div class="ch" style="background:#24467d">4CO<sub>2</sub></div><div class="ch" style="background:#0b7f80">6H<sub>2</sub>O</div>
+  <div class="r q2" data-r="1">${E('15 × 2 ÷ 7')}<br>${E('= 4.29 mL')}</div><div>${E('15 mL')}</div><div class="r q2" data-r="2">${E('15 × 4 ÷ 7')}<br>${E('= 8.57 mL')}</div><div class="r q2" data-r="3">${E('15 × 6 ÷ 7')}<br>${E('= 12.86 mL')}</div></div>
+ </div>`});
+S.push({ph:'sum',title:'تحدٍّ: السؤال ١٥-٣',steps:4,html:()=>`<h1 class="t">تحدٍّ: السؤال ١٥-٣</h1>
+ <div class="bigx">
+ <div class="ask">أُضيف ${E('0.5 g')} من الصوديوم إلى الماء. كم ${E('mL')} من ${E('H<sub>2</sub>')} ينتج؟ ${E('(Na = 23)')}</div>
+ <div class="eqline" style="margin-top:10px">2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub></div>
+ <div class="steps">
+  <div class="st r" data-r="1"><span class="k">1</span>${E('n(Na) = 0.5 ÷ 23 = 0.0217 mol')}</div>
+  <div class="st r" data-r="2"><span class="k">2</span>النسبة ${E('2 : 1')} ← ${E('0.0217 ÷ 2 = 0.0109 mol H<sub>2</sub>')}</div>
+  <div class="st r" data-r="3"><span class="k">3</span>${E('V = 0.0109 × 24 = 0.261 L')}</div>
+  <div class="st fin r" data-r="4"><span class="k">✓</span>${E('0.261 × 1000 ≈ 261 mL')}</div></div>
+ </div>`});
+/* mind map */
+const MM=[
+ {c:'#0b7f80',t:'١) الحجم المولي',a:'${E("1 mol")} من أي غاز = <span class="blank">24 L</span> عند درجة حرارة الغرفة و<span class="blank">الضغط القياسي</span>',x:40,y:0},
+ {c:'#c2185b',t:'٢) قانون أفوجادرو',a:'الحجوم المتساوية من الغازات تحتوي على <span class="blank">العدد نفسه</span> من الجسيمات',x:1180,y:0},
+ {c:'#24467d',t:'٣) التحويل والجسر',a:'من الحجم إلى المول نقسم على <span class="blank">24</span>، ومن mL إلى L نقسم على <span class="blank">1000</span>',x:40,y:360},
+ {c:'#b98a1f',t:'٤) غازات فقط',a:'الحجوم بنسبة <span class="blank">المعاملات</span>، والحجم الكلي قد <span class="blank">يتغيّر</span>',x:1180,y:360}];
+MM.forEach(b=>{b.a=Function('E','return `'+b.a+'`')(E);});
+S.push({ph:'map',title:'تصحيح الخريطة الذهنية',map:true,html:()=>`<div class="mm ${ST.mapSol?'sol':''}" id="mm">
+ <svg class="lines" viewBox="0 0 1824 560" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M912 280 L680 95 M912 280 L1180 95 M912 280 L680 465 M912 280 L1180 465" stroke="#c9d6de" stroke-width="8" fill="none"/></svg>
+ <div class="mm-root">حسابات تتضمن<br>حجوم الغازات</div>
+ ${MM.map((b,i)=>`<div class="mm-b" data-mm="${i}" style="border-color:${b.c};left:${b.x}px;top:${b.y}px"><div class="t" style="color:${b.c}">${b.t}</div><div class="a">${b.a}</div></div>`).join('')}
+ </div><div class="mmbtns"><button class="cb" data-mmset="0">الخريطة فارغة</button><button class="cb reveal" data-mmset="1">إظهار الحلول</button></div>`});
+
+/* ---------- state ---------- */
+const KEY='ratag-gases-3-4-v1';
+const ST={i:0,mode:'exp',fs:1,sound:false,teams:6,names:[],scores:[],rev:{},timerOn:false,mapSol:false,game:{open:null,shown:false,popped:[]}};
+try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+if(!ST.game||!Array.isArray(ST.game.popped))ST.game={open:null,shown:false,popped:[]};
+for(let k=0;k<8;k++){if(ST.names[k]==null)ST.names[k]='المجموعة '+(k+1);if(ST.scores[k]==null)ST.scores[k]=0;}
+let hintOn=false,picked=null,shownQ={};
+
+/* ---------- sound ---------- */
+let AC=null;function beep(f){if(!ST.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||660;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.stop(AC.currentTime+.26);}catch(e){}}
+
+/* ---------- render ---------- */
+function curSteps(){const s=S[ST.i];return s.steps||0;}
+function render(){
+ const s=S[ST.i];document.documentElement.style.setProperty('--fs',ST.fs);
+ const scr=$('#screen');scr.classList.toggle('chm',ST.mode==='ch');scr.innerHTML=s.html()+(hintOn&&s.hint?`<div class="fb hintbox">تلميح: ${s.hint}</div>`:'');
+ const rev=ST.rev[ST.i]||0;
+ scr.querySelectorAll('.r').forEach(el=>{const n=+el.dataset.r;const q=el.parentElement.querySelector('[data-q]');const forced=q&&shownQ[ST.i+':'+q.dataset.q];el.classList.toggle('hide',!(rev>=n||forced));});
+ scr.querySelectorAll('.opt').forEach((b,k)=>{b.classList.toggle('sel',picked===k);if(rev>=1){if(b.dataset.ok==='1')b.classList.add('right');else if(picked===k)b.classList.add('wrong');}
+  b.onclick=()=>{if((ST.rev[ST.i]||0)>=1)return;picked=k;render();};});
+ scr.querySelectorAll('[data-q]').forEach(q=>q.onclick=()=>{const key=ST.i+':'+q.dataset.q;shownQ[key]=!shownQ[key];beep(700);render();});
+ scr.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>zoomMM(+b.dataset.mm));
+ if(s.game)bindGame(scr);
+ scr.querySelectorAll('[data-mmset]').forEach(b=>b.onclick=()=>{ST.mapSol=b.dataset.mmset==='1';save();render();});
+ // phases
+ const pi=PHASES.findIndex(p=>p.k===s.ph);
+ $('#phases').innerHTML=PHASES.map((p,k)=>`${k?'<span class="arrow">←</span>':''}<span class="ph ${k===pi?'on':k<pi?'done':''}">${p.name}<span class="tm">${p.min}د</span></span>`).join('');
+ $('#where').textContent=s.title;
+ $('#prog').textContent=(ST.i+1)+' / '+S.length;
+ $('#bPrev').disabled=ST.i===0;$('#bNext').disabled=ST.i===S.length-1;
+ const st=curSteps();$('#bReveal').disabled=!st||rev>=st;$('#bHint').disabled=!s.hint;$('#bRetry').disabled=!st;
+ $('#bMode').textContent=ST.mode==='exp'?'وضع الشرح':'وضع التحدّي';$('#bMode').setAttribute('aria-pressed',ST.mode==='ch');
+ $('#bSound').textContent=ST.sound?'الصوت مفتوح':'الصوت مغلق';$('#bSound').setAttribute('aria-pressed',ST.sound);
+ renderTeams();save();
+}
+function renderTeams(){
+ const t=$('#teams');const show=ST.mode==='ch'||ST.timerOn;t.hidden=!show;if(!show)return;
+ let h='';if(ST.mode==='ch'){for(let k=0;k<ST.teams;k++)h+=`<div class="team"><span class="tn">${ST.names[k].replace(/</g,'')}</span><button data-t="${k}" data-d="-1" aria-label="إنقاص">−</button><span class="ts">${ST.scores[k]}</span><button class="plus" data-t="${k}" data-d="1" aria-label="زيادة">+</button></div>`;}
+ if(ST.timerOn)h+=`<div id="timer" class="${tLeft===0&&tRun===false&&tUsed?'end':''}"><span class="tv">${fmt(tLeft)}</span><button id="tAdd">+١ د</button><button id="tGo">${tRun?'إيقاف':'ابدئي'}</button><button id="tZero">صفر</button></div>`;
+ t.innerHTML=h;
+ t.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=+b.dataset.t;ST.scores[k]=Math.max(0,ST.scores[k]+(+b.dataset.d));beep(880);renderTeams();save();});
+ if(ST.timerOn){$('#tAdd').onclick=()=>{tLeft+=60;tUsed=true;renderTeams();};$('#tGo').onclick=()=>{tRun=!tRun;renderTeams();};$('#tZero').onclick=()=>{tLeft=0;tRun=false;renderTeams();};}
+}
+/* timer */
+let tLeft=0,tRun=false,tUsed=false;
+function fmt(s){const m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
+setInterval(()=>{if(tRun&&tLeft>0){tLeft--;if(tLeft===0){tRun=false;beep(440);}const tv=document.querySelector('#timer .tv');if(tv)tv.textContent=fmt(tLeft);if(tLeft===0)renderTeams();}},1000);
+
+function bindGame(scr){const g=ST.game;scr.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{g.open=+b.dataset.b;g.shown=false;beep(520);render();});
+ const sh=scr.querySelector('#gShow');if(sh)sh.onclick=()=>{g.shown=true;beep(660);render();};
+ const bk=scr.querySelector('#gBack');if(bk)bk.onclick=()=>{if(!g.popped.includes(g.open))g.popped.push(g.open);g.open=null;g.shown=false;beep(880);render();};}
+function go(i){ST.i=Math.max(0,Math.min(S.length-1,i));hintOn=false;picked=null;render();$('#screen').focus();}
+window.go=go;
+$('#bNext').onclick=()=>go(ST.i+1);$('#bPrev').onclick=()=>go(ST.i-1);
+$('#bReveal').onclick=()=>{const st=curSteps();const r=ST.rev[ST.i]||0;if(r<st){ST.rev[ST.i]=r+1;beep(660);render();}};
+$('#bHint').onclick=()=>{hintOn=!hintOn;render();};
+$('#bRetry').onclick=()=>{ST.rev[ST.i]=0;picked=null;hintOn=false;Object.keys(shownQ).forEach(k=>{if(k.startsWith(ST.i+':'))delete shownQ[k];});render();};
+$('#bMode').onclick=()=>{ST.mode=ST.mode==='exp'?'ch':'exp';render();};
+$('#bFsUp').onclick=()=>{ST.fs=Math.min(1.3,+(ST.fs+.05).toFixed(2));render();};
+$('#bFsDown').onclick=()=>{ST.fs=Math.max(.8,+(ST.fs-.05).toFixed(2));render();};
+$('#bSound').onclick=()=>{ST.sound=!ST.sound;render();beep(660);};
+$('#bFull').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
+$('#bMenu').onclick=()=>{
+ $('#menuGrid').innerHTML=PHASES.map((p,k)=>{const first=S.findIndex(s=>s.ph===p.k);const cur=S[ST.i].ph===p.k;return `<button class="menu-item ${cur?'cur':''}" data-go="${first}"><span class="k">${k+1}</span>${p.name}<span class="tm">${p.min} د</span></button>`;}).join('');
+ $('#menuGrid').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('#ovMenu').hidden=true;go(+b.dataset.go);});
+ $('#ovMenu').hidden=false;};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.close).hidden=true;});
+$('#bSet').onclick=openSet;
+function openSet(){
+ const p=$('#setPanel');
+ p.innerHTML=`<h2>الإعدادات</h2>
+ <div class="set-row"><label>عدد المجموعات</label><div class="seg">${[2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" aria-pressed="${ST.teams===n}">${n}</button>`).join('')}</div></div>
+ <div class="set-row"><label>أسماء المجموعات</label><div class="names">${Array.from({length:ST.teams},(_,k)=>`<input data-nm="${k}" value="${ST.names[k].replace(/"/g,'')}" aria-label="اسم المجموعة ${k+1}">`).join('')}</div></div>
+ <div class="set-row"><label>المؤقّت</label><div class="seg"><button data-tm="1" aria-pressed="${ST.timerOn}">إظهار</button><button data-tm="0" aria-pressed="${!ST.timerOn}">إخفاء</button></div></div>
+ <div class="set-row"><label>النقاط</label><div class="seg"><button id="zero">تصفير النقاط</button></div></div>
+ <div class="set-row"><label>الحصة</label><div class="seg"><button id="restart">إعادة البدء من جديد</button></div></div>
+ <div style="margin-top:20px;text-align:left"><button class="cb primary" id="setClose">حفظ وإغلاق</button></div>`;
+ p.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ST.teams=+b.dataset.n;save();openSet();});
+ p.querySelectorAll('[data-nm]').forEach(i=>i.oninput=()=>{ST.names[+i.dataset.nm]=i.value||('المجموعة '+(+i.dataset.nm+1));save();});
+ p.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{ST.timerOn=b.dataset.tm==='1';save();openSet();});
+ $('#zero').onclick=()=>{ST.scores=ST.scores.map(()=>0);save();openSet();};
+ $('#restart').onclick=()=>{ST.i=0;ST.rev={};ST.game={open:null,shown:false,popped:[]};ST.scores=ST.scores.map(()=>0);ST.mapSol=false;shownQ={};save();$('#ovSet').hidden=true;go(0);};
+ $('#setClose').onclick=()=>{$('#ovSet').hidden=true;render();};
+ $('#ovSet').hidden=false;
+}
+function zoomMM(i){const b=MM[i];const z=$('#zoom');z.innerHTML=`<div class="zin" style="border-color:${b.c}"><div class="t" style="color:${b.c}">${b.t}</div><div class="a mm ${ST.mapSol?'sol':''}" style="height:auto">${b.a}</div><div style="text-align:left;margin-top:20px"><button class="cb">إغلاق</button></div></div>`;z.hidden=false;z.onclick=()=>{z.hidden=true;};}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'||e.key==='PageDown')go(ST.i+1);else if(e.key==='ArrowRight'||e.key==='PageUp')go(ST.i-1);else if(e.key==='Escape'){['ovMenu','ovSet','zoom'].forEach(id=>$('#'+id).hidden=true);}});
+/* scale stage */
+function fit(){const vw=window.innerWidth,vh=window.innerHeight;const k=Math.min(vw/1920,vh/1080);$('#stage').style.transform='scale('+k+')';}
+window.addEventListener('resize',fit);fit();
+render();
+</script>
+</body>
+</html>

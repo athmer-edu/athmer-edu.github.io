@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المعايرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@400;500;600;700&family=Readex+Pro:wght@500;700&display=swap">
+<style>
+:root{
+  --paper:#f2f6f7;--card:#ffffff;--ink:#0c1a2e;--navy:#14305c;--navy-2:#24467d;
+  --teal:#0b7f80;--teal-soft:#d9efee;--gold:#b98a1f;--gold-soft:#f6ebcc;--line:#c9d6de;--muted:#46586b;
+  --ok:#1b6e44;--ok-soft:#dcf0e3;--warn:#9a4a12;--warn-soft:#fbe7d6;--pink:#c2185b;
+  --ruqaa:"Baloo Bhaijaan 2","Traditional Arabic","Tahoma",serif;
+  --display:"Lalezar","Baloo Bhaijaan 2","Tahoma",sans-serif;
+  --num:"Readex Pro","Segoe UI","Tahoma",sans-serif;
+  --fs:1;color-scheme:light;
+}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);overflow:hidden;font-family:var(--ruqaa)}
+[hidden]{display:none!important}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+#stage{width:1920px;height:1080px;flex:none;position:relative;transform-origin:center center;background:var(--paper);display:flex;flex-direction:column;direction:rtl;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+button{font-family:var(--ruqaa);cursor:pointer;color:inherit}
+button:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
+.n{font-family:var(--num);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:.5px}
+.eq{font-family:var(--num);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+sub{font-size:.62em;vertical-align:-.25em}
+/* top bar */
+#top{height:96px;flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:0 28px}
+#brand{font-family:var(--display);font-size:44px;white-space:nowrap}
+#brand b{color:#f2cf73;font-weight:400}
+#where{flex:1;min-width:0;font-size:32px;color:#d8e4f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{background:#ffffff1a;border:2px solid #ffffff55;color:#fff;border-radius:14px;font-size:28px;padding:8px 18px;min-height:64px;white-space:nowrap}
+.tb:hover{background:#ffffff2e}
+.tb[aria-pressed="true"]{background:#f2cf73;color:var(--navy);border-color:#f2cf73}
+/* phase strip */
+#phases{height:56px;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card);border-bottom:2px solid var(--line);font-size:28px}
+.ph{padding:4px 20px;border-radius:999px;color:var(--muted);border:2px solid transparent;white-space:nowrap}
+.ph.on{background:var(--teal);color:#fff}
+.ph.done{color:var(--teal);border-color:var(--teal-soft)}
+.ph .tm{font-family:var(--num);font-size:20px;opacity:.8;margin-inline-start:6px}
+.arrow{color:var(--line);font-size:26px}
+#screen{flex:1;min-height:0;overflow:hidden;padding:24px 48px;box-sizing:border-box;font-size:calc(40px*var(--fs));line-height:1.5}
+/* teams */
+#teams{flex:none;display:flex;align-items:center;gap:12px;padding:10px 28px;background:var(--gold-soft);border-top:2px solid #e3cf98}
+.team{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid #e3cf98;border-radius:16px;padding:6px 10px}
+.team .tn{flex:1;min-width:0;font-size:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .ts{font-family:var(--num);font-weight:700;font-size:38px;color:var(--navy);min-width:52px;text-align:center}
+.team button{width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-family:var(--num);font-size:30px;font-weight:700}
+.team button.plus{background:var(--teal);color:#fff;border-color:var(--teal)}
+#timer{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:16px;padding:6px 12px}
+#timer .tv{font-family:var(--num);font-weight:700;font-size:40px;min-width:110px;text-align:center}
+#timer.end .tv{color:#f2cf73}
+#timer button{font-size:24px;border-radius:10px;border:2px solid #ffffff66;background:#ffffff1a;color:#fff;padding:4px 12px;min-height:50px}
+/* bottom */
+#bottom{height:116px;flex:none;display:flex;align-items:center;gap:16px;padding:0 28px;background:var(--card);border-top:3px solid var(--navy)}
+.cb{font-size:34px;min-height:84px;padding:6px 26px;border-radius:18px;border:3px solid var(--navy);background:var(--card);color:var(--navy);white-space:nowrap}
+.cb.primary{background:var(--navy);color:#fff}
+.cb.reveal{background:var(--teal);border-color:var(--teal);color:#fff}
+.cb.hint{border-color:var(--gold);color:#7a5a0f;background:var(--gold-soft)}
+.cb:disabled{opacity:.35;cursor:default}
+#prog{flex:1;text-align:center;font-size:30px;color:var(--muted)}
+/* overlays */
+.ov{position:absolute;inset:0;background:#0c1a2ecc;display:flex;align-items:center;justify-content:center;z-index:20}
+.panel{background:var(--card);border-radius:28px;padding:36px 44px;width:1300px;max-height:900px;overflow:auto;font-size:36px;box-sizing:border-box}
+.panel h2{margin:0 0 18px;font-size:56px;color:var(--navy);font-family:var(--display);font-weight:400}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.menu-item{display:flex;align-items:center;gap:18px;text-align:right;font-size:34px;padding:14px 22px;border-radius:18px;border:3px solid var(--line);background:var(--paper);min-height:90px}
+.menu-item .k{font-family:var(--num);font-weight:700;background:var(--navy);color:#fff;border-radius:12px;min-width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.menu-item .tm{font-family:var(--num);font-weight:700;color:var(--teal);font-size:28px;margin-inline-start:auto}
+.menu-item.cur{border-color:var(--gold);background:var(--gold-soft)}
+.set-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 0;border-bottom:2px solid var(--line)}
+.set-row label{min-width:300px}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{font-size:30px;padding:6px 22px;border-radius:14px;border:3px solid var(--line);background:var(--paper);min-height:64px}
+.seg button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.names input{font-family:var(--ruqaa);font-size:28px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);min-width:0}
+/* content */
+h1.t{font-family:var(--display);font-weight:400;font-size:calc(62px*var(--fs));line-height:1.2;color:var(--navy);margin:0 0 14px}
+h1.t small{font-family:var(--ruqaa);font-size:.5em;color:var(--teal);font-weight:700;margin-inline-start:14px}
+.ask{background:var(--navy);color:#fff;border-radius:22px;padding:14px 28px;font-size:calc(38px*var(--fs))}
+.card2{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 24px}
+.memo{background:var(--gold-soft);border:3px dashed var(--gold);border-radius:20px;padding:12px 26px}
+.memo .lab{font-size:calc(26px*var(--fs));color:#7a5a0f}
+.rule{background:var(--teal-soft);border-radius:20px;padding:12px 26px;font-size:calc(38px*var(--fs));color:var(--navy);font-weight:700;text-align:center}
+.fb{border-radius:16px;padding:10px 22px;font-size:calc(34px*var(--fs))}
+.fb.ok{background:var(--ok-soft);color:var(--ok);border:3px solid var(--ok)}
+.fb.hintbox{background:var(--gold-soft);color:#6b4f0d;border:3px solid var(--gold);margin-top:12px}
+.r{transition:opacity .25s}
+.r.hide{visibility:hidden;opacity:0}
+.opts{display:grid;gap:18px}
+.opts.c3{grid-template-columns:1fr 1fr 1fr}
+.opt{font-size:calc(40px*var(--fs));min-height:96px;padding:10px 26px;border-radius:20px;border:3px solid var(--navy-2);background:var(--card);text-align:center}
+.opt:hover{background:#eef3fa}
+.opt.sel{background:var(--teal-soft);border-color:var(--teal)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);opacity:.8}
+.qa{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 20px;margin-bottom:12px}
+.qa-q{display:flex;gap:14px;align-items:center;font-size:calc(36px*var(--fs));cursor:pointer;line-height:1.4}
+.qa-n{flex:none;background:var(--navy);color:#fff;border-radius:12px;padding:0 16px;font-family:var(--num);font-size:28px}
+.qa-a{background:var(--teal-soft);color:var(--navy);border-radius:12px;padding:6px 18px;margin-top:8px;font-size:calc(36px*var(--fs));font-weight:700}
+/* home */
+.home{display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:center;height:100%}
+.home h1{font-family:var(--display);font-weight:400;font-size:calc(100px*var(--fs));line-height:1.15;color:var(--navy);margin:0}
+.home h1 span{color:var(--gold)}
+.home .sub{font-size:40px;color:var(--teal);margin:12px 0 6px}
+.home .by{font-size:36px;color:var(--muted);margin-bottom:26px}
+.big{font-size:44px;min-height:100px;padding:10px 50px;border-radius:22px;border:none;background:var(--navy);color:#fff}
+.fig{margin:0;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:18px;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:calc(28px*var(--fs));color:var(--muted);margin-top:6px}
+/* criteria */
+.crit{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin:6px 0 22px}
+.crit div{background:var(--card);border:2px solid var(--line);border-right:10px solid var(--teal);border-radius:16px;padding:10px 20px;font-size:calc(34px*var(--fs));line-height:1.35}
+.plan{display:flex;gap:6px}
+.pl{flex:var(--w);background:var(--teal-soft);border-radius:12px;padding:6px 8px;font-size:24px;line-height:1.25;text-align:center;color:var(--navy);min-width:0}
+.pl b{display:block;font-family:var(--num);font-size:24px;color:var(--teal)}
+/* overview */
+.ovw{display:flex;align-items:stretch;gap:10px;height:570px}
+.ov-col{flex:1;border:3px solid;border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;background:#fff}
+.ov-num{position:absolute;top:12px;right:14px;width:56px;height:56px;border-radius:50%;color:#fff;font-family:var(--display);font-size:34px;display:flex;align-items:center;justify-content:center}
+.ov-img{height:170px;display:flex;align-items:center}
+.ov-img svg{height:170px;width:auto}
+.ov-t{font-family:var(--display);font-size:calc(44px*var(--fs));line-height:1.1;text-align:center}
+.ov-list{margin:0;padding:0 30px 0 0;font-size:calc(33px*var(--fs));line-height:1.45;align-self:stretch}
+.ov-ar{align-self:center;font-size:52px;color:#ec4f86}
+/* element circles & flow */
+.flow{display:flex;align-items:center;justify-content:center;gap:18px}
+.flow .ar{font-size:60px;color:#ec4f86;font-family:var(--num)}
+.lump{display:flex;flex-direction:column;align-items:center;gap:4px}
+.lc{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:700;font-size:56px;color:#fff;box-shadow:inset 0 -8px 0 #0002}
+.ln{font-size:calc(30px*var(--fs));color:var(--navy)}
+.lp{font-family:var(--num);font-weight:700;font-size:calc(40px*var(--fs));color:var(--pink);direction:ltr;white-space:nowrap}
+.stepbox{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px 22px;text-align:center;min-width:220px}
+.stepbox .lab{font-size:calc(26px*var(--fs));color:var(--teal)}
+.stepbox .v{font-family:var(--num);font-weight:700;font-size:calc(42px*var(--fs));color:var(--navy);direction:ltr;white-space:nowrap}
+.formula{font-family:var(--num);font-weight:700;font-size:calc(110px*var(--fs));color:var(--navy);background:var(--gold-soft);border:4px solid var(--gold);border-radius:30px;padding:0 40px;line-height:1.3;direction:ltr}
+/* steps */
+.steps{display:flex;flex-direction:column;gap:8px}
+.st{display:flex;align-items:center;gap:18px;background:var(--card);border:2px solid var(--line);border-right:12px solid var(--teal);border-radius:18px;padding:3px 22px;font-size:calc(34px*var(--fs))}
+.st .k{flex:none;font-family:var(--display);font-size:40px;color:#fff;background:var(--teal);width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.st.fin{border-right-color:var(--gold);background:var(--gold-soft)}
+.st.fin .k{background:var(--gold)}
+.eqline{text-align:center;font-family:var(--num);font-weight:700;font-size:calc(54px*var(--fs));color:var(--navy);direction:ltr;background:#fff;border:2px solid var(--line);border-radius:20px;padding:6px 0;margin-bottom:12px}
+.eqline .u{display:inline-block;margin:0 10px;color:var(--pink)}
+/* bridge */
+.bridge{display:grid;grid-template-columns:1fr 210px 1fr 210px 1fr 210px 1fr;align-items:center;gap:0}
+.bb{border:4px solid;border-radius:26px;padding:16px 10px;text-align:center;font-size:calc(38px*var(--fs));font-weight:700;min-height:170px;display:flex;flex-direction:column;justify-content:center;background:#fff}
+.bb small{font-weight:500;font-size:.7em;color:var(--muted)}
+.ba{display:flex;flex-direction:column;align-items:center;color:#ec4f86;font-size:28px;font-weight:700;text-align:center;line-height:1.2}
+.ba .arr{font-size:64px;line-height:1;font-family:var(--num)}
+.ba .op{font-family:var(--num);color:var(--navy);font-size:30px;direction:ltr}
+/* memory cards */
+.hk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hk-c{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;min-height:380px;justify-content:center;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.hk-c svg{height:150px;width:auto}
+.hk-n{font-family:var(--display);font-size:calc(42px*var(--fs));color:var(--navy);line-height:1.15}
+.hk-h{font-size:calc(38px*var(--fs));font-weight:700;line-height:1.35}
+.hk-h b{color:var(--pink)}
+.hk-u{font-size:calc(30px*var(--fs));color:var(--muted)}
+/* assessment banners */
+.assess{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+.as-tag{font-family:var(--display);font-size:70px;color:#fff;background:var(--navy);border-radius:999px;padding:6px 60px}
+.as-line{font-size:56px;color:var(--navy);font-weight:700}
+.as-sub{font-size:44px;color:var(--teal)}
+.as-ph{font-size:34px;color:var(--warn);background:var(--warn-soft);border:3px dashed var(--warn);border-radius:20px;padding:14px 30px;max-width:1300px}
+/* mind map */
+.mm{position:relative;height:560px}
+.mm-root{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--navy);color:#fff;font-family:var(--display);font-size:46px;border-radius:999px;padding:18px 46px;text-align:center;line-height:1.15;z-index:2}
+.mm svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.mm-b{position:absolute;width:640px;min-height:190px;border:4px solid;border-radius:26px;background:#fff;padding:12px 22px;box-sizing:border-box;cursor:zoom-in;z-index:2}
+.mm-b .t{font-family:var(--display);font-size:42px;line-height:1.1}
+.mm-b .a{font-size:33px;line-height:1.5}
+.blank{display:inline-block;min-width:150px;border-bottom:3px dotted var(--muted);color:transparent}
+.mm.sol .blank{color:var(--pink);border-bottom-color:transparent;font-weight:700}
+.mmbtns{display:flex;gap:14px;justify-content:center;margin-top:6px}
+#zoom .zin{background:#fff;border-radius:30px;padding:40px 56px;width:1400px;box-sizing:border-box;border:6px solid}
+#zoom .zin .t{font-family:var(--display);font-size:72px}
+#zoom .zin .a{font-size:52px;line-height:1.6}
+/* sandwich grid */
+.two{display:grid;grid-template-columns:860px 1fr;gap:40px;align-items:start}
+.two>*{min-width:0}
+.tag{display:inline-block;background:var(--gold-soft);color:#6b4f0d;border-radius:999px;padding:0 22px;font-size:calc(28px*var(--fs));font-weight:700}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.def{border-radius:20px;padding:12px 22px;font-size:calc(32px*var(--fs));line-height:1.4}
+.def b{font-family:var(--display);font-weight:400;font-size:1.25em;display:block}
+.tbl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;direction:ltr}
+.tbl div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:2px 6px;font-family:var(--num);font-weight:700;font-size:calc(40px*var(--fs));color:var(--navy)}
+.tbl .h{background:var(--teal-soft);font-size:calc(34px*var(--fs))}
+.tbl .q{color:var(--pink)}
+.ft{display:grid;grid-template-columns:420px 1fr 1fr;gap:8px;direction:rtl}
+.ft>div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:0 14px;font-size:calc(34px*var(--fs));text-align:center}
+.ft .lb{background:var(--teal-soft);color:var(--navy);font-weight:700;text-align:right}
+.ft .hd{background:var(--navy);color:#fff;font-family:var(--num);font-weight:700}
+.ft .v{font-family:var(--num);font-weight:700;color:var(--navy);direction:ltr}
+.ft .f{background:var(--gold-soft);border-color:var(--gold);color:var(--navy);font-family:var(--num);font-weight:700;font-size:calc(44px*var(--fs));grid-column:2/4;direction:ltr;line-height:1.3}
+.xm{display:inline-grid;grid-template-columns:auto auto auto;gap:2px 18px;align-items:center;justify-items:center;font-family:var(--num);font-weight:700;direction:ltr;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 26px;font-size:calc(40px*var(--fs));color:var(--navy);position:relative}
+.xm .c{color:#c0392b}.xm .s{color:var(--pink);font-family:var(--ruqaa)}
+.xm .x{grid-column:1/4;font-size:.72em;color:#1b6e44;font-family:var(--num);direction:rtl}
+.cmp{display:flex;align-items:center;justify-content:center;gap:30px;font-family:var(--num);font-weight:700;direction:ltr}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font-size:calc(48px*var(--fs));color:var(--navy)}
+.fr .d{border-top:4px solid var(--navy);color:#c0392b;padding:0 16px}
+.lim{border-radius:999px;padding:4px 26px;font-family:var(--ruqaa);font-size:calc(32px*var(--fs));font-weight:700;direction:rtl}
+.lim.a{background:#fde3d6;color:#9a4a12;border:3px solid #e8a27c}.lim.b{background:#dcecf7;color:#14305c;border:3px solid #8db8db}
+.tf .qa{margin-bottom:8px;padding:4px 20px}.tf .qa-a{margin-top:4px;padding:2px 18px}
+.cmpt{display:grid;grid-template-columns:330px 1fr 1fr;gap:8px}
+.cmpt>div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 16px;font-size:calc(32px*var(--fs));text-align:center}
+.cmpt .ch{color:#fff;font-weight:700;border:none}.cmpt .ch:first-child{background:none}
+.cmpt .cl{background:var(--teal-soft);font-weight:700;color:var(--navy);text-align:right}
+.trib svg{height:600px;width:auto;display:block;margin:0 auto}
+.bigx .ask{font-size:calc(40px*var(--fs))}
+.bigx .eqline{font-size:calc(62px*var(--fs))}
+.bigx .st{font-size:calc(44px*var(--fs));padding:6px 22px}
+.bigx .st .k{width:62px;height:62px;font-size:42px}
+.bigx .qa-q,.bigx .qa-a{font-size:calc(46px*var(--fs))}
+.cmpt.g4,.cmpt.g3,.cmpt.g4b{direction:ltr}
+.cmpt.g4 .cl{direction:rtl;text-align:left}
+.cmpt.g4{grid-template-columns:330px 1fr 1fr 1fr}
+.cmpt.g3{grid-template-columns:1fr 1fr 1fr}
+.cmpt.g4b{grid-template-columns:1fr 1fr 1fr 1fr}
+.bigx .cmpt>div{font-size:calc(42px*var(--fs))}
+.cmpt .q2{color:var(--pink);font-weight:700}
+#screen.chm .bigx{zoom:.86}
+#screen.chm .lawbig{font-size:110px;margin:4px auto 14px}
+#screen.chm .cmpt>div{padding:2px 16px}
+#screen.chm .rule{padding:6px 26px}
+#screen.chm .trib svg{height:540px}
+#screen.chm .fig.short svg{height:195px}
+#screen.chm .fig.tiny svg{height:190px}
+.cmpt.g3h{grid-template-columns:330px 1fr 1fr}
+.cmpt.g3h>div{font-size:calc(42px*var(--fs));padding:8px 16px}
+.lawbig{font-family:var(--num);font-weight:700;font-size:calc(130px*var(--fs));color:var(--navy);text-align:center;background:var(--gold-soft);border:5px solid var(--gold);border-radius:34px;margin:10px auto 22px;width:max-content;padding:0 60px;direction:ltr}
+.defs3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.defs3>div{background:#fff;border:3px solid var(--line);border-radius:22px;padding:12px;text-align:center;font-size:calc(36px*var(--fs));display:flex;flex-direction:column;align-items:center}
+.defs3 b{font-family:var(--num);font-size:calc(64px*var(--fs));color:var(--pink)}
+.defs3 span{color:var(--teal);font-size:.85em}
+.tder{display:flex;flex-direction:column;gap:22px}
+.tder>div{background:#fff;border:3px solid var(--line);border-right:14px solid var(--teal);border-radius:22px;padding:12px 26px;font-size:calc(58px*var(--fs));display:flex;flex-direction:column}
+.tder span.lb{font-size:calc(28px*var(--fs));color:var(--teal);font-weight:700}
+.units{display:grid;grid-template-columns:300px 1fr 300px;gap:24px;align-items:center;margin-top:10px}
+.ub{border:5px solid;border-radius:30px;background:#fff;text-align:center;padding:16px;font-size:calc(32px*var(--fs))}
+.ub .ubig{font-family:var(--num);font-weight:700;font-size:calc(110px*var(--fs));color:var(--navy);line-height:1.1}
+.uar{display:flex;flex-direction:column;gap:26px;font-size:calc(40px*var(--fs));font-weight:700;text-align:center}
+.fig.f290 svg{height:290px;width:auto;margin:0 auto}
+#screen.chm .fig.f290 svg{height:225px}
+.fig.f420 svg{max-height:560px;width:auto;margin:0 auto}
+#screen.chm .fig.f420 svg{max-height:520px}
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 18px;margin-top:6px}
+.bln{background:none;border:none;padding:0;border-radius:24px}
+.bln svg{width:100%;height:255px;display:block}
+.fig.tiny svg{height:215px;width:auto;margin:0 auto}
+.fig.tiny figcaption{margin-top:0}
+.fig.short svg{height:235px;width:auto;margin:0 auto}
+.fig.mid svg{max-height:470px;width:auto;margin:0 auto}
+.bln:hover svg{transform:translateY(-8px);transition:transform .2s}
+.bln.pop{opacity:.6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage" dir="rtl" lang="ar">
+  <header id="top">
+    <div id="brand">المعايرة <b>والمحاليل</b></div>
+    <div id="where"></div>
+    <button class="tb" id="bMenu">قائمة المراحل</button>
+    <button class="tb" id="bMode" aria-pressed="false">وضع الشرح</button>
+    <button class="tb" id="bFsDown" aria-label="تصغير الخط">أ−</button>
+    <button class="tb" id="bFsUp" aria-label="تكبير الخط">أ+</button>
+    <button class="tb" id="bSound" aria-pressed="false">الصوت مغلق</button>
+    <button class="tb" id="bFull">ملء الشاشة</button>
+    <button class="tb" id="bSet">الإعدادات</button>
+  </header>
+  <nav id="phases" aria-label="مراحل الحصة"></nav>
+  <main id="screen" tabindex="-1"></main>
+  <div id="teams" hidden></div>
+  <footer id="bottom">
+    <button class="cb" id="bPrev">→ السابق</button>
+    <button class="cb hint" id="bHint">تلميح</button>
+    <button class="cb reveal" id="bReveal">إظهار التفسير</button>
+    <button class="cb" id="bRetry">إعادة المحاولة</button>
+    <div id="prog"></div>
+    <button class="cb primary" id="bNext">التالي ←</button>
+  </footer>
+  <div class="ov" id="ovMenu" hidden><div class="panel"><h2>قائمة المراحل</h2><div class="menu-grid" id="menuGrid"></div>
+    <div style="margin-top:20px;text-align:left"><button class="cb" data-close="ovMenu">إغلاق</button></div></div></div>
+  <div class="ov" id="ovSet" hidden><div class="panel" id="setPanel"></div></div>
+  <div class="ov" id="zoom" hidden></div>
+</div>
+</div>
+
+<script>
+/* ---------- small helpers ---------- */
+const $=s=>document.querySelector(s);
+const N=x=>'<span class="n">'+x+'</span>';
+const E=x=>'<span class="eq">'+x+'</span>';
+function lump(sym,name,mass,color){return '<div class="lump"><div class="lc" style="background:'+color+'">'+sym+'</div><div class="ln">'+name+'</div>'+(mass?'<div class="lp">'+mass+'</div>':'')+'</div>';}
+
+/* ---------- illustrations (inline SVG) ---------- */
+function bk(x,y,s,col,lvl,txt,fs){
+ const w=50*s,h=150*s,top=y+h*(1-lvl);
+ return `<g><path d="M${x-w} ${y} L${x-w} ${y+h-20*s} Q${x-w} ${y+h} ${x-w+20*s} ${y+h} L${x+w-20*s} ${y+h} Q${x+w} ${y+h} ${x+w} ${y+h-20*s} L${x+w} ${y}" fill="#ffffff" stroke="#24467d" stroke-width="${4*Math.min(s,1.4)}"/>
+ <path d="M${x-w+3} ${top} L${x+w-3} ${top} L${x+w-3} ${y+h-20*s} Q${x+w-3} ${y+h-3} ${x+w-20*s} ${y+h-3} L${x-w+20*s} ${y+h-3} Q${x-w+3} ${y+h-3} ${x-w+3} ${y+h-20*s}Z" fill="${col}"/>
+ <path d="M${x-w-8*s} ${y} L${x-w+6} ${y}" stroke="#24467d" stroke-width="${4*Math.min(s,1.4)}"/>
+ ${txt?`<text x="${x}" y="${top+(y+h-top)/2+(fs||30*s)*.35}" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="${fs||30*s}" fill="#14305c">${txt}</text>`:''}</g>`;}
+function flask(x,y,s,col,txt,fs){
+ const n=16*s;
+ return `<g><path d="M${x-n} ${y} L${x-n} ${y+45*s} L${x-62*s} ${y+130*s} Q${x-68*s} ${y+148*s} ${x-50*s} ${y+148*s} L${x+50*s} ${y+148*s} Q${x+68*s} ${y+148*s} ${x+62*s} ${y+130*s} L${x+n} ${y+45*s} L${x+n} ${y}" fill="#ffffff" stroke="#24467d" stroke-width="${4*Math.min(s,1.4)}"/>
+ <path d="M${x-40*s} ${y+92*s} L${x+40*s} ${y+92*s} L${x+60*s} ${y+132*s} Q${x+64*s} ${y+145*s} ${x+48*s} ${y+145*s} L${x-48*s} ${y+145*s} Q${x-64*s} ${y+145*s} ${x-60*s} ${y+132*s}Z" fill="${col}"/>
+ ${txt?`<text x="${x}" y="${y+128*s}" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="${fs||22*s}" fill="#14305c">${txt}</text>`:''}</g>`;}
+function triSVG(top,topU,bl,blU,br,brU){
+ return `<svg viewBox="0 0 520 420" role="img" aria-label="مثلث القانون" style="direction:ltr">
+  <rect width="520" height="420" rx="24" fill="#eef5f7"/>
+  <path d="M260 40 L470 380 L50 380Z" fill="#fff" stroke="#14305c" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="140" y1="235" x2="380" y2="235" stroke="#14305c" stroke-width="6"/><line x1="260" y1="235" x2="260" y2="380" stroke="#14305c" stroke-width="6"/>
+  <text x="260" y="178" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="60" fill="#c2185b">${top}</text>
+  <text x="260" y="218" text-anchor="middle" font-family="Readex Pro" font-size="24" fill="#46586b">${topU}</text>
+  <text x="185" y="312" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="50" fill="#0b7f80">${bl}</text>
+  <text x="185" y="352" text-anchor="middle" font-family="Readex Pro" font-size="22" fill="#46586b">${blU}</text>
+  <text x="340" y="312" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="50" fill="#24467d">${br}</text>
+  <text x="340" y="352" text-anchor="middle" font-family="Readex Pro" font-size="22" fill="#46586b">${brU}</text>
+ </svg>`;}
+function setupSVG(){
+ let ticks='';for(let i=0;i<10;i++)ticks+=`<line x1="372" y1="${70+i*24}" x2="386" y2="${70+i*24}" stroke="#14305c" stroke-width="2"/>`;
+ return `<svg viewBox="0 0 760 560" role="img" aria-label="جهاز المعايرة: سحاحة فوق دورق مخروطي" style="direction:ltr">
+  <rect width="760" height="560" rx="26" fill="#eef5f7"/>
+  <rect x="150" y="510" width="300" height="22" rx="6" fill="#14305c"/><rect x="190" y="40" width="14" height="472" fill="#46586b"/>
+  <rect x="200" y="150" width="160" height="12" fill="#46586b"/>
+  <rect x="362" y="40" width="36" height="300" rx="6" fill="#fff" stroke="#24467d" stroke-width="4"/>
+  <rect x="366" y="110" width="28" height="226" fill="#fde3ec"/>${ticks}
+  <path d="M370 340 L390 340 L384 372 L376 372Z" fill="#fff" stroke="#24467d" stroke-width="4"/>
+  <rect x="356" y="346" width="48" height="10" rx="4" fill="#b98a1f"/>
+  <line x1="380" y1="372" x2="380" y2="395" stroke="#24467d" stroke-width="4"/>
+  ${flask(380,358,1.0,'#f4d03f','')}
+  <g font-family="Baloo Bhaijaan 2" font-weight="700" font-size="30" fill="#14305c">
+   <line x1="405" y1="90" x2="520" y2="90" stroke="#c2185b" stroke-width="3"/><text x="530" y="100" fill="#c2185b">السحاحة (الحمض)</text>
+   <line x1="408" y1="351" x2="520" y2="300" stroke="#b98a1f" stroke-width="3"/><text x="530" y="308" fill="#7a5a0f">الصنبور</text>
+   <line x1="430" y1="470" x2="520" y2="440" stroke="#0b7f80" stroke-width="3"/><text x="530" y="440" fill="#0b7f80">الدورق المخروطي</text>
+   <text x="530" y="478" fill="#0b7f80" font-size="26">(قلوي + كاشف)</text>
+   <text x="120" y="140" text-anchor="middle" font-size="26" fill="#46586b">الحامل</text>
+  </g></svg>`;}
+const SVG={};
+SVG.setup=setupSVG();
+SVG.burette=`<svg viewBox="0 0 300 220" aria-hidden="true" style="direction:ltr"><rect width="300" height="220" rx="20" fill="#fde3ec"/>
+ <rect x="135" y="14" width="30" height="150" rx="5" fill="#fff" stroke="#24467d" stroke-width="4"/><rect x="139" y="50" width="22" height="112" fill="#f7c6d6"/>
+ ${[0,1,2,3,4,5].map(i=>`<line x1="141" y1="${30+i*24}" x2="152" y2="${30+i*24}" stroke="#14305c" stroke-width="2"/>`).join('')}
+ <rect x="125" y="170" width="50" height="10" rx="4" fill="#b98a1f"/><path d="M142 164 L158 164 L153 200 L147 200Z" fill="#fff" stroke="#24467d" stroke-width="3"/></svg>`;
+SVG.pipette=`<svg viewBox="0 0 300 220" aria-hidden="true" style="direction:ltr"><rect width="300" height="220" rx="20" fill="#eef5f7"/>
+ <rect x="145" y="10" width="10" height="70" fill="#fff" stroke="#24467d" stroke-width="3"/><ellipse cx="150" cy="110" rx="26" ry="34" fill="#fff9d6" stroke="#24467d" stroke-width="4"/>
+ <path d="M146 142 L154 142 L152 205 L148 205Z" fill="#fff" stroke="#24467d" stroke-width="3"/><line x1="138" y1="40" x2="162" y2="40" stroke="#c2185b" stroke-width="3"/>
+ <text x="205" y="118" font-family="Readex Pro" font-weight="700" font-size="28" fill="#14305c">25 mL</text></svg>`;
+SVG.flaskI=`<svg viewBox="0 0 300 220" aria-hidden="true" style="direction:ltr"><rect width="300" height="220" rx="20" fill="#f6ebcc"/>${flask(150,30,1.15,'#f4d03f','')}</svg>`;
+SVG.indic=`<svg viewBox="0 0 300 220" aria-hidden="true" style="direction:ltr"><rect width="300" height="220" rx="20" fill="#eef5f7"/>
+ ${flask(85,50,.95,'#f4d03f','')}<text x="150" y="150" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="40" fill="#ec4f86">→</text>${flask(215,50,.95,'#f2a5c0','')}</svg>`;
+SVG.endpoint=`<svg viewBox="0 0 1000 340" role="img" aria-label="لون الكاشف أصفر في القلوي ثم وردي عند نقطة النهاية" style="direction:ltr">
+ <rect width="1000" height="340" rx="26" fill="#eef5f7"/>
+ ${flask(250,40,1.6,'#f4d03f','')}<text x="500" y="200" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="80" fill="#ec4f86">→</text>${flask(750,40,1.6,'#f2a5c0','')}
+ <text x="250" y="325" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="40" fill="#7a5a0f">قلوي + كاشف: أصفر</text>
+ <text x="750" y="325" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="40" fill="#c2185b">نقطة النهاية: وردي</text></svg>`;
+
+const PHASES=[
+ {k:'crit',name:'معايير النجاح',min:2},
+ {k:'warm',name:'التمهيد',min:3},
+ {k:'exp',name:'الشرح',min:13},
+ {k:'game',name:'لعبة الدوارق',min:6},
+ {k:'form',name:'نشاط جماعي',min:7},
+ {k:'sum',name:'نشاط فردي',min:6},
+ {k:'map',name:'الخريطة الذهنية',min:3}
+];
+const S=[];
+S.push({ph:'crit',title:'البداية',html:()=>`<div class="home"><div>
+  <h1>حسابات تتضمن<br><span>محاليل متفاعلة</span></h1>
+  <div class="sub">الحصة الثانية: المعايرة • الدرس ٣-٥ (صـ ${N('71–77')})</div>
+  <div class="by">إعداد: أ. رتاج الراسبي</div>
+  <button class="big" onclick="go(1)">ابدئي الدرس ←</button></div>
+  <figure class="fig f420">${SVG.setup}</figure></div>`});
+S.push({ph:'crit',title:'معايير النجاح',html:()=>`<h1 class="t">معايير النجاح <small>في نهاية الحصة أستطيع أن:</small></h1>
+ <div class="crit">
+  <div>أعرّف المحلول القياسي والمعايرة.</div>
+  <div>أسمّي أدوات المعايرة ووظيفة كل أداة.</div>
+  <div>أرتّب خطوات المعايرة وأحدّد نقطة النهاية.</div>
+  <div>أحسب حجم الحمض المستخدم من قراءتي السحاحة.</div>
+  <div>أحسب التركيز المولي أو الحجم لمحلول من نتائج المعايرة.</div>
+  <div>أربط طرائق الحساب: الكتلة والحجم والتركيز.</div>
+ </div>
+ <div class="plan">${PHASES.map(p=>`<div class="pl" style="--w:${p.min}"><b>${p.min} د</b>${p.name}</div>`).join('')}</div>`});
+S.push({ph:'warm',title:'تمهيد: تذكّري التركيز المولي',steps:3,hint:'n = c × V والحجم باللتر.',html:()=>`<h1 class="t">تمهيد: تذكّري الحصة الماضية</h1><div class="bigx">
+ <div class="qa"><div class="qa-q" data-q="1"><span class="qa-n">1</span>ما قانون عدد المولات في المحلول؟</div><div class="qa-a r" data-r="1">${E('n = c × V')}</div></div>
+ <div class="qa"><div class="qa-q" data-q="2"><span class="qa-n">2</span>كم مولًا في ${E('25 mL')} من محلول تركيزه ${E('0.10 mol/L')}؟</div><div class="qa-a r" data-r="2">${E('0.10 × 0.025 = 0.0025 mol')}</div></div>
+ <div class="qa"><div class="qa-q" data-q="3"><span class="qa-n">3</span>عندي حمض ما أعرف تركيزه … كيف أعرفه؟</div><div class="qa-a r" data-r="3">بالمعايرة! درس اليوم</div></div></div>`});
+S.push({ph:'exp',title:'١) المعايرة والمحلول القياسي',steps:3,hint:'القياسي = تركيزه معروف بدقة.',html:()=>`<h1 class="t">١) ما هي المعايرة؟ <small>صـ ${N(71)}</small></h1>
+ <div class="two" style="grid-template-columns:640px 1fr;align-items:center"><figure class="fig f420">${SVG.setup}</figure>
+ <div style="display:flex;flex-direction:column;gap:18px">
+  <div class="def r" data-r="1" style="background:var(--teal-soft);font-size:38px"><b style="color:var(--teal)">المعايرة</b>نضيف حمضًا إلى قلوي بكمية مضبوطة حتى يتعادلا، لنعرف تركيز المحلول المجهول</div>
+  <div class="def r" data-r="2" style="background:var(--gold-soft);font-size:38px"><b style="color:#7a5a0f">المحلول القياسي</b>محلول نحضّره بعناية فيكون تركيزه معروفًا بدقة</div>
+  <div class="rule r" data-r="3" style="font-size:36px">نعرف تركيز واحد ← نحسب تركيز الثاني</div></div></div>`});
+S.push({ph:'exp',title:'٢) أدوات المعايرة',steps:4,hint:'كل أداة لها شغلة وحدة.',html:()=>`<h1 class="t">٢) أدوات المعايرة <small>الشكل ٦-٣</small></h1>
+ <div class="hk">
+  <div class="hk-c">${SVG.burette}<div class="hk-n">السحاحة</div><div class="hk-h r" data-r="1">نضع فيها <b>الحمض</b> ونقيس الحجم المضاف بدقة</div></div>
+  <div class="hk-c">${SVG.pipette}<div class="hk-n">الماصة</div><div class="hk-h r" data-r="2">تنقل ${E('25 mL')} بالضبط من <b>القلوي</b></div></div>
+  <div class="hk-c">${SVG.flaskI}<div class="hk-n">الدورق المخروطي</div><div class="hk-h r" data-r="3">فيه <b>القلوي</b> مع قطرات الكاشف</div></div>
+  <div class="hk-c">${SVG.indic}<div class="hk-n">الكاشف</div><div class="hk-h r" data-r="4">الميثيل البرتقالي: <b>يتغيّر لونه</b> عند نقطة النهاية</div></div>
+ </div>`});
+S.push({ph:'exp',title:'٢) الكاشف ونقطة النهاية',steps:2,hint:'قطرة وحدة تغيّر اللون.',html:()=>`<h1 class="t">الكاشف ونقطة النهاية</h1>
+ <figure class="fig f290" style="padding:8px">${SVG.endpoint}</figure>
+ <div class="rule r" data-r="1" style="margin-top:16px;font-size:42px"><b>نقطة النهاية:</b> اللحظة التي يتغيّر فيها لون المحلول بوضوح … بقطرة واحدة فقط</div>
+ <div class="memo r" data-r="2" style="margin-top:14px;font-size:34px"><div class="lab">عندها</div>يكون الحمض قد عادل القلوي تمامًا، فنوقف ونقرأ السحاحة</div>`});
+S.push({ph:'exp',title:'٣) خطوات المعايرة',steps:5,hint:'الحجم = النهائية − الابتدائية',html:()=>`<h1 class="t">٣) خطوات المعايرة <small>الشكل ٧-٣ صـ ${N(72)}</small></h1>
+ <div class="bigx"><div class="steps">
+  <div class="st r" data-r="1"><span class="k">1</span>بالماصة: ${E('25 mL')} من القلوي في الدورق + قطرات الكاشف</div>
+  <div class="st r" data-r="2"><span class="k">2</span>نملأ السحاحة بالحمض ونسجّل القراءة الابتدائية</div>
+  <div class="st r" data-r="3"><span class="k">3</span>نضيف الحمض ببطء مع التحريك حتى يتغيّر اللون</div>
+  <div class="st r" data-r="4"><span class="k">4</span>نسجّل القراءة النهائية: الحجم = النهائية − الابتدائية</div>
+  <div class="st fin r" data-r="5"><span class="k">5</span>نكرر حتى قراءتين فرقهما ≤ ${E('0.10 mL')} ونأخذ المتوسط</div></div></div>`});
+S.push({ph:'exp',title:'٣) قراءات السحاحة والمتوسط',steps:4,hint:'نختار القراءتين المتقاربتين فقط.',html:()=>`<h1 class="t">قراءات السحاحة والمتوسط <small>مثال توضيحي</small></h1>
+ <div class="cmpt" style="grid-template-columns:300px 1fr 1fr 1fr">
+  <div class="ch"></div><div class="ch" style="background:#7b8794">التجربة ١ (تقريبية)</div><div class="ch" style="background:#0b7f80">التجربة ٢</div><div class="ch" style="background:#0b7f80">التجربة ٣</div>
+  <div class="cl">النهائية ${E('(mL)')}</div><div>${E('21.00')}</div><div>${E('20.60')}</div><div>${E('40.75')}</div>
+  <div class="cl">الابتدائية ${E('(mL)')}</div><div>${E('0.10')}</div><div>${E('0.50')}</div><div>${E('20.60')}</div>
+  <div class="cl r" data-r="1">الحجم ${E('(mL)')}</div><div class="r" data-r="1">${E('20.90')}</div><div class="r q2" data-r="1">${E('20.10')}</div><div class="r q2" data-r="1">${E('20.15')}</div>
+ </div>
+ <div class="rule r" data-r="2" style="margin-top:14px">نختار ٢ و ٣: فرقهما ${E('0.05 mL')} ≤ ${E('0.10 mL')}</div>
+ <div class="def r" data-r="3" style="background:var(--gold-soft);font-size:38px;margin-top:12px;text-align:center">المتوسط: ${E('(20.10 + 20.15) ÷ 2 = 20.13 mL')}</div>
+ <div class="memo r" data-r="4" style="margin-top:12px;font-size:32px"><div class="lab">ليش ما ناخذ التجربة ١؟</div>لأنها تقريبية (أول محاولة) وبعيدة عن الباقي</div>`});
+S.push({ph:'exp',title:'٤) جسر المعايرة',steps:4,hint:'نفس الجسر: مولات ← نسبة ← المطلوب',html:()=>`<h1 class="t">٤) جسر المعايرة: ٣ خطوات</h1>
+ <div class="bridge" style="margin-top:20px">
+  <div class="bb" style="border-color:#24467d">المحلول المعلوم<small>(${E('c')} و ${E('V')})</small></div>
+  <div class="ba r" data-r="1"><span>①</span><span class="arr">←</span><span class="op">n = c × V</span></div>
+  <div class="bb r" data-r="1" style="border-color:#0b7f80">مولاته<small>(mol)</small></div>
+  <div class="ba r" data-r="2"><span>②</span><span class="arr">←</span><span>النسبة من<br>المعادلة</span></div>
+  <div class="bb r" data-r="2" style="border-color:#0b7f80">مولات المجهول<small>(mol)</small></div>
+  <div class="ba r" data-r="3"><span>③</span><span class="arr">←</span><span class="op">c = n ÷ V</span></div>
+  <div class="bb r" data-r="3" style="border-color:#c2185b">تركيز المجهول<small>(أو حجمه: ${E('V = n ÷ c')})</small></div>
+ </div>
+ <div class="memo r" data-r="4" style="margin-top:28px;font-size:36px"><div class="lab">انتبهي</div>كل محلول له حجمه وتركيزه: اختاري الرقم الصحيح لكل محلول، وحوّلي ${E('mL')} إلى ${E('L')}</div>`});
+S.push({ph:'exp',title:'٤) مثال ٩-٣',steps:4,hint:'النسبة 1 : 1',html:()=>`<h1 class="t">مثال ٩-٣ <small>صـ ${N(73)}</small></h1>
+ <div class="bigx"><div class="ask">${E('20 mL')} من ${E('HCl')} تعادل ${E('25 mL')} من ${E('NaOH')} تركيزه ${E('0.10 mol/L')}. ما تركيز الحمض؟</div>
+ <div class="eqline" style="margin-top:10px">NaOH + HCl → NaCl + H<sub>2</sub>O</div>
+ <div class="steps">
+  <div class="st r" data-r="1"><span class="k">1</span>مولات ${E('NaOH')}: ${E('0.10 × 0.025 = 0.0025 mol')}</div>
+  <div class="st r" data-r="2"><span class="k">2</span>النسبة ${E('1 : 1')} ← ${E('0.0025 mol HCl')}</div>
+  <div class="st r" data-r="3"><span class="k">3</span>${E('c = n ÷ V = 0.0025 ÷ 0.020')}</div>
+  <div class="st fin r" data-r="4"><span class="k">✓</span>${E('= 0.125 mol/L')}</div></div></div>`});
+S.push({ph:'exp',title:'٤) مثال ١٠-٣',steps:4,hint:'1 mol حمض يعادل 2 mol قلوي.',html:()=>`<h1 class="t">مثال ١٠-٣: نسبة ليست 1 : 1 <small>صـ ${N(74)}</small></h1>
+ <div class="bigx"><div class="ask">${E('16.7 mL')} من ${E('H<sub>2</sub>SO<sub>4</sub>')} تركيزه ${E('0.015 mol/L')} عادلت ${E('KOH')} تركيزه ${E('0.05 mol/L')}. ما حجم ${E('KOH')}؟</div>
+ <div class="eqline" style="margin-top:10px">H<sub>2</sub>SO<sub>4</sub> + 2KOH → K<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</div>
+ <div class="steps">
+  <div class="st r" data-r="1"><span class="k">1</span>${E('n = 0.015 × 0.0167 = 0.000251 mol')}</div>
+  <div class="st r" data-r="2"><span class="k">2</span>النسبة ${E('1 : 2')} ← ${E('0.000251 × 2 = 0.000502 mol KOH')}</div>
+  <div class="st r" data-r="3"><span class="k">3</span>${E('V = n ÷ c = 0.000502 ÷ 0.05')}</div>
+  <div class="st fin r" data-r="4"><span class="k">✓</span>${E('= 0.01 L = 10 mL')}</div></div></div>`});
+S.push({ph:'exp',title:'ربط ختامي: الشكل ٨-٣',steps:4,hint:'كل حالة لها قانونها، والمول هو الجسر.',html:()=>`<h1 class="t">ربط ختامي: كل الوحدة في شاشة <small>الشكل ٨-٣ صـ ${N(77)}</small></h1>
+ <div class="cmpt" style="grid-template-columns:300px 1fr 1fr 1fr">
+  <div class="ch"></div><div class="ch" style="background:#14305c">صلب أو سائل</div><div class="ch" style="background:#0b7f80">غاز</div><div class="ch" style="background:#c2185b">محلول</div>
+  <div class="cl r" data-r="1">نقيس</div><div class="r" data-r="1">الكتلة</div><div class="r" data-r="1">الحجم</div><div class="r" data-r="1">التركيز والحجم</div>
+  <div class="cl r" data-r="2">إلى مولات</div><div class="r" data-r="2" style="font-size:40px">${E('m ÷ Mr')}</div><div class="r" data-r="2" style="font-size:40px">${E('V ÷ 24')}</div><div class="r" data-r="2" style="font-size:40px">${E('c × V')}</div>
+  <div class="cl r" data-r="3">من مولات</div><div class="r" data-r="3" style="font-size:40px">${E('n × Mr')}</div><div class="r" data-r="3" style="font-size:40px">${E('n × 24')}</div><div class="r" data-r="3" style="font-size:40px">${E('n ÷ V')}</div>
+ </div>
+ <div class="rule r" data-r="4" style="margin-top:16px;font-size:40px">وفي الوسط دائمًا: <b>النسبة من المعادلة الموزونة</b></div>`});
+/* game */
+const GAME=[
+ ['أي أداة نضع فيها الحمض؟','السحاحة'],
+ ['أي أداة تنقل ${E("25 mL")} من القلوي بدقة؟','الماصة'],
+ ['لون الميثيل البرتقالي في القلوي؟','أصفر'],
+ ['لونه عند نقطة النهاية؟','وردي'],
+ ['ما المحلول القياسي؟','محلول تركيزه معروف بدقة'],
+ ['الابتدائية ${E("1.20 mL")} والنهائية ${E("21.20 mL")}: كم الحجم؟','${E("21.20 − 1.20 = 20.00 mL")}'],
+ ['أقصى فرق مقبول بين قراءتين؟','${E("0.10 mL")}'],
+ ['كم مولًا في ${E("20 mL")} من محلول ${E("0.1 mol/L")}؟','${E("0.1 × 0.02 = 0.002 mol")}'],
+ ['${E("NaOH + HCl")}: كم النسبة؟','${E("1 : 1")}'],
+ ['${E("0.004 mol")} في ${E("20 mL")}: كم التركيز؟','${E("0.004 ÷ 0.02 = 0.2 mol/L")}']
+];
+const GCOL=['#0b7f80','#c2185b','#24467d','#b98a1f','#7b3fa0','#d35400','#1b6e44','#c0392b','#2e86c1','#8e6c3a'];
+function gico(i){return flask(100,20,1.25,GCOL[i],'')+`<text x="100" y="${20+150}" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="52" fill="#fff">${i+1}</text>`;}
+S.push({ph:'game',title:'لعبة الدوارق',game:true,html:()=>{
+ const g=ST.game||{open:null,shown:false,popped:[]};
+ const fill=f=>Function('E','return `'+f+'`')(E);
+ if(g.open!==null){const q=GAME[g.open];
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:22px;height:100%;justify-content:center">
+   <div style="display:flex;align-items:center;gap:26px"><svg viewBox="0 0 200 220" width="140" style="direction:ltr" aria-hidden="true">${gico(g.open)}</svg>
+   <div class="ask" style="font-size:54px;max-width:1300px">${fill(q[0])}</div></div>
+   ${g.shown?`<div class="fb ok" style="font-size:56px">${fill(q[1])}</div>`:''}
+   <div style="display:flex;gap:20px"><button class="cb reveal" id="gShow">إظهار الإجابة</button><button class="cb primary" id="gBack">تمّ ← رجوع للدوارق</button></div>
+   ${ST.mode!=='ch'?'<div class="note" style="font-size:28px;color:var(--muted)">لتسجيل النقاط: فعّلي «وضع التحدّي» من الأعلى</div>':''}</div>`;}
+ return `<h1 class="t">لعبة الدوارق <small>كل مجموعة تختار دورقًا وتجاوب</small></h1>
+ <div class="bgrid">${GAME.map((q,i)=>{const pop=g.popped.includes(i);return `<button class="bln ${pop?'pop':''}" data-b="${i}" aria-label="دورق ${i+1}${pop?' (تمّ)':''}">
+  <svg viewBox="0 0 200 220" style="direction:ltr" aria-hidden="true">${pop?`<text x="100" y="130" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="700" font-size="54" fill="#9aa7b2">تمّت</text>`:gico(i)}</svg></button>`;}).join('')}</div>`;}});
+/* formative (group) */
+S.push({ph:'form',title:'نشاط جماعي',html:()=>`<div class="assess"><div class="as-tag">نشاط جماعي • مجموعات</div>
+ <div class="as-line">كتاب الطالب صـ ${N(77)} • السؤال ${N('18-3')} (أ، ب، ج، د)</div><div class="as-sub">السؤال مقسّم خطوات … مثل الجسر بالضبط</div></div>`});
+const Q18=`<div class="ask" style="font-size:34px">${E('20 mL')} من ${E('NaOH')} تركيزه ${E('0.1 mol/L')} تفاعلت مع ${E('22.7 mL')} من ${E('H<sub>2</sub>SO<sub>4</sub>')}: &nbsp;${E('2NaOH + H<sub>2</sub>SO<sub>4</sub> → Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O')}</div>`;
+S.push({ph:'form',title:'السؤال ١٨-٣ (أ، ب)',steps:2,html:()=>`<h1 class="t">السؤال ١٨-٣ (أ، ب)</h1>${Q18}<div class="bigx" style="margin-top:14px">
+ <div class="qa"><div class="qa-q" data-q="1"><span class="qa-n">أ</span>احسبي عدد مولات ${E('NaOH')} في ${E('20 mL')}</div><div class="qa-a r" data-r="1">${E('0.1 × 0.020 = 0.002 mol')}</div></div>
+ <div class="qa"><div class="qa-q" data-q="2"><span class="qa-n">ب</span>ما نسبة ${E('NaOH : H<sub>2</sub>SO<sub>4</sub>')}؟</div><div class="qa-a r" data-r="2">${E('2 : 1')}</div></div></div>`});
+S.push({ph:'form',title:'السؤال ١٨-٣ (ج، د)',steps:2,html:()=>`<h1 class="t">السؤال ١٨-٣ (ج، د)</h1>${Q18}<div class="bigx" style="margin-top:14px">
+ <div class="qa"><div class="qa-q" data-q="1"><span class="qa-n">ج</span>عدد مولات ${E('H<sub>2</sub>SO<sub>4</sub>')} المتفاعلة</div><div class="qa-a r" data-r="1">${E('0.002 ÷ 2 = 0.001 mol')}</div></div>
+ <div class="qa"><div class="qa-q" data-q="2"><span class="qa-n">د</span>التركيز المولي لحمض الكبريتيك</div><div class="qa-a r" data-r="2">${E('0.001 ÷ 0.0227 = 0.044 mol/L')}</div></div></div>`});
+/* summative (individual) */
+S.push({ph:'sum',title:'نشاط فردي',html:()=>`<div class="assess"><div class="as-tag">نشاط فردي • تقويم أقران</div>
+ <div class="as-line">كتاب الطالب صـ ${N(77)} • السؤال ${N('19-3')}</div><div class="as-sub">وتحدٍّ لمن تنهي أولًا: السؤال ${N('20-3')}</div></div>`});
+S.push({ph:'sum',title:'السؤال ١٩-٣',steps:4,html:()=>`<h1 class="t">السؤال ١٩-٣</h1><div class="bigx">
+ <div class="ask">${E('25 mL')} من ${E('NaOH')} تركيزه ${E('0.1 mol/L')} عويرت مع ${E('HCl')} تركيزه ${E('0.2 mol/L')}. احسبي حجم ${E('HCl')} بالـ ${E('mL')}</div>
+ <div class="eqline" style="margin-top:10px">NaOH + HCl → NaCl + H<sub>2</sub>O</div>
+ <div class="steps">
+  <div class="st r" data-r="1"><span class="k">1</span>${E('n(NaOH) = 0.1 × 0.025 = 0.0025 mol')}</div>
+  <div class="st r" data-r="2"><span class="k">2</span>النسبة ${E('1 : 1')} ← ${E('0.0025 mol HCl')}</div>
+  <div class="st r" data-r="3"><span class="k">3</span>${E('V = n ÷ c = 0.0025 ÷ 0.2 = 0.0125 L')}</div>
+  <div class="st fin r" data-r="4"><span class="k">✓</span>${E('0.0125 × 1000 = 12.5 mL')}</div></div></div>`});
+S.push({ph:'sum',title:'تحدٍّ: السؤال ٢٠-٣',steps:4,html:()=>`<h1 class="t">تحدٍّ: السؤال ٢٠-٣</h1><div class="bigx">
+ <div class="ask">أذابت طالبة ${E('10.0 g')} من ${E('CaCO<sub>3</sub>')} في ${E('250 mL')} من ${E('HCl')}. احسبي تركيز الحمض ${E('(Ca = 40, C = 12, O = 16)')}</div>
+ <div class="eqline" style="margin-top:10px;font-size:52px">CaCO<sub>3</sub> + 2HCl → CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub></div>
+ <div class="steps">
+  <div class="st r" data-r="1"><span class="k">1</span>${E('Mr = 100')} ← ${E('n = 10 ÷ 100 = 0.1 mol')}</div>
+  <div class="st r" data-r="2"><span class="k">2</span>النسبة ${E('1 : 2')} ← ${E('0.2 mol HCl')}</div>
+  <div class="st r" data-r="3"><span class="k">3</span>${E('c = 0.2 ÷ 0.25')}</div>
+  <div class="st fin r" data-r="4"><span class="k">✓</span>${E('= 0.8 mol/L')}</div></div></div>`});
+/* mind map */
+const MM=[
+ {c:'#c2185b',t:'١) الأدوات',a:'السحاحة فيها <span class="blank">الحمض</span>، والماصة تنقل <span class="blank">25 mL</span> من القلوي',x:40,y:0},
+ {c:'#b98a1f',t:'٢) الكاشف',a:'الميثيل البرتقالي: أصفر ← <span class="blank">وردي</span> عند <span class="blank">نقطة النهاية</span>',x:1180,y:0},
+ {c:'#0b7f80',t:'٣) الخطوات',a:'الحجم = النهائية − <span class="blank">الابتدائية</span>، ونكرر حتى فرق ≤ <span class="blank">0.10 mL</span>',x:40,y:360},
+ {c:'#24467d',t:'٤) الحساب',a:'${E("n =")} <span class="blank">c × V</span> ← النسبة ← ${E("c =")} <span class="blank">n ÷ V</span>',x:1180,y:360}];
+MM.forEach(b=>{b.a=Function('E','return `'+b.a+'`')(E);});
+S.push({ph:'map',title:'تصحيح الخريطة الذهنية',map:true,html:()=>`<div class="mm ${ST.mapSol?'sol':''}" id="mm">
+ <svg class="lines" viewBox="0 0 1824 560" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M912 280 L680 95 M912 280 L1180 95 M912 280 L680 465 M912 280 L1180 465" stroke="#c9d6de" stroke-width="8" fill="none"/></svg>
+ <div class="mm-root">المعايرة</div>
+ ${MM.map((b,i)=>`<div class="mm-b" data-mm="${i}" style="border-color:${b.c};left:${b.x}px;top:${b.y}px"><div class="t" style="color:${b.c}">${b.t}</div><div class="a">${b.a}</div></div>`).join('')}
+ </div><div class="mmbtns"><button class="cb" data-mmset="0">الخريطة فارغة</button><button class="cb reveal" data-mmset="1">إظهار الحلول</button></div>`});
+
+/* ---------- state ---------- */
+const KEY='ratag-titr-3-5b-v1';
+const ST={i:0,mode:'exp',fs:1,sound:false,teams:6,names:[],scores:[],rev:{},timerOn:false,mapSol:false,game:{open:null,shown:false,popped:[]}};
+try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+if(!ST.game||!Array.isArray(ST.game.popped))ST.game={open:null,shown:false,popped:[]};
+for(let k=0;k<8;k++){if(ST.names[k]==null)ST.names[k]='المجموعة '+(k+1);if(ST.scores[k]==null)ST.scores[k]=0;}
+let hintOn=false,picked=null,shownQ={};
+
+/* ---------- sound ---------- */
+let AC=null;function beep(f){if(!ST.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||660;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.stop(AC.currentTime+.26);}catch(e){}}
+
+/* ---------- render ---------- */
+function curSteps(){const s=S[ST.i];return s.steps||0;}
+function render(){
+ const s=S[ST.i];document.documentElement.style.setProperty('--fs',ST.fs);
+ const scr=$('#screen');scr.classList.toggle('chm',ST.mode==='ch');scr.innerHTML=s.html()+(hintOn&&s.hint?`<div class="fb hintbox">تلميح: ${s.hint}</div>`:'');
+ const rev=ST.rev[ST.i]||0;
+ scr.querySelectorAll('.r').forEach(el=>{const n=+el.dataset.r;const q=el.parentElement.querySelector('[data-q]');const forced=q&&shownQ[ST.i+':'+q.dataset.q];el.classList.toggle('hide',!(rev>=n||forced));});
+ scr.querySelectorAll('.opt').forEach((b,k)=>{b.classList.toggle('sel',picked===k);if(rev>=1){if(b.dataset.ok==='1')b.classList.add('right');else if(picked===k)b.classList.add('wrong');}
+  b.onclick=()=>{if((ST.rev[ST.i]||0)>=1)return;picked=k;render();};});
+ scr.querySelectorAll('[data-q]').forEach(q=>q.onclick=()=>{const key=ST.i+':'+q.dataset.q;shownQ[key]=!shownQ[key];beep(700);render();});
+ scr.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>zoomMM(+b.dataset.mm));
+ if(s.game)bindGame(scr);
+ scr.querySelectorAll('[data-mmset]').forEach(b=>b.onclick=()=>{ST.mapSol=b.dataset.mmset==='1';save();render();});
+ // phases
+ const pi=PHASES.findIndex(p=>p.k===s.ph);
+ $('#phases').innerHTML=PHASES.map((p,k)=>`${k?'<span class="arrow">←</span>':''}<span class="ph ${k===pi?'on':k<pi?'done':''}">${p.name}<span class="tm">${p.min}د</span></span>`).join('');
+ $('#where').textContent=s.title;
+ $('#prog').textContent=(ST.i+1)+' / '+S.length;
+ $('#bPrev').disabled=ST.i===0;$('#bNext').disabled=ST.i===S.length-1;
+ const st=curSteps();$('#bReveal').disabled=!st||rev>=st;$('#bHint').disabled=!s.hint;$('#bRetry').disabled=!st;
+ $('#bMode').textContent=ST.mode==='exp'?'وضع الشرح':'وضع التحدّي';$('#bMode').setAttribute('aria-pressed',ST.mode==='ch');
+ $('#bSound').textContent=ST.sound?'الصوت مفتوح':'الصوت مغلق';$('#bSound').setAttribute('aria-pressed',ST.sound);
+ renderTeams();save();
+}
+function renderTeams(){
+ const t=$('#teams');const show=ST.mode==='ch'||ST.timerOn;t.hidden=!show;if(!show)return;
+ let h='';if(ST.mode==='ch'){for(let k=0;k<ST.teams;k++)h+=`<div class="team"><span class="tn">${ST.names[k].replace(/</g,'')}</span><button data-t="${k}" data-d="-1" aria-label="إنقاص">−</button><span class="ts">${ST.scores[k]}</span><button class="plus" data-t="${k}" data-d="1" aria-label="زيادة">+</button></div>`;}
+ if(ST.timerOn)h+=`<div id="timer" class="${tLeft===0&&tRun===false&&tUsed?'end':''}"><span class="tv">${fmt(tLeft)}</span><button id="tAdd">+١ د</button><button id="tGo">${tRun?'إيقاف':'ابدئي'}</button><button id="tZero">صفر</button></div>`;
+ t.innerHTML=h;
+ t.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=+b.dataset.t;ST.scores[k]=Math.max(0,ST.scores[k]+(+b.dataset.d));beep(880);renderTeams();save();});
+ if(ST.timerOn){$('#tAdd').onclick=()=>{tLeft+=60;tUsed=true;renderTeams();};$('#tGo').onclick=()=>{tRun=!tRun;renderTeams();};$('#tZero').onclick=()=>{tLeft=0;tRun=false;renderTeams();};}
+}
+/* timer */
+let tLeft=0,tRun=false,tUsed=false;
+function fmt(s){const m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
+setInterval(()=>{if(tRun&&tLeft>0){tLeft--;if(tLeft===0){tRun=false;beep(440);}const tv=document.querySelector('#timer .tv');if(tv)tv.textContent=fmt(tLeft);if(tLeft===0)renderTeams();}},1000);
+
+function bindGame(scr){const g=ST.game;scr.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{g.open=+b.dataset.b;g.shown=false;beep(520);render();});
+ const sh=scr.querySelector('#gShow');if(sh)sh.onclick=()=>{g.shown=true;beep(660);render();};
+ const bk=scr.querySelector('#gBack');if(bk)bk.onclick=()=>{if(!g.popped.includes(g.open))g.popped.push(g.open);g.open=null;g.shown=false;beep(880);render();};}
+function go(i){ST.i=Math.max(0,Math.min(S.length-1,i));hintOn=false;picked=null;render();$('#screen').focus();}
+window.go=go;
+$('#bNext').onclick=()=>go(ST.i+1);$('#bPrev').onclick=()=>go(ST.i-1);
+$('#bReveal').onclick=()=>{const st=curSteps();const r=ST.rev[ST.i]||0;if(r<st){ST.rev[ST.i]=r+1;beep(660);render();}};
+$('#bHint').onclick=()=>{hintOn=!hintOn;render();};
+$('#bRetry').onclick=()=>{ST.rev[ST.i]=0;picked=null;hintOn=false;Object.keys(shownQ).forEach(k=>{if(k.startsWith(ST.i+':'))delete shownQ[k];});render();};
+$('#bMode').onclick=()=>{ST.mode=ST.mode==='exp'?'ch':'exp';render();};
+$('#bFsUp').onclick=()=>{ST.fs=Math.min(1.3,+(ST.fs+.05).toFixed(2));render();};
+$('#bFsDown').onclick=()=>{ST.fs=Math.max(.8,+(ST.fs-.05).toFixed(2));render();};
+$('#bSound').onclick=()=>{ST.sound=!ST.sound;render();beep(660);};
+$('#bFull').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
+$('#bMenu').onclick=()=>{
+ $('#menuGrid').innerHTML=PHASES.map((p,k)=>{const first=S.findIndex(s=>s.ph===p.k);const cur=S[ST.i].ph===p.k;return `<button class="menu-item ${cur?'cur':''}" data-go="${first}"><span class="k">${k+1}</span>${p.name}<span class="tm">${p.min} د</span></button>`;}).join('');
+ $('#menuGrid').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('#ovMenu').hidden=true;go(+b.dataset.go);});
+ $('#ovMenu').hidden=false;};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.close).hidden=true;});
+$('#bSet').onclick=openSet;
+function openSet(){
+ const p=$('#setPanel');
+ p.innerHTML=`<h2>الإعدادات</h2>
+ <div class="set-row"><label>عدد المجموعات</label><div class="seg">${[2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" aria-pressed="${ST.teams===n}">${n}</button>`).join('')}</div></div>
+ <div class="set-row"><label>أسماء المجموعات</label><div class="names">${Array.from({length:ST.teams},(_,k)=>`<input data-nm="${k}" value="${ST.names[k].replace(/"/g,'')}" aria-label="اسم المجموعة ${k+1}">`).join('')}</div></div>
+ <div class="set-row"><label>المؤقّت</label><div class="seg"><button data-tm="1" aria-pressed="${ST.timerOn}">إظهار</button><button data-tm="0" aria-pressed="${!ST.timerOn}">إخفاء</button></div></div>
+ <div class="set-row"><label>النقاط</label><div class="seg"><button id="zero">تصفير النقاط</button></div></div>
+ <div class="set-row"><label>الحصة</label><div class="seg"><button id="restart">إعادة البدء من جديد</button></div></div>
+ <div style="margin-top:20px;text-align:left"><button class="cb primary" id="setClose">حفظ وإغلاق</button></div>`;
+ p.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ST.teams=+b.dataset.n;save();openSet();});
+ p.querySelectorAll('[data-nm]').forEach(i=>i.oninput=()=>{ST.names[+i.dataset.nm]=i.value||('المجموعة '+(+i.dataset.nm+1));save();});
+ p.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{ST.timerOn=b.dataset.tm==='1';save();openSet();});
+ $('#zero').onclick=()=>{ST.scores=ST.scores.map(()=>0);save();openSet();};
+ $('#restart').onclick=()=>{ST.i=0;ST.rev={};ST.game={open:null,shown:false,popped:[]};ST.scores=ST.scores.map(()=>0);ST.mapSol=false;shownQ={};save();$('#ovSet').hidden=true;go(0);};
+ $('#setClose').onclick=()=>{$('#ovSet').hidden=true;render();};
+ $('#ovSet').hidden=false;
+}
+function zoomMM(i){const b=MM[i];const z=$('#zoom');z.innerHTML=`<div class="zin" style="border-color:${b.c}"><div class="t" style="color:${b.c}">${b.t}</div><div class="a mm ${ST.mapSol?'sol':''}" style="height:auto">${b.a}</div><div style="text-align:left;margin-top:20px"><button class="cb">إغلاق</button></div></div>`;z.hidden=false;z.onclick=()=>{z.hidden=true;};}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'||e.key==='PageDown')go(ST.i+1);else if(e.key==='ArrowRight'||e.key==='PageUp')go(ST.i-1);else if(e.key==='Escape'){['ovMenu','ovSet','zoom'].forEach(id=>$('#'+id).hidden=true);}});
+/* scale stage */
+function fit(){const vw=window.innerWidth,vh=window.innerHeight;const k=Math.min(vw/1920,vh/1080);$('#stage').style.transform='scale('+k+')';}
+window.addEventListener('resize',fit);fit();
+render();
+</script>
+</body>
+</html>
