@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" role="img" aria-label="سوطيات دوارة بسوطين">
+<rect width="820" height="400" fill="#eaf4f8"/>
+<g transform="translate(300 180) scale(.8)"><path d="M0 -150 C70 -150 120 -80 120 0 C120 90 60 150 0 150 C-60 150 -120 90 -120 0 C-120 -80 -70 -150 0 -150Z" fill="#e8a46a" stroke="#9a5420" stroke-width="6"/>
+<path d="M-120 -5 C-60 25 60 25 120 -5" stroke="#9a5420" stroke-width="14" fill="none"/><path d="M-120 -5 C-60 25 60 25 120 -5" stroke="#f6d3b3" stroke-width="6" fill="none"/>
+<path d="M0 16 C10 70 -30 110 10 160 C35 190 5 210 20 235" stroke="#9a5420" stroke-width="6" fill="none"/>
+<circle cx="-40" cy="-70" r="14" fill="#c4743a"/><circle cx="35" cy="-90" r="10" fill="#c4743a"/><circle cx="50" cy="70" r="12" fill="#c4743a"/></g>
+<g transform="translate(650 210) scale(.55)"><path d="M0 -150 C70 -150 120 -80 120 0 C120 90 60 150 0 150 C-60 150 -120 90 -120 0 C-120 -80 -70 -150 0 -150Z" fill="#d9614e" stroke="#8e2f22" stroke-width="8"/>
+<path d="M-120 -5 C-60 25 60 25 120 -5" stroke="#8e2f22" stroke-width="16" fill="none"/></g>
+<text x="300" y="390" text-anchor="middle" font-size="26" fill="#14305c" font-family="Baloo Bhaijaan 2, Tahoma, sans-serif">سوط يلتف حول الخلية + سوط خلفي</text>
+</svg>

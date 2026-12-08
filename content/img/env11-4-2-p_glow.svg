@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" role="img" aria-label="أمواج تضيء ليلًا بالإضاءة الحيوية">
+<rect width="820" height="360" fill="#0b1a33"/><circle cx="700" cy="70" r="34" fill="#f2f0d8"/>
+<g fill="#fff" opacity=".7"><circle cx="90" cy="50" r="2"/><circle cx="220" cy="90" r="2"/><circle cx="380" cy="40" r="2"/><circle cx="520" cy="100" r="2"/><circle cx="610" cy="30" r="2"/></g>
+<path d="M0 260 Q100 200 200 250 T400 250 T600 250 T820 240 V360 H0Z" fill="#0e3550"/>
+<path d="M0 260 Q100 200 200 250 T400 250 T600 250 T820 240" stroke="#5ff2ff" stroke-width="10" fill="none" opacity=".9"/>
+<path d="M0 260 Q100 200 200 250 T400 250 T600 250 T820 240" stroke="#5ff2ff" stroke-width="28" fill="none" opacity=".25"/>
+<path d="M0 320 C150 300 300 330 820 300 V360 H0Z" fill="#c9b07a"/>
+</svg>

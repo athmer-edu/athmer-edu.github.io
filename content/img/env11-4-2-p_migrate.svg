@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="الهجرة العمودية اليومية">
+<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset="1" stop-color="#173f63"/></linearGradient></defs>
+<rect width="560" height="300" fill="url(#mg)"/><circle cx="500" cy="34" r="22" fill="#f4c542"/>
+<path d="M180 250 V70" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M180 50 l-22 34 h44Z" fill="#fff"/>
+<path d="M380 70 V250" stroke="#ffd27a" stroke-width="10" stroke-linecap="round"/><path d="M380 270 l-22 -34 h44Z" fill="#ffd27a"/>
+<text x="180" y="290" text-anchor="middle" font-size="24" fill="#fff" font-family="Baloo Bhaijaan 2, Tahoma, sans-serif">تصعد لتتغذى</text>
+<text x="380" y="40" text-anchor="middle" font-size="24" fill="#14305c" font-family="Baloo Bhaijaan 2, Tahoma, sans-serif">ثم تنزل</text>
+<g fill="#e07b3f"><ellipse cx="150" cy="150" rx="14" ry="8"/><ellipse cx="210" cy="190" rx="14" ry="8"/><ellipse cx="350" cy="160" rx="14" ry="8"/><ellipse cx="410" cy="210" rx="14" ry="8"/></g>
+</svg>

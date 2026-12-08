@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العوالق النباتية والحيوانية · المجموعات الرئيسية للكائنات البحرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@400;500;600;700&family=Readex+Pro:wght@500;700&display=swap">
+<style>
+:root{
+  --paper:#f2f6f7;--card:#ffffff;--ink:#0c1a2e;--navy:#14305c;--navy-2:#24467d;
+  --teal:#0b7f80;--teal-soft:#d9efee;--gold:#b98a1f;--gold-soft:#f6ebcc;--line:#c9d6de;--muted:#46586b;
+  --ok:#1b6e44;--ok-soft:#dcf0e3;--warn:#9a4a12;--warn-soft:#fbe7d6;
+  --prod:#2e7d4f;--prod-soft:#e3f2e8;--cons:#a8401b;--cons-soft:#fbeae2;
+  --body:"Baloo Bhaijaan 2","Tahoma",sans-serif;--display:"Lalezar","Baloo Bhaijaan 2","Tahoma",sans-serif;--num:"Readex Pro","Segoe UI","Tahoma",sans-serif;
+  --fs:1;color-scheme:light;
+}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);overflow:hidden;font-family:var(--body)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+#stage{width:1920px;height:1080px;flex:none;position:relative;transform-origin:center center;background:var(--paper);display:flex;flex-direction:column;direction:rtl;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+button{font-family:var(--body);cursor:pointer;color:inherit}
+button:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
+.n{font-family:var(--num);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
+#top{height:96px;flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:0 28px}
+#brand{font-family:var(--display);font-size:44px;white-space:nowrap}
+#brand b{color:#f2cf73;font-weight:400}
+#where{flex:1;min-width:0;font-size:30px;color:#d8e4f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{background:#ffffff1a;border:2px solid #ffffff55;color:#fff;border-radius:14px;font-size:26px;padding:6px 16px;min-height:62px;white-space:nowrap}
+.tb:hover{background:#ffffff2e}
+.tb[aria-pressed="true"]{background:#f2cf73;color:var(--navy);border-color:#f2cf73}
+#phases{height:56px;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border-bottom:2px solid var(--line);font-size:25px}
+.ph{padding:2px 16px;border-radius:999px;color:var(--muted);border:2px solid transparent;white-space:nowrap}
+.ph .n{font-size:19px}
+.ph.on{background:var(--teal);color:#fff}
+.ph.done{color:var(--teal);border-color:var(--teal-soft)}
+.arrow{color:var(--line);font-size:24px}
+#screen{flex:1;min-height:0;overflow:hidden;padding:24px 48px;box-sizing:border-box;font-size:calc(34px*var(--fs));line-height:1.5}
+#teams{flex:none;display:flex;align-items:center;gap:10px;padding:8px 28px;background:var(--gold-soft);border-top:2px solid #e3cf98}
+#teams[hidden]{display:none!important}
+.team{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid #e3cf98;border-radius:16px;padding:4px 10px}
+.team .tn{flex:1;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .ts{font-family:var(--num);font-weight:700;font-size:34px;color:var(--navy);min-width:40px;text-align:center}
+.team button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-family:var(--num);font-size:28px;font-weight:700}
+.team button.plus{background:var(--teal);color:#fff;border-color:var(--teal)}
+#timer{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:16px;padding:4px 12px}
+#timer[hidden]{display:none!important}
+#timer .tv{font-family:var(--num);font-weight:700;font-size:38px;min-width:110px;text-align:center}
+#timer.end .tv{color:#f2cf73}
+#timer button{font-size:22px;border-radius:10px;border:2px solid #ffffff66;background:#ffffff1a;color:#fff;padding:2px 12px;min-height:48px}
+#bottom{height:116px;flex:none;display:flex;align-items:center;gap:16px;padding:0 28px;background:var(--card);border-top:3px solid var(--navy)}
+.cb{font-size:calc(32px*var(--fs));min-height:84px;padding:6px 26px;border-radius:18px;border:3px solid var(--navy);background:var(--card);color:var(--navy);white-space:nowrap}
+.cb.primary{background:var(--navy);color:#fff}
+.cb.reveal{background:var(--teal);border-color:var(--teal);color:#fff}
+.cb.hint{border-color:var(--gold);color:#7a5a0f;background:var(--gold-soft)}
+.cb:disabled{opacity:.35;cursor:default}
+#prog{flex:1;text-align:center;font-size:28px;color:var(--muted)}
+.ov{position:absolute;inset:0;background:#0c1a2ecc;display:flex;align-items:center;justify-content:center;z-index:20}
+.ov[hidden]{display:none!important}
+.panel{background:var(--card);border-radius:28px;padding:32px 44px;width:1300px;max-height:920px;overflow:auto;font-size:32px;box-sizing:border-box}
+.panel h2{margin:0 0 16px;font-family:var(--display);font-weight:400;font-size:54px;color:var(--navy)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.menu-item{display:flex;align-items:center;gap:16px;text-align:right;font-size:32px;padding:12px 20px;border-radius:18px;border:3px solid var(--line);background:var(--paper);min-height:88px}
+.menu-item .k{font-family:var(--num);font-weight:700;background:var(--navy);color:#fff;border-radius:12px;min-width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.menu-item .tm{font-family:var(--num);font-weight:700;color:var(--teal);font-size:24px;margin-inline-start:auto}
+.menu-item.cur{border-color:var(--gold);background:var(--gold-soft)}
+.set-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 0;border-bottom:2px solid var(--line)}
+.set-row>label{min-width:280px}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{font-size:28px;padding:4px 20px;border-radius:14px;border:3px solid var(--line);background:var(--paper);min-height:60px}
+.seg button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.names input{font-family:var(--body);font-size:26px;padding:4px 12px;border-radius:12px;border:2px solid var(--line);min-width:0}
+
+/* content */
+h1.t{font-family:var(--display);font-weight:400;font-size:calc(62px*var(--fs));line-height:1.2;color:var(--navy);margin:0 0 14px}
+.sub{font-size:calc(30px*var(--fs));color:var(--muted);margin:-6px 0 14px}
+.ask{background:var(--navy);color:#fff;border-radius:22px;padding:12px 26px;font-size:calc(36px*var(--fs));margin-bottom:14px}
+.fig{margin:0;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;text-align:center}
+.fig svg{width:100%;height:auto;display:block;border-radius:14px}
+.fig figcaption{font-size:calc(24px*var(--fs));color:var(--muted);margin-top:6px;line-height:1.35}
+.two{display:grid;grid-template-columns:820px 1fr;gap:40px;align-items:start}
+.two>*{min-width:0}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 24px}
+.box h3{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:calc(40px*var(--fs));color:var(--navy)}
+.pts{margin:0;padding:0 30px 0 0;font-size:calc(31px*var(--fs));line-height:1.55}
+.pts li{margin:2px 0}
+.pts b,.box b{color:var(--navy)}
+.chip{display:inline-block;background:var(--teal-soft);color:var(--navy);border-radius:999px;padding:0 18px;margin:3px;font-size:calc(28px*var(--fs))}
+.chip.g{background:var(--prod-soft);color:var(--prod)}
+.chip.o{background:var(--cons-soft);color:var(--cons)}
+.memo{background:var(--gold-soft);border:3px dashed var(--gold);border-radius:20px;padding:10px 24px}
+.memo .lab{font-size:calc(26px*var(--fs));color:#7a5a0f}
+.memo .chain{font-size:calc(36px*var(--fs));color:var(--navy);font-weight:700}
+.oman{background:#fff4e5;border:3px solid #ebc384;border-radius:20px;padding:10px 24px}
+.oman .lab{font-family:var(--display);font-size:calc(30px*var(--fs));color:#8a4b06}
+.rv{visibility:hidden}
+.rv.on{visibility:visible;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qa{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 18px;margin-bottom:10px}
+.qa-q{display:flex;gap:14px;align-items:flex-start;font-size:calc(31px*var(--fs));cursor:pointer;line-height:1.4}
+.qa-n{flex:none;background:var(--navy);color:#fff;border-radius:12px;padding:0 14px;font-size:calc(26px*var(--fs));margin-top:4px;font-family:var(--num)}
+.qa-a{background:var(--teal-soft);color:var(--navy);border-radius:12px;padding:6px 16px;margin-top:6px;font-size:calc(29px*var(--fs));line-height:1.45}
+.hintbox{display:none;background:var(--gold-soft);color:#6b4f0d;border:3px solid var(--gold);border-radius:16px;padding:8px 20px;margin-top:10px;font-size:calc(28px*var(--fs))}
+.hintbox.on{display:block}
+
+/* home */
+.home{display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:center;height:100%}
+.home h1{font-family:var(--display);font-weight:400;font-size:calc(92px*var(--fs));line-height:1.2;color:var(--navy);margin:0}
+.home h1 span{color:var(--gold)}
+.path{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.path .p{background:var(--card);border:3px solid var(--teal);border-radius:16px;padding:2px 18px;font-size:calc(30px*var(--fs))}
+.big{font-size:calc(40px*var(--fs));min-height:96px;padding:8px 44px;border-radius:22px;border:none;background:var(--navy);color:#fff}
+.by{font-size:calc(32px*var(--fs));color:var(--teal);font-weight:700}
+
+/* standards */
+.stds{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;counter-reset:s}
+.std{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px;font-size:calc(29px*var(--fs));line-height:1.4}
+.std::before{counter-increment:s;content:counter(s);flex:none;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--num);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:24px}
+.plan{display:flex;gap:6px;margin-top:18px}
+.pl{flex:1;background:var(--teal-soft);border-radius:12px;padding:6px 8px;font-size:22px;line-height:1.25;text-align:center;color:var(--navy)}
+.pl b{display:block;font-family:var(--num);font-size:22px;color:var(--teal)}
+
+/* organize */
+.org{display:grid;grid-template-columns:1fr 1.5fr;gap:30px}
+.ocol{border:4px solid;border-radius:26px;padding:14px 22px;display:flex;flex-direction:column;gap:10px}
+.ocol.p{border-color:var(--prod);background:var(--prod-soft)}
+.ocol.c{border-color:var(--cons);background:var(--cons-soft)}
+.ocol h3{margin:0;font-family:var(--display);font-weight:400;font-size:calc(44px*var(--fs))}
+.ocol.p h3{color:var(--prod)}.ocol.c h3{color:var(--cons)}
+.ogrid{display:grid;gap:10px}
+.ocol.c .ogrid{grid-template-columns:1fr 1fr}
+.oit{background:#fff;border-radius:16px;padding:8px 16px;font-size:calc(34px*var(--fs));font-weight:700;display:flex;align-items:center;gap:12px}
+.oit .k{flex:none;width:48px;height:48px;border-radius:50%;color:#fff;font-family:var(--num);font-size:24px;display:flex;align-items:center;justify-content:center}
+.ocol.p .k{background:var(--prod)}.ocol.c .k{background:var(--cons)}
+.oit small{display:block;font-weight:500;font-size:calc(23px*var(--fs));color:var(--muted)}
+
+/* keystone */
+.ks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ksc{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.ksc svg{width:100%;height:150px;display:block;border-radius:12px;background:#eaf4f8}
+.ksc .nm{font-family:var(--display);font-size:calc(32px*var(--fs));color:var(--navy);line-height:1.2}
+.ksc .rl{font-size:calc(24px*var(--fs));line-height:1.35;background:var(--teal-soft);border-radius:12px;padding:4px 8px}
+.defn{background:var(--navy);color:#fff;border-radius:22px;padding:12px 26px;font-size:calc(33px*var(--fs));margin-bottom:14px;line-height:1.45}
+.defn b{color:#f2cf73}
+
+/* compare cards */
+.flow{display:flex;align-items:stretch;gap:10px;margin-top:8px}
+.fl{flex:1;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 12px;text-align:center;font-size:calc(26px*var(--fs));line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fl svg{width:150px;height:96px}
+.far{align-self:center;font-size:44px;color:#c2185b;font-family:var(--num)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.tile svg{width:100%;height:120px;display:block;border-radius:12px;background:#e6f1f7}
+.tile .nm{font-family:var(--display);font-size:calc(32px*var(--fs));color:var(--cons)}
+.tile .ds{font-size:calc(24px*var(--fs));line-height:1.35}
+.mem{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.memc{background:var(--gold-soft);border:3px dashed var(--gold);border-radius:24px;padding:14px 24px}
+.memc .h{font-family:var(--display);font-size:calc(40px*var(--fs));color:var(--navy);line-height:1.2}
+.memc .b{font-size:calc(29px*var(--fs));line-height:1.45}
+.memc .b em{font-style:normal;color:#b0305c;font-weight:700}
+.note{font-size:calc(24px*var(--fs));color:var(--muted);margin-top:10px}
+
+.web{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wrow{display:flex;gap:12px;justify-content:center}
+.wn{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:6px;width:190px;text-align:center;font-size:calc(26px*var(--fs));font-weight:700;color:var(--navy);line-height:1.25}
+.wn svg{width:100%;height:76px;display:block;border-radius:12px}
+.wn.top{border-color:var(--cons)}.wn.base{border-color:var(--prod)}
+.wa{font-size:calc(24px*var(--fs));color:#c2185b;font-weight:700;line-height:1.1}
+.stdban{display:flex;align-items:center;gap:14px;background:var(--teal-soft);border-right:10px solid var(--teal);border-radius:14px;padding:4px 18px;margin:-8px 0 8px;font-size:calc(25px*var(--fs));color:var(--navy);font-weight:600}
+.goals{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;counter-reset:s}
+.goal{background:var(--card);border:3px solid var(--teal);border-radius:22px;padding:10px 18px;display:flex;flex-direction:column;gap:8px}
+.goal .gh{font-family:var(--display);font-size:calc(38px*var(--fs));color:var(--teal);line-height:1.1}
+.goal .gt{font-size:calc(25px*var(--fs));line-height:1.4;color:var(--muted)}
+.goal .std{counter-increment:none;font-size:calc(26px*var(--fs));padding:6px 12px}
+.goal .std::before{content:"✓";font-family:var(--body)}
+.goalscr{display:flex;flex-direction:column;justify-content:center;gap:22px;height:100%}
+.gk{font-family:var(--display);font-size:calc(80px*var(--fs));color:var(--teal);line-height:1}
+.gbig{font-size:calc(40px*var(--fs));line-height:1.45;color:var(--navy);background:var(--card);border-right:12px solid var(--navy);border-radius:18px;padding:16px 28px}
+.glist{display:flex;flex-direction:column;gap:10px}
+.gs{display:flex;align-items:center;gap:16px;font-size:calc(32px*var(--fs));background:var(--teal-soft);border-radius:16px;padding:8px 20px}
+.gs span{flex:none;background:var(--teal);color:#fff;border-radius:12px;padding:0 16px;font-size:calc(26px*var(--fs))}
+.goals.g3{grid-template-columns:1fr 1.2fr 1.1fr;gap:16px}
+.goals.g3 .goal .std{font-size:calc(23px*var(--fs));line-height:1.3;padding:5px 10px}
+.goals.g3 .goal .gt{font-size:calc(22px*var(--fs))}
+.bins.b4{grid-template-columns:repeat(4,1fr)}
+.bins.b4 .bin{min-height:250px}
+/* sort */
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bin{display:flex;flex-direction:column;border:4px solid var(--navy);border-radius:22px;background:var(--card);min-height:290px;padding:8px 12px;text-align:center;cursor:pointer}
+.bin .bh{font-family:var(--display);font-size:calc(38px*var(--fs));color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.bin .it{background:var(--ok-soft);color:var(--ok);border-radius:12px;margin:3px 0;font-size:calc(25px*var(--fs));padding:2px 8px;line-height:1.3}
+.bin.hot{background:#f3faf9;border-color:var(--teal)}
+.pool{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px;min-height:90px}
+.card{font-size:calc(27px*var(--fs));padding:8px 20px;border-radius:16px;border:3px solid var(--navy);background:var(--card);min-height:70px;line-height:1.3}
+.card.sel{background:var(--gold-soft);border-color:var(--gold);outline:4px solid var(--gold)}
+.card.bad{animation:shake .4s;border-color:var(--warn);background:var(--warn-soft)}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.fb{border-radius:16px;padding:6px 20px;margin-top:10px;font-size:calc(30px*var(--fs));text-align:center}
+.fb.ok{background:var(--ok-soft);color:var(--ok);border:3px solid var(--ok)}
+.fb.no{background:var(--warn-soft);color:var(--warn);border:3px solid var(--warn)}
+
+/* assessment */
+.as-title{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;height:100%;text-align:center}
+.as-ban{display:inline-block;border-radius:999px;padding:4px 34px;font-size:calc(34px*var(--fs));font-weight:700;background:#eeebf4;color:#4f4570;border:3px solid #bdb3d6}
+.as-big{font-family:var(--display);font-size:calc(84px*var(--fs));color:var(--navy);line-height:1.15}
+.as-src{font-size:calc(40px*var(--fs));color:var(--teal);font-weight:700}
+.as-go{font-size:calc(36px*var(--fs));background:var(--gold-soft);border-radius:20px;padding:8px 30px}
+.sq{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:20px 30px;font-size:calc(40px*var(--fs))}
+.sq .lbl{font-family:var(--num);font-weight:700;color:#fff;background:var(--navy);border-radius:12px;padding:0 16px;margin-inline-end:12px}
+.sans{margin-top:18px;background:var(--teal-soft);border-radius:22px;padding:16px 28px;font-size:calc(36px*var(--fs));line-height:1.5}
+
+/* mind map */
+.mmtools{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.mmtools h1.t{font-size:calc(48px*var(--fs))}
+.mmtools button{font-size:calc(26px*var(--fs));min-height:56px;padding:4px 24px;border-radius:16px;border:3px solid var(--teal);background:var(--card);color:var(--teal)}
+.mmtools button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.mm{display:grid;grid-template-columns:1fr 200px 1fr;gap:8px 22px;align-items:stretch}
+.mmc{grid-row:1/5;grid-column:2;display:flex;align-items:center;justify-content:center}
+.mmc div{width:190px;height:190px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--display);font-size:34px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:10px;box-sizing:border-box}
+.mmb{background:#fff;border:3px solid;border-top-width:7px;border-radius:14px;padding:2px 14px 4px;cursor:zoom-in;min-height:0;overflow:hidden}
+.mmb.p{border-color:#bfdcc9;border-top-color:var(--prod)}.mmb.c{border-color:#ebc3b2;border-top-color:var(--cons)}
+.mmb .mt{font-family:var(--display);font-size:calc(25px*var(--fs));line-height:1.25}
+.mmb.p .mt{color:var(--prod)}.mmb.c .mt{color:var(--cons)}
+.mmb .mbody{font-size:calc(17px*var(--fs));line-height:1.28}
+.mm.blank .mbody{visibility:hidden}
+.mmb.today{box-shadow:0 0 0 5px var(--gold)}
+.mmb .tag{float:left;background:var(--gold);color:#fff;border-radius:999px;padding:0 12px;font-size:18px}
+.mmzoom{position:absolute;inset:0;background:#0c1a2ecc;display:flex;align-items:center;justify-content:center;z-index:30}
+.mmzoom[hidden]{display:none!important}
+.mmzoom .mmb{width:1100px;cursor:zoom-out;padding:20px 36px}
+.mmzoom .mmb .mt{font-size:64px}
+.mmzoom .mmb .mbody{font-size:38px;line-height:1.55;visibility:visible}
+.mmzoom.blank .mmb .mbody{visibility:hidden}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage" dir="rtl" lang="ar">
+  <header id="top">
+    <div id="brand">الكائنات <b>البحرية</b></div>
+    <div id="where"></div>
+    <button class="tb" id="bMenu">قائمة المراحل</button>
+    <button class="tb" id="bMode" aria-pressed="false">وضع الشرح</button>
+    <button class="tb" id="bFsDown" aria-label="تصغير الخط">أ−</button>
+    <button class="tb" id="bFsUp" aria-label="تكبير الخط">أ+</button>
+    <button class="tb" id="bSound" aria-pressed="false">الصوت مغلق</button>
+    <button class="tb" id="bFull">ملء الشاشة</button>
+    <button class="tb" id="bSet">الإعدادات</button>
+  </header>
+  <nav id="phases" aria-label="مراحل الحصة"></nav>
+  <main id="screen" tabindex="-1"></main>
+  <div id="teams" hidden></div>
+  <footer id="bottom">
+    <button class="cb" id="bPrev">→ السابق</button>
+    <button class="cb hint" id="bHint">تلميح</button>
+    <button class="cb reveal" id="bReveal">إظهار التفسير</button>
+    <button class="cb" id="bRetry">إعادة المحاولة</button>
+    <div id="prog"></div>
+    <button class="cb primary" id="bNext">التالي ←</button>
+  </footer>
+  <div class="ov" id="ovMenu" hidden><div class="panel"><h2>قائمة المراحل</h2><div class="menu-grid" id="menuGrid"></div>
+    <div style="margin-top:18px;text-align:left"><button class="cb" data-close="ovMenu">إغلاق</button></div></div></div>
+  <div class="ov" id="ovSet" hidden><div class="panel" id="setPanel"></div></div>
+  <div class="mmzoom" id="mmZoom" hidden></div>
+</div>
+</div>
+
+<script>
+/* ---------- illustrations (inline SVG, horizontal) ---------- */
+const SVG = {
+ocean:`<svg viewBox="0 0 760 430" role="img" aria-label="الحوت الأزرق وعوالق مجهرية في البحر">
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3e6"/><stop offset="1" stop-color="#1d5f8a"/></linearGradient></defs>
+<rect width="760" height="430" fill="url(#sea)"/>
+<path d="M0 40 Q95 22 190 40 T380 40 T570 40 T760 40 V0 H0Z" fill="#dff1f7"/>
+<g transform="translate(70 190)"><path d="M0 60 C40 0 230 -10 330 30 C380 50 420 50 450 20 L470 0 L462 45 L490 80 L455 70 C420 90 380 95 330 95 C220 110 60 120 0 60Z" fill="#3c6f93"/>
+<path d="M30 78 C120 102 260 100 340 88" stroke="#b7d4e4" stroke-width="6" fill="none"/><circle cx="60" cy="58" r="6" fill="#0c1a2e"/>
+<path d="M150 92 L190 135 L210 96Z" fill="#335f80"/></g>
+<g fill="#e8f6c8"><circle cx="560" cy="330" r="5"/><circle cx="590" cy="350" r="4"/><circle cx="620" cy="320" r="6"/><circle cx="640" cy="360" r="4"/><circle cx="600" cy="300" r="3"/></g>
+<circle cx="610" cy="335" r="70" fill="none" stroke="#fff" stroke-width="8"/><path d="M660 385 L720 420" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+</svg>`,
+drift:`<svg viewBox="0 0 820 380" role="img" aria-label="عوالق تطفو مع التيار">
+<rect width="820" height="380" fill="#dcefF6"/>
+<g stroke="#1d5f8a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55">
+<path d="M40 90 C220 60 420 120 760 80"/><path d="M40 200 C260 170 460 240 760 190"/><path d="M40 310 C240 280 470 340 760 300"/></g>
+<g fill="#1d5f8a" opacity=".55"><path d="M760 80 l-26 -14 l4 28Z"/><path d="M760 190 l-26 -14 l4 28Z"/><path d="M760 300 l-26 -14 l4 28Z"/></g>
+<g><circle cx="150" cy="120" r="20" fill="#7fb34a"/><circle cx="150" cy="120" r="9" fill="#cfe7a6"/>
+<rect x="300" y="150" width="70" height="22" rx="11" fill="#8cbf55"/><circle cx="520" cy="110" r="18" fill="#7fb34a"/>
+<path d="M230 250 l18 -30 l18 30Z" fill="#9cc865"/><circle cx="620" cy="240" r="16" fill="#8cbf55"/></g>
+<g fill="#e07b3f"><ellipse cx="430" cy="270" rx="22" ry="12"/><path d="M408 270 l-26 -18 M408 270 l-26 18" stroke="#e07b3f" stroke-width="4"/>
+<ellipse cx="190" cy="320" rx="18" ry="10"/><ellipse cx="680" cy="150" rx="20" ry="11"/></g>
+<text x="410" y="45" text-anchor="middle" font-size="30" fill="#14305c" font-family="Baloo Bhaijaan 2">اتجاه التيار</text>
+</svg>`,
+sun:`<svg viewBox="0 0 820 400" role="img" aria-label="عوالق نباتية قرب سطح الماء حيث الضوء">
+<defs><linearGradient id="dep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset=".55" stop-color="#3f88b2"/><stop offset="1" stop-color="#0f2e4c"/></linearGradient></defs>
+<rect width="820" height="400" fill="url(#dep)"/>
+<rect width="820" height="70" fill="#fdf3cf"/><circle cx="700" cy="20" r="46" fill="#f4c542"/>
+<g stroke="#f4c542" stroke-width="8" opacity=".55"><path d="M660 70 L560 230"/><path d="M700 70 L660 240"/><path d="M740 70 L760 230"/></g>
+<path d="M0 70 Q60 58 120 70 T240 70 T360 70 T480 70 T600 70 T720 70 T840 70" stroke="#fff" stroke-width="5" fill="none"/>
+<g fill="#86c24f"><circle cx="90" cy="110" r="12"/><circle cx="160" cy="135" r="9"/><circle cx="240" cy="105" r="11"/><circle cx="320" cy="140" r="8"/><circle cx="400" cy="115" r="12"/><circle cx="470" cy="150" r="9"/><circle cx="540" cy="110" r="10"/><circle cx="200" cy="175" r="7"/><circle cx="360" cy="190" r="6"/></g>
+<text x="40" y="250" style="direction:ltr" font-size="30" fill="#fff" font-family="Baloo Bhaijaan 2">ضوء أكثر قرب السطح</text>
+<text x="40" y="370" style="direction:ltr" font-size="30" fill="#9cc0da" font-family="Baloo Bhaijaan 2">ضوء أقل في الأعماق</text>
+</svg>`,
+diatoms:`<svg viewBox="0 0 820 400" role="img" aria-label="أشكال مختلفة من الدياتومات">
+<rect width="820" height="400" fill="#eaf4f8"/>
+<g transform="translate(170 200)"><circle r="120" fill="#e9d58c" stroke="#a78a2c" stroke-width="6"/>
+<g stroke="#a78a2c" stroke-width="3">${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return `<line x1="${(30*Math.cos(a)).toFixed(1)}" y1="${(30*Math.sin(a)).toFixed(1)}" x2="${(115*Math.cos(a)).toFixed(1)}" y2="${(115*Math.sin(a)).toFixed(1)}"/>`}).join('')}</g>
+<circle r="30" fill="#f6eab9" stroke="#a78a2c" stroke-width="4"/></g>
+<g transform="translate(520 120) rotate(-12)"><ellipse rx="210" ry="48" fill="#d8e6a6" stroke="#6f8b2a" stroke-width="6"/>
+<g stroke="#6f8b2a" stroke-width="3">${Array.from({length:17},(_,i)=>`<line x1="${-170+i*21}" y1="-40" x2="${-170+i*21}" y2="40"/>`).join('')}</g><line x1="-190" y1="0" x2="190" y2="0" stroke="#6f8b2a" stroke-width="5"/></g>
+<g transform="translate(560 290)"><path d="M0 -90 L95 70 L-95 70Z" fill="#cfe2c4" stroke="#4f7a40" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="0" cy="18" r="16" fill="#eef6e8" stroke="#4f7a40" stroke-width="4"/><circle cx="0" cy="-52" r="9" fill="#4f7a40"/><circle cx="-60" cy="55" r="9" fill="#4f7a40"/><circle cx="60" cy="55" r="9" fill="#4f7a40"/></g>
+</svg>`,
+dino:`<svg viewBox="0 0 820 400" role="img" aria-label="سوطيات دوارة بسوطين">
+<rect width="820" height="400" fill="#eaf4f8"/>
+<g transform="translate(300 180) scale(.8)"><path d="M0 -150 C70 -150 120 -80 120 0 C120 90 60 150 0 150 C-60 150 -120 90 -120 0 C-120 -80 -70 -150 0 -150Z" fill="#e8a46a" stroke="#9a5420" stroke-width="6"/>
+<path d="M-120 -5 C-60 25 60 25 120 -5" stroke="#9a5420" stroke-width="14" fill="none"/><path d="M-120 -5 C-60 25 60 25 120 -5" stroke="#f6d3b3" stroke-width="6" fill="none"/>
+<path d="M0 16 C10 70 -30 110 10 160 C35 190 5 210 20 235" stroke="#9a5420" stroke-width="6" fill="none"/>
+<circle cx="-40" cy="-70" r="14" fill="#c4743a"/><circle cx="35" cy="-90" r="10" fill="#c4743a"/><circle cx="50" cy="70" r="12" fill="#c4743a"/></g>
+<g transform="translate(650 210) scale(.55)"><path d="M0 -150 C70 -150 120 -80 120 0 C120 90 60 150 0 150 C-60 150 -120 90 -120 0 C-120 -80 -70 -150 0 -150Z" fill="#d9614e" stroke="#8e2f22" stroke-width="8"/>
+<path d="M-120 -5 C-60 25 60 25 120 -5" stroke="#8e2f22" stroke-width="16" fill="none"/></g>
+<text x="300" y="390" text-anchor="middle" font-size="26" fill="#14305c" font-family="Baloo Bhaijaan 2">سوط يلتف حول الخلية + سوط خلفي</text>
+</svg>`,
+redtide:`<svg viewBox="0 0 820 330" role="img" aria-label="المد الأحمر قرب الساحل">
+<rect width="820" height="330" fill="#cde8f2"/><rect y="0" width="820" height="90" fill="#f3f8fb"/>
+<path d="M0 90 H820 V330 H0Z" fill="#3f88b2"/>
+<path d="M120 120 C220 95 330 140 420 120 C520 100 600 150 700 130 C760 120 800 150 820 160 V250 C700 230 600 280 470 255 C330 230 220 270 120 240 C60 225 30 200 40 170 C50 140 80 128 120 120Z" fill="#c43b2f" opacity=".85"/>
+<path d="M0 90 L0 60 C80 60 150 75 200 90Z" fill="#d9c28a"/>
+<g transform="translate(560 70)"><path d="M-60 0 H60 L40 22 H-40Z" fill="#f2f2f2" stroke="#14305c" stroke-width="4"/><path d="M0 0 V-50 L30 -10Z" fill="#fff" stroke="#14305c" stroke-width="3"/></g>
+<g fill="#6b7f8e" transform="translate(300 290)"><ellipse rx="30" ry="12"/><path d="M28 0 l18 -12 v24Z"/></g>
+</svg>`,
+glow:`<svg viewBox="0 0 820 360" role="img" aria-label="أمواج تضيء ليلًا بالإضاءة الحيوية">
+<rect width="820" height="360" fill="#0b1a33"/><circle cx="700" cy="70" r="34" fill="#f2f0d8"/>
+<g fill="#fff" opacity=".7"><circle cx="90" cy="50" r="2"/><circle cx="220" cy="90" r="2"/><circle cx="380" cy="40" r="2"/><circle cx="520" cy="100" r="2"/><circle cx="610" cy="30" r="2"/></g>
+<path d="M0 260 Q100 200 200 250 T400 250 T600 250 T820 240 V360 H0Z" fill="#0e3550"/>
+<path d="M0 260 Q100 200 200 250 T400 250 T600 250 T820 240" stroke="#5ff2ff" stroke-width="10" fill="none" opacity=".9"/>
+<path d="M0 260 Q100 200 200 250 T400 250 T600 250 T820 240" stroke="#5ff2ff" stroke-width="28" fill="none" opacity=".25"/>
+<path d="M0 320 C150 300 300 330 820 300 V360 H0Z" fill="#c9b07a"/>
+</svg>`,
+migrate:`<svg viewBox="0 0 560 300" role="img" aria-label="الهجرة العمودية اليومية">
+<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset="1" stop-color="#173f63"/></linearGradient></defs>
+<rect width="560" height="300" fill="url(#mg)"/><circle cx="500" cy="34" r="22" fill="#f4c542"/>
+<path d="M180 250 V70" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M180 50 l-22 34 h44Z" fill="#fff"/>
+<path d="M380 70 V250" stroke="#ffd27a" stroke-width="10" stroke-linecap="round"/><path d="M380 270 l-22 -34 h44Z" fill="#ffd27a"/>
+<text x="180" y="290" text-anchor="middle" font-size="24" fill="#fff" font-family="Baloo Bhaijaan 2">تصعد لتتغذى</text>
+<text x="380" y="40" text-anchor="middle" font-size="24" fill="#14305c" font-family="Baloo Bhaijaan 2">ثم تنزل</text>
+<g fill="#e07b3f"><ellipse cx="150" cy="150" rx="14" ry="8"/><ellipse cx="210" cy="190" rx="14" ry="8"/><ellipse cx="350" cy="160" rx="14" ry="8"/><ellipse cx="410" cy="210" rx="14" ry="8"/></g>
+</svg>`,
+larvaBig:`<svg viewBox="0 0 640 400" role="img" aria-label="يرقة نجم البحر"><rect width="640" height="400" fill="#e6f1f7"/>
+<g fill="#cfe7f2" opacity=".8"><circle cx="80" cy="70" r="6"/><circle cx="560" cy="330" r="8"/><circle cx="520" cy="80" r="5"/><circle cx="110" cy="320" r="7"/></g>
+<g transform="translate(320 200)"><path d="M0 -150 C40 -150 60 -110 90 -120 C130 -130 150 -80 120 -50 C150 -20 150 30 120 50 C150 90 120 150 80 130 C50 160 -50 160 -80 130 C-120 150 -150 90 -120 50 C-150 30 -150 -20 -120 -50 C-150 -80 -130 -130 -90 -120 C-60 -110 -40 -150 0 -150Z" fill="#f6d9a8" stroke="#b07a2e" stroke-width="6" opacity=".92"/>
+<path d="M-60 -30 C-30 -70 30 -70 60 -30 C70 20 30 60 0 60 C-30 60 -70 20 -60 -30Z" fill="#f1b56a" stroke="#b07a2e" stroke-width="4"/><circle cx="0" cy="-5" r="18" fill="#e08a3a"/></g></svg>`,
+copepodBig:`<svg viewBox="0 0 760 400" role="img" aria-label="مجدافية الأرجل"><rect width="760" height="400" fill="#e6f1f7"/>
+<g transform="translate(420 210)" stroke="#a8401b" stroke-width="5" fill="#f0a27a"><path d="M-80 0 C-80 -60 60 -60 80 -10 C90 20 60 50 0 50 C-60 50 -80 30 -80 0Z"/>
+<path d="M78 0 L180 10 L230 -20 M180 10 L230 40" fill="none"/><path d="M-70 -30 C-160 -120 -260 -110 -330 -170" fill="none"/><path d="M-70 -20 C-170 -40 -260 0 -340 -20" fill="none"/>
+<g fill="none" stroke-width="4"><path d="M-30 45 l-12 50 M0 48 l-6 52 M30 45 l0 52 M55 38 l8 48"/></g><circle cx="-55" cy="-10" r="10" fill="#c43b2f" stroke="none"/></g></svg>`,
+jellyBig:`<svg viewBox="0 0 640 400" role="img" aria-label="قنديل البحر"><rect width="640" height="400" fill="#dcecf6"/>
+<g transform="translate(320 120)"><path d="M-150 30 C-150 -110 150 -110 150 30 C110 50 60 40 0 50 C-60 40 -110 50 -150 30Z" fill="#c9b3ee" stroke="#6a4fb0" stroke-width="6" opacity=".9"/>
+<g stroke="#6a4fb0" stroke-width="5" fill="none" opacity=".85"><path d="M-110 40 C-130 110 -90 160 -120 250"/><path d="M-60 45 C-80 120 -40 170 -70 270"/><path d="M-10 50 C-30 130 10 180 -20 275"/><path d="M40 48 C20 125 60 175 30 270"/><path d="M95 42 C75 115 115 165 85 255"/></g>
+<g fill="#6a4fb0">${[[-118,150],[-62,170],[-12,190],[38,170],[90,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g></g>
+<text x="40" y="380" style="direction:ltr" font-size="26" fill="#14305c" font-family="Baloo Bhaijaan 2">خلايا لاسعة على اللوامس</text></svg>`,
+krillBig:`<svg viewBox="0 0 760 400" role="img" aria-label="الكريل"><rect width="760" height="400" fill="#e6f1f7"/>
+<g transform="translate(400 210)" fill="#f08a6a" stroke="#a8401b" stroke-width="5"><path d="M-230 0 C-160 -80 100 -90 200 -30 L270 -60 L250 10 L280 70 L200 40 C100 80 -160 80 -230 0Z"/>
+<g fill="none" stroke-width="3"><path d="M-110 -52 C-96 -10 -96 20 -110 52"/><path d="M-60 -58 C-46 -10 -46 20 -60 58"/><path d="M-10 -60 C4 -10 4 20 -10 60"/><path d="M40 -58 C54 -10 54 20 40 58"/><path d="M90 -52 C104 -10 104 20 90 52"/><path d="M140 -44 C154 -10 154 20 140 44"/></g><circle cx="-185" cy="-10" r="14" fill="#14305c" stroke="none"/>
+<g fill="none"><path d="M-220 -15 C-300 -100 -340 -100 -360 -150"/><path d="M-220 -5 C-300 -40 -340 -30 -370 -60"/><path d="M-130 45 l-14 60 M-70 55 l-10 60 M-10 58 l-6 60 M50 55 l0 60 M110 45 l6 56"/></g></g></svg>`,
+larva:`<svg viewBox="0 0 320 170"><rect width="320" height="170" fill="#e6f1f7"/><g transform="translate(160 88)" fill="#f1c27d" stroke="#b07a2e" stroke-width="4">
+<path d="M0 -55 L16 -18 L56 -18 L24 6 L36 46 L0 22 L-36 46 L-24 6 L-56 -18 L-16 -18Z" opacity=".85"/><circle r="10" fill="#fff"/></g></svg>`,
+copepod:`<svg viewBox="0 0 320 170"><rect width="320" height="170" fill="#e6f1f7"/><g transform="translate(170 92)" stroke="#a8401b" stroke-width="4" fill="#f0a27a">
+<ellipse rx="44" ry="26"/><path d="M40 0 h40 M70 0 l12 14" fill="none"/><path d="M-38 -14 C-80 -60 -120 -40 -150 -70 M-38 14 C-80 60 -120 40 -150 70" fill="none"/><circle cx="-26" cy="-6" r="5" fill="#14305c" stroke="none"/></g></svg>`,
+jelly:`<svg viewBox="0 0 320 170"><rect width="320" height="170" fill="#e6f1f7"/><g transform="translate(160 70)">
+<path d="M-70 10 C-70 -50 70 -50 70 10 Z" fill="#c9b3ee" stroke="#6a4fb0" stroke-width="4"/>
+<g stroke="#6a4fb0" stroke-width="3" fill="none"><path d="M-50 10 C-60 40 -40 60 -55 90"/><path d="M-20 10 C-30 45 -10 65 -25 95"/><path d="M15 10 C5 45 25 65 10 95"/><path d="M45 10 C35 40 55 60 40 92"/></g></g></svg>`,
+krill:`<svg viewBox="0 0 320 170"><rect width="320" height="170" fill="#e6f1f7"/><g transform="translate(160 90)" fill="#f08a6a" stroke="#a8401b" stroke-width="3">
+<path d="M-90 0 C-60 -30 40 -34 80 -10 L110 -20 L100 6 L112 26 L80 14 C40 30 -60 30 -90 0Z"/><circle cx="-70" cy="-4" r="6" fill="#14305c" stroke="none"/>
+<g fill="none"><path d="M-88 -6 C-120 -40 -140 -40 -150 -60"/><path d="M-50 18 l-6 26 M-25 22 l-4 26 M0 22 l-2 26 M25 20 l0 26"/></g></g></svg>`,
+cots:`<svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eaf4f8"/><g transform="translate(160 78)" fill="#9b5fb8" stroke="#5c2f77" stroke-width="3">
+${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M-9 0 L0 -62 L9 0Z"/>`).join('')}<circle r="30"/></g></svg>`,
+anch:`<svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eaf4f8"/>${[[90,55],[170,85],[230,50],[120,110]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-36 0 C-20 -12 20 -12 30 0 C20 12 -20 12 -36 0Z" fill="#9db4c4" stroke="#4d6577" stroke-width="2"/><path d="M30 0 l14 -10 v20Z" fill="#7c97aa"/><circle cx="-24" cy="-2" r="3" fill="#14305c"/></g>`).join('')}</svg>`,
+otter:`<svg viewBox="0 0 240 120"><rect width="240" height="120" fill="#d8ecf3"/><path d="M0 70 Q60 60 120 70 T240 70 V120 H0Z" fill="#9fcfe2"/>
+<g transform="translate(120 66)"><ellipse rx="70" ry="22" fill="#7a5a3a"/><circle cx="-62" cy="-14" r="20" fill="#8a6848"/><circle cx="-64" cy="-10" r="10" fill="#c9b49a"/><circle cx="-70" cy="-20" r="3" fill="#14305c"/><circle cx="-56" cy="-20" r="3" fill="#14305c"/><ellipse cx="-10" cy="-18" rx="10" ry="7" fill="#5c2f77"/></g></svg>`,
+urchin:`<svg viewBox="0 0 240 120"><rect width="240" height="120" fill="#e6f1f7"/><g transform="translate(120 70)" stroke="#5c2f77" stroke-width="3">${Array.from({length:18},(_,i)=>`<line x1="0" y1="0" x2="${(48*Math.cos(i*Math.PI/9)).toFixed(1)}" y2="${(-48*Math.abs(Math.sin(i*Math.PI/9))-4).toFixed(1)}"/>`).join('')}<path d="M-30 0 A30 26 0 0 1 30 0Z" fill="#7b3f9a"/></g></svg>`,
+star:`<svg viewBox="0 0 240 120"><rect width="240" height="120" fill="#e6f1f7"/><path transform="translate(120 64)" d="M0 -44 L12 -14 L44 -14 L18 6 L28 38 L0 18 L-28 38 L-18 6 L-44 -14 L-12 -14Z" fill="#e8834a" stroke="#a8401b" stroke-width="3"/></svg>`,
+crab:`<svg viewBox="0 0 240 120"><rect width="240" height="120" fill="#e6f1f7"/><g transform="translate(120 66)" fill="#d9614e" stroke="#8e2f22" stroke-width="3"><g fill="none"><path d="M-30 10 l-24 14 M-30 0 l-28 4 M30 10 l24 14 M30 0 l28 4"/><path d="M-26 -14 C-40 -30 -60 -30 -62 -40 M26 -14 C40 -30 60 -30 62 -40"/></g><ellipse rx="36" ry="22"/><circle cx="-66" cy="-42" r="9"/><circle cx="66" cy="-42" r="9"/></g></svg>`,
+abalone:`<svg viewBox="0 0 240 120"><rect width="240" height="120" fill="#e6f1f7"/><g transform="translate(120 66)"><ellipse rx="56" ry="34" fill="#b9a27e" stroke="#6f5a38" stroke-width="3"/><path d="M-40 -6 C-20 -24 20 -24 40 -6" stroke="#6f5a38" stroke-width="2" fill="none"/>${[-30,-15,0,15,30].map(x=>`<circle cx="${x}" cy="-14" r="3" fill="#6f5a38"/>`).join('')}</g></svg>`,
+kelp2:`<svg viewBox="0 0 240 120"><rect width="240" height="120" fill="#d8ecf3"/><rect y="104" width="240" height="16" fill="#c9b07a"/><g stroke="#7a5a1d" stroke-width="5" fill="none"><path d="M70 106 C62 80 80 50 70 10"/><path d="M160 106 C170 80 150 50 166 8"/></g><g fill="#8a7a2a"><ellipse cx="88" cy="30" rx="20" ry="7" transform="rotate(-20 70 30)"/><ellipse cx="52" cy="66" rx="20" ry="7" transform="rotate(20 70 66)"/><ellipse cx="182" cy="34" rx="20" ry="7" transform="rotate(-20 164 34)"/><ellipse cx="144" cy="70" rx="20" ry="7" transform="rotate(20 160 70)"/></g></svg>`,
+kelp:`<svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#d8ecf3"/><rect y="132" width="320" height="18" fill="#c9b07a"/>
+<g stroke="#7a5a1d" stroke-width="5" fill="none"><path d="M100 134 C90 100 112 70 100 20"/><path d="M200 134 C212 100 188 70 204 16"/></g>
+<g fill="#8a7a2a">${[[100,40],[96,80],[104,110],[204,36],[196,76],[206,108]].map(([x,y],i)=>`<ellipse cx="${x+(i%2?-18:18)}" cy="${y}" rx="22" ry="8" transform="rotate(${i%2?20:-20} ${x} ${y})"/>`).join('')}</g></svg>`,
+grass:`<svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#d8ecf3"/><rect y="128" width="320" height="22" fill="#c9b07a"/>
+<g stroke="#2e7d4f" stroke-width="6" fill="none" stroke-linecap="round">${Array.from({length:14},(_,i)=>{const x=40+i*18;return `<path d="M${x} 130 C${x-6} 90 ${x+8} 60 ${x+(i%2?10:-8)} ${30+(i%3)*10}"/>`}).join('')}</g></svg>`,
+fish:`<svg viewBox="0 0 150 96"><path d="M20 48 C45 22 100 22 118 48 C100 74 45 74 20 48Z" fill="#9db4c4" stroke="#4d6577" stroke-width="3"/><path d="M118 48 l22 -16 v32Z" fill="#7c97aa"/><circle cx="40" cy="44" r="4" fill="#14305c"/></svg>`,
+shell:`<svg viewBox="0 0 150 96"><path d="M75 82 L20 40 C30 14 120 14 130 40Z" fill="#e7cfa6" stroke="#9a7a45" stroke-width="3"/><g stroke="#9a7a45" stroke-width="2"><path d="M75 82 L45 24"/><path d="M75 82 L75 20"/><path d="M75 82 L105 24"/></g></svg>`,
+human:`<svg viewBox="0 0 150 96"><circle cx="75" cy="26" r="16" fill="#c98f66"/><path d="M45 92 C45 58 105 58 105 92Z" fill="#14305c"/></svg>`,
+dsmall:`<svg viewBox="0 0 150 96"><g transform="translate(75 48) scale(.28)"><path d="M0 -150 C70 -150 120 -80 120 0 C120 90 60 150 0 150 C-60 150 -120 90 -120 0 C-120 -80 -70 -150 0 -150Z" fill="#d9614e" stroke="#8e2f22" stroke-width="10"/><path d="M-120 -5 C-60 25 60 25 120 -5" stroke="#8e2f22" stroke-width="18" fill="none"/></g></svg>`
+};
+
+/* ---------- lesson data ---------- */
+const PHASES=[
+ {k:'std',n:'معايير النجاح',m:2},{k:'warm',n:'التمهيد',m:3},{k:'exp',n:'الشرح',m:20},
+ {k:'form',n:'التمرين التكويني',m:7},{k:'sum',n:'التمرين الختامي',m:5},{k:'map',n:'الخريطة الذهنية',m:3}];
+
+const qa=(n,q,a)=>`<div class="qa"><div class="qa-q" data-qa><span class="qa-n">${n}</span><span>${q}</span></div><div class="qa-a rv">${a}</div></div>`;
+
+const ZOO_CARDS=[
+ ['مرحلة بين البيضة واليافعة','l'],['توجد تقريبًا في كل الأسماك واللافقاريات','l'],
+ ['الأكثر وفرة وتنوعًا بين العوالق الحيوانية','c'],['آكلات أعشاب صغيرة تأكل الدياتومات','c'],
+ ['جرس شفاف يسمى الميدوزا','j'],['خلايا لاسعة على اللوامس','j'],
+ ['يشبه الروبيان وهو آكل لحوم','k'],['غذاء مهم للحيتان البالينية','k']];
+const SORT_CARDS=[
+ ['جدارها الخلوي من السيليكا','d'],['أحادية الخلية','b'],['تعيش في المياه السطحية','b'],
+ ['تقوم بالتمثيل الضوئي','b'],['بعض أنواعها يُنتج سمومًا','s'],['بعض أنواعها يضيء في الليل','s'],
+ ['ازدهارها ربيعي ويختفي بسرعة','d'],['تسبب ظاهرة المد الأحمر','s'],['لها أكثر من 100 جنس','d']];
+
+const MAP=[
+ {t:'١ · العوالق النباتية',c:'p',today:1,b:['كائنات مجهرية منتِجة تقوم بالتمثيل الضوئي.','من أنواعها: الدياتومات، وجدارها الخلوي من السيليكا.','ومن أنواعها: السوطيات الدوّارة، وبعضها يضيء في الليل.','بعض السوطيات الدوّارة تُنتج سمومًا، وتكاثرها الكبير يسبب ظاهرة المد الأحمر.','هي قاعدة الشبكات الغذائية في البحر.']},
+ {t:'٥ · الأسماك العظمية',c:'c',b:['هيكلها من العظم، وتمثل 96% من الأسماك.','تتنفس بالخياشيم، ويغطيها الغطاء الخيشومي.','الخط الجانبي يساعدها على الإحساس بالاهتزازات.','جسمها مغطى بالحراشف، ومثانة العوم تساعدها على الطفو.','مثال على نوع رئيسي: الأنشوجة البيروفية.']},
+ {t:'٢ · العوالق الحيوانية',c:'c',today:1,b:['كائنات مستهلكة تتغذى على العوالق النباتية.','من أمثلتها: اليرقات (صغار الأسماك واللافقاريات).','مجدافيات الأرجل: أكثر العوالق الحيوانية عددًا.','قناديل البحر: لها لوامس فيها خلايا لاسعة.','الكريل: يشبه الروبيان، وهو غذاء للحيتان والطيور.']},
+ {t:'٦ · الأسماك الغضروفية',c:'c',b:['هيكلها من الغضروف وليس من العظم.','أمثلة: القروش، الورنك، الشفنين.','جلدها مغطى بالسنينات، وهي حراشف تشبه الأسنان.','ليس لها مثانة عوم، لذلك تسبح باستمرار حتى لا تغرق.']},
+ {t:'٣ · شوكيات الجلد',c:'c',b:['لافقاريات بحرية جلدها شوكي.','طوائفها الخمس: نجم البحر، نجم البحر الهش، زنبق البحر، خيار البحر، قنفذ البحر.','لها خمس أذرع حول مركز الجسم (تماثل خماسي).','تتحرك وتتغذى بواسطة الأقدام الأنبوبية.']},
+ {t:'٧ · الطحالب الكبيرة',c:'p',b:['منتجات كبيرة الحجم، مثل طحلب الكِلْب والأعشاب البحرية.','أجزاؤها: المثبّت، الستيب، الأنصال، المثانة الهوائية.','تكوّن غابات بحرية تعيش فيها حيوانات كثيرة.']},
+ {t:'٤ · القشريات',c:'c',b:['لها هيكل خارجي صلب يحميها.','جسمها: رأس صدري يغطيه الدرع، وبطن مقسّم إلى قطع.','لها خمسة أزواج على الأقل من الأرجل المفصلية.','يرقتها تسمى نوبليوس.']},
+ {t:'٨ · النباتات البحرية',c:'p',b:['نباتات زهرية تعيش في البحر وعلى السواحل.','أمثلة: الحشائش البحرية وأشجار القرم (المانجروف).','لها جذور تثبّتها في قاع البحر.','غذاء للسلاحف وخراف البحر، وموطن للأسماك.']}];
+
+const SCREENS=[
+ {ph:'std',t:'البداية',noReveal:1,html:()=>`<div class="home"><div>
+  <h1>المجموعات الرئيسية <span>للكائنات الحية البحرية</span></h1>
+  <div class="sub" style="font-size:calc(40px*var(--fs));margin-top:8px">العوالق النباتية والعوالق الحيوانية</div>
+  <div class="path"><span class="p">الوحدة الرابعة: التصنيف</span><span class="p">الدرس ٤-٢</span><span class="p">ص <span class="n">125–129</span></span><span class="p"><span class="n">40</span> دقيقة</span></div>
+  <p class="by">إعداد: أ. رتاج الراسبي</p>
+  <button class="big" data-go="1">ابدئي الحصة ←</button></div>
+  <figure class="fig">${SVG.ocean}<figcaption>من الحوت الأزرق العملاق إلى العوالق المجهرية</figcaption></figure></div>`},
+ {ph:'std',t:'معايير النجاح',noReveal:1,html:()=>`<h1 class="t">الأهداف ومعايير النجاح</h1>
+  <div class="goals g3">
+   <div class="goal"><div class="gh">الهدف الأول</div><div class="gt">تُعرّف العوالق على أنها كائنات حية مجهرية، قدرتها على الحركة محدودة، وتنجرف مع التيارات المائية.</div>
+    <div class="std">تُعرّف مصطلح العوالق.</div><div class="std">تُسمّي مجموعتي العوالق.</div></div>
+   <div class="goal"><div class="gh">الهدف الثاني</div><div class="gt">تصف العوالق النباتية كمنتجات تحصل على غذائها بالتمثيل الضوئي، وتشمل الطحالب المجهرية.</div>
+    <div class="std">تذكر كيف تحصل العوالق النباتية على غذائها، ودورها في السلاسل الغذائية.</div>
+    <div class="std">تشرح سبب وجود العوالق النباتية في المياه السطحية.</div>
+    <div class="std">تذكر وتصف الدياتومات والسوطيات الدوّارة.</div>
+    <div class="std">تقارن الازدهار الناتج من الدياتومات والسوطيات الدوّارة.</div></div>
+   <div class="goal"><div class="gh">الهدف الثالث</div><div class="gt">تذكر أن العوالق الحيوانية مستهلكات؛ ومنها اليرقات ومجدافيات الأرجل وحيوانات كبيرة مثل قناديل البحر.</div>
+    <div class="std">تذكر أن العوالق الحيوانية مستهلكات، وتوضّح دورها في السلسلة الغذائية.</div>
+    <div class="std">تصف أمثلة العوالق الحيوانية: اليرقات، مجدافيات الأرجل، قناديل البحر، الكريل.</div></div></div>
+  <div class="plan">${PHASES.map(p=>`<div class="pl"><b><span class="n">${p.m}</span> د</b>${p.n}</div>`).join('')}</div>`},
+ {ph:'warm',t:'تذكّري وفكّري',hint:'تذكّري التسلسل الهرمي التصنيفي من الدرس السابق: يبدأ بالنطاق.',html:()=>`<h1 class="t">تمهيد: من الأكبر إلى الأصغر</h1>
+  <div class="two"><figure class="fig">${SVG.ocean}<figcaption>الحوت الأزرق، وعدسة مكبّرة على عوالق مجهرية</figcaption></figure>
+  <div>${qa(1,'ما أكبر حيوان على وجه الأرض؟ وأين يوجد في عُمان؟','<b>الحوت الأزرق</b>؛ كتلته تصل إلى <span class="n">180 000 kg</span> وطوله أكثر من <span class="n">30 m</span>، ويوجد في <b>بحر العرب وبحر عُمان</b>.')}
+  ${qa(2,'في الدرس السابق صنّفنا الكائنات في تسلسل هرمي. ما أعلى مستوى فيه وما أدنى مستوى؟','أعلى مستوى: <b>النطاق</b>، وأدنى مستوى: <b>النوع</b>.')}
+  ${qa(3,'هل تتوقعين أن كل الكائنات البحرية كبيرة مثل الحوت؟','لا؛ يتراوح حجمها من <b>البكتيريا والعوالق المجهرية</b> إلى الحوت الأزرق. واليوم نبدأ بالعوالق.')}
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',t:'الهدف الأول',noReveal:1,html:()=>`<div class="goalscr"><div class="gk">الهدف الأول</div>
+  <div class="gbig">تُعرّف العوالق على أنها مجموعة متنوعة من الكائنات الحية المجهرية، لديها قدرة محدودة على الحركة وتنجرف مع التيارات المائية.</div>
+  <div class="glist"><div class="gs"><span>المعيار ١</span>تُعرّف مصطلح العوالق.</div><div class="gs"><span>المعيار ٢</span>تُسمّي مجموعتي العوالق.</div></div></div>`},
+ {ph:'exp',std:'الهدف ١ · مدخل: تنوع الكائنات البحرية والمجموعات الثماني',t:'تنظيم الأفكار: ثماني مجموعات',html:()=>`<h1 class="t">ثماني مجموعات رئيسية سندرسها</h1>
+  <div class="ask">كيف نقسّم الكائنات البحرية حسب طريقة حصولها على الغذاء؟</div>
+  <div class="org"><div class="ocol p"><h3>منتجات: تصنع غذاءها</h3><div class="ogrid">
+   <div class="oit rv"><span class="k">1</span><span>العوالق النباتية<small>اليوم</small></span></div>
+   <div class="oit rv"><span class="k">7</span><span>الطحالب الكبيرة</span></div>
+   <div class="oit rv"><span class="k">8</span><span>النباتات البحرية</span></div></div></div>
+  <div class="ocol c"><h3>مستهلكات: تتغذى على غيرها</h3><div class="ogrid">
+   <div class="oit rv"><span class="k">2</span><span>العوالق الحيوانية<small>اليوم (تمهيد)</small></span></div>
+   <div class="oit rv"><span class="k">3</span><span>شوكيات الجلد</span></div>
+   <div class="oit rv"><span class="k">4</span><span>القشريات</span></div>
+   <div class="oit rv"><span class="k">5</span><span>الأسماك العظمية</span></div>
+   <div class="oit rv"><span class="k">6</span><span>الأسماك الغضروفية</span></div></div></div></div>
+  <div class="note">لكل مجموعة سندرس: الخصائص والتركيب · الأهمية البيئية · الأهمية الاقتصادية.</div>`},
+ {ph:'exp',std:'الهدف ١ · مدخل: الأنواع الرئيسية',t:'النوع الرئيسي',hint:'فكّري: ماذا يحدث للنظام البيئي لو اختفى هذا الكائن؟',html:()=>`<h1 class="t">النوع الرئيسي Keystone species</h1>
+  <div class="defn">كائن له <b>دور فريد وأساسي</b> في عمل النظام البيئي؛ بدونه يتغيّر النظام البيئي كثيرًا أو قد يختفي تمامًا. وفرته مؤشر على <b>صحة النظام البيئي</b> وعلى <b>تأثير الإنسان</b>.</div>
+  <div class="ks">
+   <div class="ksc">${SVG.cots}<div class="nm">نجم البحر المكلّل بالأشواك</div><span class="chip o">شوكيات الجلد</span><div class="rl rv">يأكل المرجان الأسرع نموًا، فيزيد تنوع الشعاب المرجانية.</div></div>
+   <div class="ksc">${SVG.anch}<div class="nm">الأنشوجة البيروفية</div><span class="chip o">الأسماك العظمية</span><div class="rl rv">غذاء للأسماك الكبيرة والدلافين والحيتان والطيور البحرية.</div></div>
+   <div class="ksc">${SVG.kelp}<div class="nm">طحلب الكِلْب</div><span class="chip g">الطحالب الكبيرة</span><div class="rl rv">يكوّن غابات بحرية هي قاعدة لسلاسل غذائية كثيرة.</div></div>
+   <div class="ksc">${SVG.grass}<div class="nm">الحشائش البحرية</div><span class="chip g">النباتات البحرية</span><div class="rl rv">غذاء وموطن للسلاحف وخراف البحر والأسماك.</div></div></div>
+  <div class="hintbox"></div>`},
+ {ph:'exp',std:'الهدف ١ · مدخل: مثال على نوع رئيسي',t:'مثال: ثعلب البحر',hint:'تتبّعي الأسهم: من يأكل طحلب الكِلْب؟ ومن يأكلها؟',html:()=>`<h1 class="t">مثال على نوع رئيسي: ثعلب البحر</h1>
+  <div style="display:grid;grid-template-columns:820px 1fr;gap:30px;align-items:start">
+  <div class="web">
+   <div class="wn top">${SVG.otter}ثعلب البحر</div>
+   <div class="wa">↓ يتغذى على ↓</div>
+   <div class="wrow"><div class="wn">${SVG.urchin}قنفذ البحر</div><div class="wn">${SVG.star}نجم البحر</div><div class="wn">${SVG.crab}السلطعون</div><div class="wn">${SVG.abalone}أذن البحر</div></div>
+   <div class="wa">↓ تتغذى على ↓</div>
+   <div class="wn base">${SVG.kelp2}طحلب الكِلْب (المنتج)</div></div>
+  <div><div class="ask">ماذا يحدث لو اختفى ثعلب البحر؟</div>
+   <div class="box rv" style="margin-bottom:8px"><b>١.</b> تزداد أعداد قنافذ البحر والكائنات الأخرى التي يفترسها.</div>
+   <div class="box rv" style="margin-bottom:8px"><b>٢.</b> تقضي على <b>طحلب الكِلْب</b> فتتحول المنطقة إلى منطقة قاحلة.</div>
+   <div class="box rv" style="margin-bottom:8px"><b>٣.</b> تفقد الشبكة الغذائية أساسها، فتختفي هذه الكائنات أيضًا.</div>
+   <div class="memo rv"><div class="chain">ثعلب البحر نوع رئيسي: يحافظ بطريقة غير مباشرة على كل هذه الكائنات.</div></div>
+   <div class="hintbox"></div></div></div>`},
+ {ph:'exp',std:'الهدف ١ · المعياران ١ و٢: تعريف العوالق، ومجموعتاها',t:'العوالق',hint:'الكلمة يونانية، وتصف طريقة حركة هذه الكائنات في الماء.',html:()=>`<h1 class="t">العوالق Plankton</h1>
+  <div class="two"><figure class="fig">${SVG.drift}<figcaption>العوالق لا تقاوم التيار؛ تطفو معه</figcaption></figure><div>
+  <div class="box"><ul class="pts"><li>كائنات <b>مجهرية</b> حركتها <b>محدودة</b>.</li><li>تطفو مع <b>التيار</b> في الماء.</li></ul></div>
+  ${qa('؟','ماذا تعني كلمة Plankton؟','أصلها <b>يوناني</b> وتعني <b>«التجوال»</b>.')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+   <div class="box rv" style="border-color:var(--prod)"><h3 style="color:var(--prod)">عوالق نباتية</h3><span style="font-size:calc(28px*var(--fs))"><b>منتجات</b> تقوم بالتمثيل الضوئي</span></div>
+   <div class="box rv" style="border-color:var(--cons)"><h3 style="color:var(--cons)">عوالق حيوانية</h3><span style="font-size:calc(28px*var(--fs))"><b>مستهلكات</b> تتغذى على غيرها</span></div></div>
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',t:'الهدف الثاني',noReveal:1,html:()=>`<div class="goalscr"><div class="gk">الهدف الثاني</div>
+  <div class="gbig">تصف العوالق النباتية كمنتجات تمتص المغذيات من بيئتها، وتحصل على غذائها بعملية التمثيل الضوئي، وتشمل الطحالب المجهرية.</div>
+  <div class="glist"><div class="gs"><span>المعيار ١</span>تذكر كيف تحصل العوالق النباتية على غذائها، ودورها في السلاسل الغذائية.</div>
+  <div class="gs"><span>المعيار ٢</span>تشرح سبب وجود العوالق النباتية بشكل أساسي في المياه السطحية.</div>
+  <div class="gs"><span>المعيار ٣</span>تذكر وتصف مثالين من العوالق النباتية: الدياتومات والسوطيات الدوّارة.</div>
+  <div class="gs"><span>المعيار ٤</span>تقارن الازدهار الناتج من الدياتومات والسوطيات الدوّارة.</div></div></div>`},
+ {ph:'exp',std:'الهدف ٢ · المعياران ١ و٢: كيف تحصل على غذائها، ولماذا تعيش في المياه السطحية',t:'العوالق النباتية',hint:'العوالق النباتية تحتاج الضوء لتقوم بعملية…',html:()=>`<h1 class="t">العوالق النباتية Phytoplankton</h1>
+  <div class="two"><figure class="fig">${SVG.sun}<figcaption>تطفو في المياه السطحية حيث الإضاءة أعلى</figcaption></figure><div>
+  <div class="box"><ul class="pts">
+   <li><b>منتجات</b> تحصل على غذائها بعملية <b>التمثيل الضوئي</b>.</li>
+   <li>مهمة في <b>إزالة CO₂</b> من الغلاف الجوي.</li>
+   <li>تشكّل <b>قاعدة</b> لعدة شبكات غذائية بحرية.</li>
+   <li>لا تحتاج إلى ركيزة؛ <b>تحملها التيارات</b>.</li></ul></div>
+  ${qa('؟','لماذا تعيش معظم العوالق النباتية في المياه السطحية؟','لأن <b>شدة الإضاءة</b> هناك أعلى، وهي تحتاج الضوء للتمثيل الضوئي.')}
+  <div class="memo"><div class="lab">نوعان سندرسهما:</div><div class="chain">الدياتومات · السوطيات الدوّارة</div></div>
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',std:'الهدف ٢ · المعياران ٣ و٤: الدياتومات، وازدهارها',t:'الدياتومات',hint:'فكّري في ثلاثة أشياء تزداد في الربيع وتساعد العوالق على النمو.',html:()=>`<h1 class="t">الدياتومات Diatoms</h1>
+  <div class="two"><figure class="fig">${SVG.diatoms}<figcaption>للدياتومات أشكال مختلفة وجدران خلوية بتصاميم جميلة</figcaption></figure><div>
+  <div class="box"><ul class="pts">
+   <li>عوالق نباتية <b>أحادية الخلية</b>، أكثر من <span class="n">100</span> جنس.</li>
+   <li>جدارها الخلوي من <b>السيليكا</b> بتصاميم جميلة وفريدة.</li>
+   <li>تتكاثر بسرعة كبيرة، و<b>تزدهر في الربيع</b>.</li></ul></div>
+  ${qa('؟','لماذا تزدهر في الربيع؟','ارتفاع <b>شدة الإضاءة</b> + ارتفاع <b>درجة الحرارة</b> + صعود <b>أيونات الأملاح المعدنية</b> إلى السطح بالتيارات الصاعدة.')}
+  ${qa('؟','لماذا يختفي ازدهارها بسرعة؟','تأكلها <b>المستهلكات الأولية</b> (الكريل ومجدافيات الأرجل)، و<b>تنضب</b> أيونات الأملاح المعدنية.')}
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',std:'الهدف ٢ · المعيار ٣: السوطيات الدوّارة',t:'السوطيات الدوّارة',hint:'ابحثي في الكتاب عن دراسة أُجريت في ولاية عُمانية عام 2024.',html:()=>`<h1 class="t">السوطيات الدوّارة Dinoflagellates</h1>
+  <div class="two"><figure class="fig">${SVG.dino}<figcaption>أحادية الخلية، وليس لها جدار من السيليكا</figcaption></figure><div>
+  <div class="box"><ul class="pts">
+   <li><b>أحادية الخلية</b>، وجدارها <b>ليس من السيليكا</b>.</li>
+   <li>تعيش في المياه السطحية، وتتكاثر بسرعة فيحدث <b>ازدهار الطحالب</b>.</li>
+   <li>بعض أنواعها <b>يُنتج سمومًا</b>.</li></ul></div>
+  <div class="flow">
+   <div class="fl">${SVG.dsmall}سوطيات تُنتج سمومًا</div><div class="far">←</div>
+   <div class="fl rv">${SVG.fish}تتسمم الأسماك</div><div class="far">←</div>
+   <div class="fl rv">${SVG.shell}تتراكم في المحاريات</div><div class="far">←</div>
+   <div class="fl rv">${SVG.human}يتسمم الإنسان</div></div>
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',std:'الهدف ٢ · المعيار ٤: ازدهار السوطيات الدوّارة',t:'المد الأحمر',hint:'ما الذي يُستخدم في الحقول ويجري مع الماء إلى البحر؟',html:()=>`<h1 class="t">ازدهار الطحالب الضارة والمد الأحمر</h1>
+  <div class="two"><figure class="fig">${SVG.redtide}<figcaption>المد الأحمر: مناطق من البحر تتلوّن بالأحمر</figcaption></figure><div>
+  <div class="box"><ul class="pts">
+   <li>ازدهار السوطيات الدوّارة التي تُنتج سمومًا يسمى <b>ازدهار الطحالب الضارة (HABs)</b>.</li>
+   <li>منه <b>المد الأحمر</b>: يلوّن مناطق من المحيط باللون الأحمر.</li></ul></div>
+  <div class="oman" style="margin-top:12px"><div class="lab">في عُمان</div>دراسة (<span class="n">2024</span>) عن آثار المد الأحمر البيئية والاقتصادية والاجتماعية على صيادي <b>ولاية بركاء</b>.</div>
+  <div style="margin-top:12px">${qa('؟','ما السبب البشري لزيادة ازدهار الطحالب الضارة؟','<b>جريان الأسمدة</b> من الحقول إلى البحر؛ كلما زادت الزراعة والأسمدة، زادت الطحالب الضارة.')}</div>
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',std:'الهدف ٢ · المعيار ٣: السوطيات الدوّارة',t:'الإضاءة الحيوية',hint:'الضوء لا يطرد المفترس مباشرة؛ بل يستدعي كائنًا آخر.',html:()=>`<h1 class="t">الإضاءة الحيوية: آلية دفاع</h1>
+  <div class="two"><figure class="fig">${SVG.glow}<figcaption>بعض السوطيات الدوّارة تضيء البحر ليلًا</figcaption></figure><div>
+  <div class="ask">كيف يحمي الضوءُ السوطياتِ الدوّارةَ من مفترساتها؟</div>
+  <div class="box rv" style="margin-bottom:10px"><b>١.</b> الضوء ليلًا <b>يجذب مفترسات كبيرة</b> إلى المنطقة.</div>
+  <div class="box rv"><b>٢.</b> هذه المفترسات الكبيرة <b>تأكل الكائنات التي تفترس السوطيات الدوّارة</b>.</div>
+  <div class="memo rv" style="margin-top:14px"><div class="chain">الضوء يستدعي «عدوّ عدوّها»</div></div>
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',t:'الهدف الثالث',noReveal:1,html:()=>`<div class="goalscr"><div class="gk">الهدف الثالث</div>
+  <div class="gbig">تذكر أن العوالق الحيوانية مستهلكات؛ ومنها اليرقات ومجدافيات الأرجل وحيوانات كبيرة مثل قناديل البحر.</div>
+  <div class="glist"><div class="gs"><span>المعيار ١</span>تذكر أن العوالق الحيوانية مستهلكات، وتوضّح دورها في السلسلة الغذائية.</div>
+  <div class="gs"><span>المعيار ٢</span>تصف أمثلة العوالق الحيوانية: اليرقات، مجدافيات الأرجل، قناديل البحر، الكريل.</div></div></div>`},
+ {ph:'exp',std:'الهدف ٣ · المعيار ١: العوالق الحيوانية مستهلكات',t:'العوالق الحيوانية',hint:'أين توجد العوالق النباتية؟ في الطبقة المضاءة قرب السطح.',html:()=>`<h1 class="t">العوالق الحيوانية Zooplankton</h1>
+  <div class="two" style="grid-template-columns:600px 1fr"><figure class="fig">${SVG.migrate}<figcaption>تهاجر عموديًا كل يوم</figcaption></figure><div>
+  <div class="box"><ul class="pts">
+   <li><b>مستهلكات</b> تحصل على غذائها من المنتجات والمستهلكات التي تتغذى عليها.</li>
+   <li><b>حلقة وصل</b> بين المنتجات والمستهلكات الأكبر (المحار، الأسماك، الحيتان).</li>
+   <li><b>حساسة</b> للميكروبلاستيك وتحمّض المحيطات وارتفاع حرارتها.</li></ul></div>
+  ${qa('؟','لماذا تهاجر العوالق الحيوانية عموديًا كل يوم؟','لتتغذى على <b>العوالق النباتية</b> الموجودة في <b>الطبقة الضوئية</b>.')}
+  <div class="hintbox"></div></div></div>
+  <div class="flow" style="margin-top:12px"><div class="fl" style="font-weight:700">عوالق نباتية</div><div class="far">←</div><div class="fl rv" style="font-weight:700;border-color:var(--cons)">عوالق حيوانية</div><div class="far">←</div><div class="fl rv" style="font-weight:700">أسماك ومحار</div><div class="far">←</div><div class="fl rv" style="font-weight:700">حيتان</div></div>`},
+ {ph:'exp',std:'الهدف ٣ · المعيار ٢: اليرقات',t:'اليرقات',hint:'قارني: هل تبقى اليرقة عالقة في الماء إلى الأبد؟',html:()=>`<h1 class="t">اليرقات Larvae</h1>
+  <div class="two" style="grid-template-columns:640px 1fr"><figure class="fig">${SVG.larvaBig}<figcaption>يرقة نجم البحر: مرحلة عوالقية</figcaption></figure><div>
+  <div class="defn" style="font-size:calc(29px*var(--fs))"><b>اليرقات:</b> مرحلة عوالقية من التطور تحدث بين مرحلتَي البيضة واليافعة؛ توجد تقريبًا في جميع أنواع الأسماك واللافقاريات.</div>
+  <div class="flow"><div class="fl">بيضة</div><div class="far">←</div><div class="fl" style="border-color:var(--cons);font-weight:700">يرقة (عوالق)</div><div class="far">←</div><div class="fl rv">يافعة</div><div class="far">←</div><div class="fl rv">فرد بالغ</div></div>
+  <div class="box" style="margin-top:10px">تتأقلم اليرقات لتعيش <b>عائمة</b> في المحيط، مثل <b>يرقات نجم البحر</b>.</div>
+  <div style="margin-top:10px">${qa('؟','هل تبقى اليرقة عوالق طوال حياتها؟','لا؛ هي <b>مرحلة مؤقتة</b>، ثم تتطور إلى يافعة ثم إلى فرد بالغ.')}</div>
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',std:'الهدف ٣ · المعيار ٢: مجدافيات الأرجل',t:'مجدافيات الأرجل',hint:'تذكّري: لماذا يختفي ازدهار الدياتومات بسرعة؟',html:()=>`<h1 class="t">مجدافيات الأرجل Copepods</h1>
+  <div class="two" style="grid-template-columns:760px 1fr"><figure class="fig">${SVG.copepodBig}<figcaption>مجدافية الأرجل: قشري صغير بقرون استشعار طويلة</figcaption></figure><div>
+  <div class="box"><ul class="pts">
+   <li>من <b>القشريات</b>.</li>
+   <li>المجموعة <b>الأكثر وفرة وتنوعًا</b> من العوالق الحيوانية.</li>
+   <li><b>آكلات أعشاب صغيرة</b> تتغذى على <b>الدياتومات</b>.</li></ul></div>
+  ${qa('؟','ما علاقة مجدافيات الأرجل باختفاء ازدهار الدياتومات بسرعة؟','لأنها من <b>المستهلكات الأولية</b> التي تأكل الدياتومات، مع نضوب أيونات الأملاح المعدنية.')}
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',std:'الهدف ٣ · المعيار ٢: قناديل البحر',t:'قناديل البحر',hint:'تذكّري تعريف العوالق: ما الذي يجعل الكائن عوالق؟',html:()=>`<h1 class="t">قناديل البحر Jellyfish</h1>
+  <div class="two" style="grid-template-columns:640px 1fr"><figure class="fig">${SVG.jellyBig}<figcaption>الميدوزا: جرس شفاف تتدلى منه لوامس</figcaption></figure><div>
+  <div class="box"><ul class="pts">
+   <li>من شعبة <b>اللاسعات</b>، مثل الشعاب المرجانية وشقائق النعمان البحرية.</li>
+   <li>لينة وهشة: <b>الميدوزا</b> جرس شفاف تتدلى منه <b>لوامس</b>، وقد يصل امتدادها إلى <span class="n">1 m</span>.</li>
+   <li><b>مفترسات</b>: على لوامسها <b>خلايا لاسعة</b> تقتل العوالق الأخرى ويرقات الأسماك.</li>
+   <li>تبقى <b>عوالق طوال حياتها</b>، ونبضات الميدوزا تمنحها حركة محدودة.</li></ul></div>
+  ${qa('؟','لماذا تُعدّ قناديل البحر عوالق رغم أن بعضها كبير الحجم؟','لأن <b>حركتها محدودة</b> (نبضات الميدوزا فقط)، فتنجرف مع التيارات المائية.')}
+  <div class="hintbox"></div></div></div>`},
+ {ph:'exp',std:'الهدف ٣ · المعيار ٢: الكريل',t:'الكريل',hint:'قارني غذاء الكريل بغذاء مجدافيات الأرجل.',html:()=>`<h1 class="t">الكريل Krill</h1>
+  <div class="two" style="grid-template-columns:760px 1fr"><figure class="fig">${SVG.krillBig}<figcaption>الكريل: قشري مفترس يشبه الروبيان</figcaption></figure><div>
+  <div class="box"><ul class="pts">
+   <li><b>مفترس</b> يشبه الروبيان؛ من <b>القشريات آكلات اللحوم</b>.</li>
+   <li>يتغذى على أنواع أخرى من العوالق الحيوانية والعوالق النباتية.</li>
+   <li><b>مصدر غذاء مهم</b> للطيور والأسماك والفقمات والحيتان البالينية.</li></ul></div>
+  <div class="oman" style="margin-top:10px"><div class="lab">في عُمان</div>تعرّف العلماء على <span class="n">15</span> نوعًا من حيتان البالين عديمة الأسنان.</div>
+  <div style="margin-top:10px">${qa('؟','ما الفرق بين غذاء الكريل وغذاء مجدافيات الأرجل؟','<b>الكريل</b> آكل لحوم يتغذى على العوالق الحيوانية والنباتية، أما <b>مجدافيات الأرجل</b> فآكلات أعشاب تتغذى على الدياتومات.')}</div>
+  <div class="hintbox"></div></div></div>`},
+ {ph:'form',t:'تحدّي ١: العوالق النباتية',sort:'p',hint:'ابدئي بالبطاقات السهلة: السيليكا للدياتومات، والسموم للسوطيات الدوّارة.',html:()=>`<h1 class="t">التحدّي الأول: صنّفي بطاقات العوالق النباتية</h1>
+  <div class="sub">اختاري بطاقة، ثم اضغطي على العمود الصحيح.</div>
+  <div class="bins">
+   <div class="bin" data-bin="d"><div class="bh">الدياتومات</div></div>
+   <div class="bin" data-bin="b"><div class="bh">كلاهما</div></div>
+   <div class="bin" data-bin="s"><div class="bh">السوطيات الدوّارة</div></div></div>
+  <div class="pool" id="pool"></div><div id="sortFb"></div><div class="hintbox"></div>`},
+ {ph:'form',t:'تحدّي ٢: العوالق الحيوانية',sort:'z',hint:'ابدئي بالأسهل: «الميدوزا» لقناديل البحر، و«الروبيان» للكريل.',html:()=>`<h1 class="t">التحدّي الثاني: لمن هذه الصفة؟</h1>
+  <div class="sub">اختاري بطاقة، ثم اضغطي على الكائن الصحيح.</div>
+  <div class="bins b4">
+   <div class="bin" data-bin="l"><div class="bh">اليرقات</div></div>
+   <div class="bin" data-bin="c"><div class="bh">مجدافيات الأرجل</div></div>
+   <div class="bin" data-bin="j"><div class="bh">قناديل البحر</div></div>
+   <div class="bin" data-bin="k"><div class="bh">الكريل</div></div></div>
+  <div class="pool" id="pool"></div><div id="sortFb"></div><div class="hintbox"></div>`},
+ {ph:'sum',t:'التمرين الختامي',noReveal:1,html:()=>`<div class="as-title">
+  <span class="as-ban">تمرين ختامي • عمل فردي • تقويم أقران</span>
+  <div class="as-big">كتاب الطالب</div>
+  <div class="as-src">صـ <span class="n">149</span> • السؤال <span class="n">5</span> (ج) و(د)</div>
+  <div class="as-go">أجيبي وحدكِ في الكتاب</div></div>`},
+ {ph:'sum',t:'السؤال 5 (ج)',html:()=>`<h1 class="t">كتاب الطالب صـ <span class="n">149</span> • السؤال <span class="n">5</span></h1>
+  <div class="sq"><span class="lbl">ج</span>يُعدّ خيار البحر نوعًا رئيسيًا في محمية جالاباجوس البحرية. <b>اذكري المقصود بنوع رئيسي.</b></div>
+  <div class="sans rv"><b>النوع الرئيسي:</b> كائن له دور فريد وأساسي في طريقة عمل النظام البيئي؛ بدونه يصبح النظام البيئي مختلفًا على نحو كبير، أو قد يختفي من الوجود تمامًا.</div>`},
+ {ph:'sum',t:'السؤال 5 (د)',html:()=>`<h1 class="t">كتاب الطالب صـ <span class="n">149</span> • السؤال <span class="n">5</span></h1>
+  <div class="sq"><span class="lbl">د</span>صِفي الأهمية البيئية لليرقات العوالقية وخيار البحر البالغ.</div>
+  <div class="note" style="font-size:calc(28px*var(--fs))">نجيب اليوم عن <b>اليرقات العوالقية</b> فقط؛ وخيار البحر ندرسه مع شوكيات الجلد.</div>
+  <div class="sans rv"><b>اليرقات العوالقية:</b> جزء من العوالق الحيوانية، فهي <b>غذاء</b> لكائنات أخرى مثل الأسماك، و<b>حلقة وصل</b> في السلسلة الغذائية بين المنتجات والمستهلكات الأكبر.</div>`},
+ {ph:'map',t:'تصحيح الخريطة الذهنية',noReveal:1,map:1,html:()=>`<div class="mmtools"><h1 class="t" style="margin:0;flex:1">تصحيح الخريطة الذهنية</h1>
+  <button id="mmBlank" aria-pressed="false">الخريطة فارغة</button><button id="mmFull" aria-pressed="true">إظهار الحلول</button></div>
+  <div class="mm" id="mm"><div class="mmc"><div>الكائنات الحية البحرية</div></div>
+  ${MAP.map((m,i)=>`<div class="mmb ${m.c}${m.today?' today':''}" data-mm="${i}" style="grid-column:${i%2?3:1}">${m.today?'<span class="tag">اليوم</span>':''}<div class="mt">${m.t}</div><div class="mbody">${m.b.map(x=>'• '+x).join('<br>')}</div></div>`).join('')}</div>`}
+];
+
+/* ---------- engine ---------- */
+const $=s=>document.querySelector(s);
+const KEY='ratag-plankton-lesson-40';
+let S={i:0,fs:1,teams:false,n:6,names:[],scores:[],sound:false,timer:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nameOf=i=>S.names[i]||('مجموعة '+(i+1));
+
+function fit(){const st=$('#stage');const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${s})`}
+addEventListener('resize',fit);
+
+let ac=null;
+function beep(ok){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ok?880:220;o.type='sine';g.gain.value=.12;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.stop(ac.currentTime+.36)}catch(e){}}
+
+function phases(){const cur=SCREENS[S.i].ph;const ci=PHASES.findIndex(p=>p.k===cur);
+ $('#phases').innerHTML=PHASES.map((p,i)=>`<span class="ph ${i===ci?'on':i<ci?'done':''}">${p.n} <small style="opacity:.75;font-size:20px">(<span class="n">${p.m}</span> د)</small></span>`).join('<span class="arrow">‹</span>')}
+
+function render(){
+ const s=SCREENS[S.i];document.documentElement.style.setProperty('--fs',S.fs);
+ phases();const ph=PHASES.find(p=>p.k===s.ph);
+ $('#where').textContent=ph.n+' · '+s.t;
+ const el=$('#screen');el.innerHTML=(s.std?`<div class="stdban">${s.std}</div>`:'')+s.html();
+ $('#prog').innerHTML=`الشاشة <span class="n">${S.i+1}</span> من <span class="n">${SCREENS.length}</span>`;
+ $('#bPrev').disabled=S.i===0;$('#bNext').disabled=S.i===SCREENS.length-1;
+ const hb=el.querySelector('.hintbox');if(hb&&s.hint)hb.textContent='تلميح: '+s.hint;
+ $('#bHint').disabled=!s.hint;
+ $('#bReveal').disabled=!el.querySelector('.rv')&&!s.sort;
+ $('#bRetry').disabled=!el.querySelector('.rv')&&!s.sort;
+ el.querySelectorAll('[data-qa]').forEach(q=>q.addEventListener('click',()=>q.nextElementSibling.classList.toggle('on')));
+ el.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+ if(s.sort)initSort(el);if(s.map)initMap(el);
+ teams();save();
+}
+function go(i){S.i=Math.max(0,Math.min(SCREENS.length-1,i));render();$('#screen').focus()}
+function reveal(){const s=SCREENS[S.i];if(s.sort){sortRevealAll();return}
+ const n=$('#screen').querySelector('.rv:not(.on)');if(n){n.classList.add('on')}}
+
+/* sort activity */
+let sel=null;
+function initSort(el){sel=null;const DATA=SCREENS[S.i].sort==='z'?ZOO_CARDS:SORT_CARDS;const pool=el.querySelector('#pool');
+ const cards=DATA.map((c,i)=>({c,i})).sort(()=>Math.random()-.5);
+ pool.innerHTML=cards.map(({c,i})=>`<button class="card" data-i="${i}">${c[0]}</button>`).join('');
+ pool.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>{pool.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;el.querySelectorAll('.bin').forEach(x=>x.classList.add('hot'))}));
+ el.querySelectorAll('.bin').forEach(bin=>bin.addEventListener('click',()=>{if(!sel)return;const i=+sel.dataset.i;const ok=DATA[i][1]===bin.dataset.bin;
+  const fb=el.querySelector('#sortFb');
+  if(ok){bin.insertAdjacentHTML('beforeend',`<div class="it">${DATA[i][0]}</div>`);sel.remove();sel=null;beep(true);
+   el.querySelectorAll('.bin').forEach(x=>x.classList.remove('hot'));
+   const left=pool.querySelectorAll('.card').length;fb.innerHTML=left?`<div class="fb ok">صحيح! بقي <span class="n">${left}</span></div>`:`<div class="fb ok">أحسنتنّ! صنّفتنّ كل البطاقات.</div>`}
+  else{sel.classList.remove('bad');void sel.offsetWidth;sel.classList.add('bad');beep(false);fb.innerHTML='<div class="fb no">ليس هنا؛ فكّري مرة أخرى.</div>'}}));}
+function sortRevealAll(){const el=$('#screen');const DATA=SCREENS[S.i].sort==='z'?ZOO_CARDS:SORT_CARDS;el.querySelectorAll('#pool .card').forEach(b=>{const i=+b.dataset.i;el.querySelector(`.bin[data-bin="${DATA[i][1]}"]`).insertAdjacentHTML('beforeend',`<div class="it">${DATA[i][0]}</div>`);b.remove()});el.querySelector('#sortFb').innerHTML='<div class="fb ok">هذا هو التصنيف الصحيح.</div>'}
+
+/* mind map */
+function initMap(el){const mm=el.querySelector('#mm');const b1=el.querySelector('#mmBlank'),b2=el.querySelector('#mmFull');
+ const set=bl=>{mm.classList.toggle('blank',bl);b1.setAttribute('aria-pressed',bl);b2.setAttribute('aria-pressed',!bl);$('#mmZoom').classList.toggle('blank',bl)};
+ b1.onclick=()=>set(true);b2.onclick=()=>set(false);set(false);
+ mm.querySelectorAll('[data-mm]').forEach(c=>c.addEventListener('click',()=>{const z=$('#mmZoom');z.innerHTML=c.outerHTML;z.hidden=false;z.onclick=()=>{z.hidden=true}}));}
+
+/* teams + timer */
+let tLeft=180,tRun=null;
+function teams(){const t=$('#teams');const showT=S.teams&&SCREENS[S.i].ph!=='sum';t.hidden=!showT&&!S.timer;
+ while(S.scores.length<S.n)S.scores.push(0);
+ const tm=S.timer?`<div id="timer"><span class="tv n">${fmt(tLeft)}</span><button id="tGo">${tRun?'إيقاف':'تشغيل'}</button><button id="tPlus">+<span class="n">1</span>د</button><button id="tReset">إعادة</button></div>`:'';
+ t.innerHTML=(showT?Array.from({length:S.n},(_,i)=>`<div class="team"><span class="tn">${nameOf(i)}</span><button data-d="-1" data-t="${i}" aria-label="إنقاص">−</button><span class="ts">${S.scores[i]}</span><button class="plus" data-d="1" data-t="${i}" aria-label="زيادة">+</button></div>`).join(''):'')+tm;
+ t.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;S.scores[i]=Math.max(0,S.scores[i]+ +b.dataset.d);if(+b.dataset.d>0)beep(true);save();teams()});
+ if(S.timer){$('#tGo').onclick=()=>{if(tRun){clearInterval(tRun);tRun=null}else{tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);const v=document.querySelector('#timer .tv');if(v)v.textContent=fmt(tLeft);if(!tLeft){clearInterval(tRun);tRun=null;beep(false);$('#timer').classList.add('end')}},1000)}teams()};
+  $('#tPlus').onclick=()=>{tLeft+=60;teams()};$('#tReset').onclick=()=>{clearInterval(tRun);tRun=null;tLeft=180;teams()}}
+ $('#bMode').setAttribute('aria-pressed',S.teams);$('#bMode').textContent=S.teams?'وضع التحدّي':'وضع الشرح'}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+function menu(){$('#menuGrid').innerHTML=SCREENS.map((s,i)=>`<button class="menu-item ${i===S.i?'cur':''}" data-m="${i}"><span class="k">${i+1}</span><span>${s.t}</span><span class="tm">${PHASES.find(p=>p.k===s.ph).n}</span></button>`).join('');
+ $('#menuGrid').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$('#ovMenu').hidden=true;go(+b.dataset.m)});$('#ovMenu').hidden=false}
+function settings(){const p=$('#setPanel');
+ p.innerHTML=`<h2>الإعدادات</h2>
+ <div class="set-row"><label>عدد المجموعات</label><div class="seg">${[2,3,4,5,6,7,8].map(k=>`<button data-n="${k}" aria-pressed="${k===S.n}"><span class="n">${k}</span></button>`).join('')}</div></div>
+ <div class="set-row"><label>أسماء المجموعات</label><div class="names">${Array.from({length:S.n},(_,i)=>`<input data-nm="${i}" value="${(S.names[i]||'').replace(/"/g,'&quot;')}" placeholder="المجموعة ${i+1}" aria-label="اسم المجموعة ${i+1}">`).join('')}</div></div>
+ <div class="set-row"><label>المؤقّت</label><div class="seg"><button id="sT" aria-pressed="${S.timer}">${S.timer?'ظاهر':'مخفي'}</button></div></div>
+ <div class="set-row"><label>النقاط والحصة</label><div class="seg"><button id="sZero">تصفير النقاط</button><button id="sRestart">إعادة البدء من أول الحصة</button></div></div>
+ <div style="margin-top:18px;text-align:left"><button class="cb" data-close="ovSet">إغلاق</button></div>`;
+ p.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;save();teams();settings()});
+ p.querySelectorAll('[data-nm]').forEach(inp=>inp.oninput=()=>{S.names[+inp.dataset.nm]=inp.value;save();teams()});
+ $('#sT').onclick=()=>{S.timer=!S.timer;save();teams();settings()};
+ $('#sZero').onclick=()=>{S.scores=S.scores.map(()=>0);save();teams()};
+ $('#sRestart').onclick=()=>{S.scores=S.scores.map(()=>0);$('#ovSet').hidden=true;teams();go(0)};
+ p.querySelector('[data-close]').onclick=()=>{$('#ovSet').hidden=true};
+ $('#ovSet').hidden=false}
+
+$('#bNext').onclick=()=>go(S.i+1);$('#bPrev').onclick=()=>go(S.i-1);
+$('#bReveal').onclick=reveal;$('#bRetry').onclick=()=>render();
+$('#bHint').onclick=()=>{const h=$('#screen').querySelector('.hintbox');if(h)h.classList.toggle('on')};
+$('#bMenu').onclick=menu;$('#bSet').onclick=settings;
+$('#bMode').onclick=()=>{S.teams=!S.teams;save();teams()};
+$('#bFsUp').onclick=()=>{S.fs=Math.min(1.25,+(S.fs+.05).toFixed(2));render()};
+$('#bFsDown').onclick=()=>{S.fs=Math.max(.8,+(S.fs-.05).toFixed(2));render()};
+$('#bSound').onclick=()=>{S.sound=!S.sound;save();$('#bSound').setAttribute('aria-pressed',S.sound);$('#bSound').textContent=S.sound?'الصوت مفتوح':'الصوت مغلق';beep(true)};
+$('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.close).hidden=true});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'||e.key==='PageDown')go(S.i+1);else if(e.key==='ArrowRight'||e.key==='PageUp')go(S.i-1);else if(e.key==='Escape'){$('#ovMenu').hidden=true;$('#ovSet').hidden=true;$('#mmZoom').hidden=true}});
+$('#bSound').setAttribute('aria-pressed',S.sound);$('#bSound').textContent=S.sound?'الصوت مفتوح':'الصوت مغلق';
+fit();teams();render();
+</script>
+</body>
+</html>

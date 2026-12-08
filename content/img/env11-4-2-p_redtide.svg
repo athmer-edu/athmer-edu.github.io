@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-label="المد الأحمر قرب الساحل">
+<rect width="820" height="330" fill="#cde8f2"/><rect y="0" width="820" height="90" fill="#f3f8fb"/>
+<path d="M0 90 H820 V330 H0Z" fill="#3f88b2"/>
+<path d="M120 120 C220 95 330 140 420 120 C520 100 600 150 700 130 C760 120 800 150 820 160 V250 C700 230 600 280 470 255 C330 230 220 270 120 240 C60 225 30 200 40 170 C50 140 80 128 120 120Z" fill="#c43b2f" opacity=".85"/>
+<path d="M0 90 L0 60 C80 60 150 75 200 90Z" fill="#d9c28a"/>
+<g transform="translate(560 70)"><path d="M-60 0 H60 L40 22 H-40Z" fill="#f2f2f2" stroke="#14305c" stroke-width="4"/><path d="M0 0 V-50 L30 -10Z" fill="#fff" stroke="#14305c" stroke-width="3"/></g>
+<g fill="#6b7f8e" transform="translate(300 290)"><ellipse rx="30" ry="12"/><path d="M28 0 l18 -12 v24Z"/></g>
+</svg>

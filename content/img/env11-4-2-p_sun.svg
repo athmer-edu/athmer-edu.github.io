@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" role="img" aria-label="عوالق نباتية قرب سطح الماء حيث الضوء">
+<defs><linearGradient id="dep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset=".55" stop-color="#3f88b2"/><stop offset="1" stop-color="#0f2e4c"/></linearGradient></defs>
+<rect width="820" height="400" fill="url(#dep)"/>
+<rect width="820" height="70" fill="#fdf3cf"/><circle cx="700" cy="20" r="46" fill="#f4c542"/>
+<g stroke="#f4c542" stroke-width="8" opacity=".55"><path d="M660 70 L560 230"/><path d="M700 70 L660 240"/><path d="M740 70 L760 230"/></g>
+<path d="M0 70 Q60 58 120 70 T240 70 T360 70 T480 70 T600 70 T720 70 T840 70" stroke="#fff" stroke-width="5" fill="none"/>
+<g fill="#86c24f"><circle cx="90" cy="110" r="12"/><circle cx="160" cy="135" r="9"/><circle cx="240" cy="105" r="11"/><circle cx="320" cy="140" r="8"/><circle cx="400" cy="115" r="12"/><circle cx="470" cy="150" r="9"/><circle cx="540" cy="110" r="10"/><circle cx="200" cy="175" r="7"/><circle cx="360" cy="190" r="6"/></g>
+<text x="40" y="250" style="direction:ltr" font-size="30" fill="#fff" font-family="Baloo Bhaijaan 2, Tahoma, sans-serif">ضوء أكثر قرب السطح</text>
+<text x="40" y="370" style="direction:ltr" font-size="30" fill="#9cc0da" font-family="Baloo Bhaijaan 2, Tahoma, sans-serif">ضوء أقل في الأعماق</text>
+</svg>
