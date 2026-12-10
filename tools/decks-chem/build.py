@@ -16,6 +16,7 @@ for k in sys.argv[1:]:
     a=s.rindex('/* ============ رسومات الوحدة الثانية ============ */')
     e=s.index('/* ============ حركة الإلكترونات')
     deck=open(f'tools/decks-chem/{k}.js',encoding='utf-8').read()
+    if k[1]=='4': deck=open('tools/decks-chem/org.js',encoding='utf-8').read()+deck
     s=s[:a]+common.replace(U2,u).rstrip('\n')+'\n'+deck.rstrip('\n')+'\n'+s[e:]
     s=s.replace('rt-21-idx',f'rt-{k[1:]}-idx')
     open(f'./slides/{o}.html','w',encoding='utf-8').write(s); print('built',o)

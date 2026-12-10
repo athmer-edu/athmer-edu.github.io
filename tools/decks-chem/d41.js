@@ -1,16 +1,4 @@
 const SECS=[['البداية',2],['التمهيد',3],['الكربون والهيدروكربونات',9],['سلسلة الألكانات',10],['الاحتراق والاستخدامات',6],['تمرين تكويني',5],['تمرين ختامي',5]];
-/* صيغة بنائية لألكان بدون تفرعات: n ذرة كربون */
-const ALK=(n,o={})=>{const g=o.gap||74,W=n*g+60,H=210,cy=105;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:${o.mh||260}px" xmlns="http://www.w3.org/2000/svg" direction="ltr"><rect width="${W}" height="${H}" rx="16" fill="#f7f4ec"/>`;
-  const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#444" stroke-width="3"/>`;
-  const T=(x,y,t,c,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="${r>16?22:19}" font-weight="800" fill="${c=='#3b4a54'?'#fff':'#4a3300'}">${t}</text>`;
-  for(let i=0;i<n;i++){const x=40+g/2+i*g;
-    if(i>0)s+=L(x-g,cy,x,cy);
-    s+=L(x,cy,x,cy-48)+L(x,cy,x,cy+48);
-    s+=T(x,cy-58,'H','#e9c46a',15)+T(x,cy+58,'H','#e9c46a',15);
-    if(i==0)s+=L(x,cy,x-36,cy)+T(x-48,cy,'H','#e9c46a',15);
-    if(i==n-1)s+=L(x,cy,x+36,cy)+T(x+48,cy,'H','#e9c46a',15);}
-  for(let i=0;i<n;i++){const x=40+g/2+i*g;s+=T(x,cy,'C','#3b4a54',21)}
-  return s+'</svg>'};
 const BP=()=>{const d=[['CH₄',-164],['C₂H₆',-87],['C₃H₈',-42],['C₄H₁₀',0],['C₅H₁₂',36],['C₆H₁₄',69]];
   let s='<svg viewBox="0 0 640 360" style="width:100%;height:auto;max-height:420px" xmlns="http://www.w3.org/2000/svg" direction="ltr"><rect width="640" height="360" rx="18" fill="#eef6f7"/><line x1="70" y1="40" x2="70" y2="300" stroke="#444" stroke-width="3"/><line x1="70" y1="300" x2="600" y2="300" stroke="#444" stroke-width="3"/>';
   const X=i=>110+i*92,Y=v=>300-((v+180)/260)*250;let pts=d.map((p,i)=>X(i)+','+Y(p[1])).join(' ');
