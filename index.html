@@ -1115,6 +1115,7 @@ function bindAvg(){
     }catch(e){toast("تعذّر الحفظ: "+(e.code||e.message))}
   });
 }
+let tchSec="chem10-4";
 async function loadTeacher(){
   const FB=window.ATHMER_FB, box=$("#tch"); if(!box)return;
   if(!isTeacher()){box.innerHTML='<p class="soft">هذه الصفحة للمعلمة فقط. سجّلي الدخول بحسابك المعتمد.</p>';return}
@@ -1122,7 +1123,12 @@ async function loadTeacher(){
     const snap=await FB.db.collection("users").get();
     const rows=snap.docs.map(d=>({uid:d.id,...d.data()}));
     const avg=(rows.find(r=>r.uid===FB.auth.currentUser.uid)||{}).classAvg||{};
-    box.innerHTML=["chem10","env11"].map(sk=>tchTable(sk,rows)+SECTIONS[sk].map(sec=>{const k=avgKey(sk,sec);return avgBlock(sk,sec,avg[k]||avg[LEGACY[k]]||[])}).join("")).join("");
+    const tabs=Object.entries(SECTIONS).flatMap(([sk,l])=>l.map(sec=>({sk,sec,k:avgKey(sk,sec)})));
+    if(!tabs.some(t=>t.k===tchSec))tchSec=tabs[0].k;
+    box.innerHTML=`<p style="display:flex;gap:8px;flex-wrap:wrap">${tabs.map(t=>`<button class="btn sm ghost" data-sec="${t.k}"><bdi>${t.sec}</bdi></button>`).join("")}</p>`
+      +tabs.map(t=>`<section data-panel="${t.k}">${avgBlock(t.sk,t.sec,avg[t.k]||avg[LEGACY[t.k]]||[])}${tchTable(t.sk,rows)}<p class="soft">جدول الوحدات يشمل كل طالبات ${SUBJECTS[t.sk].grade} المسجلات في المنصة.</p></section>`).join("");
+    const show=()=>{box.querySelectorAll("[data-panel]").forEach(x=>x.hidden=x.dataset.panel!==tchSec);box.querySelectorAll("[data-sec]").forEach(x=>x.className="btn sm"+(x.dataset.sec===tchSec?"":" ghost"))};
+    box.querySelectorAll("[data-sec]").forEach(x=>x.onclick=()=>{tchSec=x.dataset.sec;show()});show();
     bindAvg();
   }catch(e){box.innerHTML=`<p class="soft">تعذّر تحميل النتائج (${escH(e.code||e.message)}). تأكدي من قواعد Firestore.</p>`}
 }
