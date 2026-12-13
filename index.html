@@ -1092,21 +1092,25 @@ function parseAvg(text){
   });
   return{rows,bad};
 }
-function avgBlock(sk,list){
+const SECTIONS={chem10:["10/4"],env11:["11/9","11/10","11/11"]};
+const avgKey=(sk,sec)=>`${sk}-${sec.split("/")[1]}`;
+const LEGACY={"chem10-4":"chem10","env11-10":"env11"}; // ما حُفظ قبل تقسيم الشعب
+function avgBlock(sk,sec,list){
+  const k=avgKey(sk,sec);
   const body=list.length?list.map(r=>`<tr><th>${escH(r.name)}</th><td>${escH(r.score)} من 10</td></tr>`).join(""):`<tr><td colspan="2">لم تُرصد درجات بعد</td></tr>`;
-  return `<h2 class="tch-h">متوسط الحل الصفي، ${SUBJECTS[sk].grade}</h2><p class="soft">رصد المعلمة من الحل داخل الصف.</p>
+  return `<h2 class="tch-h">متوسط الحل الصفي، الصف <bdi>${sec}</bdi></h2><p class="soft">رصد المعلمة من الحل داخل الصف.</p>
   <div class="tbl"><table class="tch"><thead><tr><th>الطالبة</th><th>المتوسط</th></tr></thead><tbody>${body}</tbody></table></div>
   <details><summary>إضافة أو تعديل الدرجات</summary><p class="soft">كل طالبة في سطر: الاسم ثم الدرجة من 10.</p>
-  <textarea id="avg-${sk}" rows="10" dir="rtl" style="width:100%;font:inherit;padding:12px">${escH(list.map(r=>`${r.name}، ${r.score}`).join("\n"))}</textarea>
-  <p><button class="btn sm" data-avg="${sk}">حفظ الدرجات</button></p></details>`;
+  <textarea id="avg-${k}" rows="10" dir="rtl" style="width:100%;font:inherit;padding:12px">${escH(list.map(r=>`${r.name}، ${r.score}`).join("\n"))}</textarea>
+  <p><button class="btn sm" data-avg="${k}">حفظ الدرجات</button></p></details>`;
 }
 function bindAvg(){
   document.querySelectorAll("[data-avg]").forEach(b=>b.onclick=async()=>{
-    const sk=b.dataset.avg,{rows,bad}=parseAvg($("#avg-"+sk).value);
+    const k=b.dataset.avg,{rows,bad}=parseAvg($("#avg-"+k).value);
     if(bad.length){toast("راجعي هذا السطر: "+bad[0]);return}
     try{
       const FB=window.ATHMER_FB;
-      await FB.db.collection("users").doc(FB.auth.currentUser.uid).set({classAvg:{[sk]:rows}},{merge:true});
+      await FB.db.collection("users").doc(FB.auth.currentUser.uid).set({classAvg:{[k]:rows}},{merge:true});
       toast("حُفظت الدرجات");loadTeacher();
     }catch(e){toast("تعذّر الحفظ: "+(e.code||e.message))}
   });
@@ -1118,7 +1122,7 @@ async function loadTeacher(){
     const snap=await FB.db.collection("users").get();
     const rows=snap.docs.map(d=>({uid:d.id,...d.data()}));
     const avg=(rows.find(r=>r.uid===FB.auth.currentUser.uid)||{}).classAvg||{};
-    box.innerHTML=["chem10","env11"].map(sk=>tchTable(sk,rows)+avgBlock(sk,avg[sk]||[])).join("");
+    box.innerHTML=["chem10","env11"].map(sk=>tchTable(sk,rows)+SECTIONS[sk].map(sec=>{const k=avgKey(sk,sec);return avgBlock(sk,sec,avg[k]||avg[LEGACY[k]]||[])}).join("")).join("");
     bindAvg();
   }catch(e){box.innerHTML=`<p class="soft">تعذّر تحميل النتائج (${escH(e.code||e.message)}). تأكدي من قواعد Firestore.</p>`}
 }
