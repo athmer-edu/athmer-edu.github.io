@@ -1116,6 +1116,15 @@ function bindAvg(){
   });
 }
 let tchSec="chem10-4";
+/* تعرض الجداول ٥ طالبات، والزر يزيد ٥ */
+function pageRows(box){
+  box.querySelectorAll("table.tch").forEach(t=>{
+    const rows=[...t.tBodies[0].rows];if(rows.length<=5)return;
+    let n=5;const b=document.createElement("button");b.className="btn sm ghost";
+    const show=()=>{rows.forEach((r,i)=>r.hidden=i>=n);const left=rows.length-n;b.hidden=left<=0;b.textContent=`عرض المزيد (${left})`};
+    b.onclick=()=>{n+=5;show()};t.closest(".tbl").after(b);show();
+  });
+}
 async function loadTeacher(){
   const FB=window.ATHMER_FB, box=$("#tch"); if(!box)return;
   if(!isTeacher()){box.innerHTML='<p class="soft">هذه الصفحة للمعلمة فقط. سجّلي الدخول بحسابك المعتمد.</p>';return}
@@ -1129,7 +1138,7 @@ async function loadTeacher(){
       +tabs.map(t=>`<section data-panel="${t.k}">${avgBlock(t.sk,t.sec,avg[t.k]||avg[LEGACY[t.k]]||[])}${tchTable(t.sk,rows)}<p class="soft">جدول الوحدات يشمل كل طالبات ${SUBJECTS[t.sk].grade} المسجلات في المنصة.</p></section>`).join("");
     const show=()=>{box.querySelectorAll("[data-panel]").forEach(x=>x.hidden=x.dataset.panel!==tchSec);box.querySelectorAll("[data-sec]").forEach(x=>x.className="btn sm"+(x.dataset.sec===tchSec?"":" ghost"))};
     box.querySelectorAll("[data-sec]").forEach(x=>x.onclick=()=>{tchSec=x.dataset.sec;show()});show();
-    bindAvg();
+    bindAvg();pageRows(box);
   }catch(e){box.innerHTML=`<p class="soft">تعذّر تحميل النتائج (${escH(e.code||e.message)}). تأكدي من قواعد Firestore.</p>`}
 }
 function bind(r){
