@@ -586,6 +586,7 @@ select.no{border-color:var(--chem);box-shadow:0 0 0 1px var(--chem)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .branch .draw{stroke-dashoffset:0}.branch .fr{transform:none}
 }
+[data-panel="all11"] .tch th,[data-panel="all11"] .tch td{padding:3px 8px;font-size:14px}[data-panel="all11"] .tch-h{margin:8px 0 2px;font-size:17px}
 </style>
 </head>
 <body>
@@ -1133,9 +1134,10 @@ async function loadTeacher(){
     const rows=snap.docs.map(d=>({uid:d.id,...d.data()}));
     const avg=(rows.find(r=>r.uid===FB.auth.currentUser.uid)||{}).classAvg||{};
     const tabs=Object.entries(SECTIONS).flatMap(([sk,l])=>l.map(sec=>({sk,sec,k:avgKey(sk,sec)})));
-    if(!tabs.some(t=>t.k===tchSec))tchSec=tabs[0].k;
-    box.innerHTML=`<p style="display:flex;gap:8px;flex-wrap:wrap">${tabs.map(t=>`<button class="btn sm ghost" data-sec="${t.k}"><bdi>${t.sec}</bdi></button>`).join("")}</p>`
-      +tabs.map(t=>`<section data-panel="${t.k}">${avgBlock(t.sk,t.sec,avg[t.k]||avg[LEGACY[t.k]]||[])}${tchTable(t.sk,rows)}<p class="soft">جدول الوحدات يشمل كل طالبات ${SUBJECTS[t.sk].grade} المسجلات في المنصة.</p></section>`).join("");
+    if(tchSec!=="all11"&&!tabs.some(t=>t.k===tchSec))tchSec=tabs[0].k;
+    box.innerHTML=`<p style="display:flex;gap:8px;flex-wrap:wrap">${tabs.map(t=>`<button class="btn sm ghost" data-sec="${t.k}"><bdi>${t.sec}</bdi></button>`).join("")}<button class="btn sm ghost" data-sec="all11">كل الحادي عشر</button></p>`
+      +tabs.map(t=>`<section data-panel="${t.k}">${avgBlock(t.sk,t.sec,avg[t.k]||avg[LEGACY[t.k]]||[])}${tchTable(t.sk,rows)}<p class="soft">جدول الوحدات يشمل كل طالبات ${SUBJECTS[t.sk].grade} المسجلات في المنصة.</p></section>`).join("")
+      +`<section data-panel="all11">${SECTIONS.env11.map(sec=>{const k=avgKey("env11",sec),l=avg[k]||avg[LEGACY[k]]||[];return `<h2 class="tch-h">الصف <bdi>${sec}</bdi></h2><div class="tbl"><table class="tch"><tbody>${l.length?l.map(r=>`<tr><th>${escH(r.name)}</th><td>${escH(r.score)} من 10</td></tr>`).join(""):'<tr><td>لم تُرصد درجات بعد</td></tr>'}</tbody></table></div>`}).join("")}</section>`;
     const show=()=>{box.querySelectorAll("[data-panel]").forEach(x=>x.hidden=x.dataset.panel!==tchSec);box.querySelectorAll("[data-sec]").forEach(x=>x.className="btn sm"+(x.dataset.sec===tchSec?"":" ghost"))};
     box.querySelectorAll("[data-sec]").forEach(x=>x.onclick=()=>{tchSec=x.dataset.sec;show()});show();
     bindAvg();pageRows(box);
