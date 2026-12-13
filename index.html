@@ -1082,13 +1082,44 @@ function tchTable(sk,rows){
     :`<tr><td colspan="${s.units.length+1}">لا توجد بيانات بعد</td></tr>`;
   return `<h2 class="tch-h">${s.name}، ${s.grade}</h2><div class="tbl"><table class="tch"><thead><tr><th>الطالبة</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
+/* متوسط الحل الصفي: تدخله المعلمة يدويًا ويُحفظ في وثيقتها داخل users (لا يُكتب في ملفات الموقع) */
+function parseAvg(text){
+  const rows=[],bad=[];
+  text.split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const t=l.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,".");
+    const m=t.match(/^(.*?\S)[\s،,:\-]+(\d+(?:\.\d+)?)$/);
+    if(m&&+m[2]<=10)rows.push({name:m[1].replace(/[\s،,:\-]+$/,""),score:+m[2]});else bad.push(l);
+  });
+  return{rows,bad};
+}
+function avgBlock(sk,list){
+  const body=list.length?list.map(r=>`<tr><th>${escH(r.name)}</th><td>${escH(r.score)} من 10</td></tr>`).join(""):`<tr><td colspan="2">لم تُرصد درجات بعد</td></tr>`;
+  return `<h2 class="tch-h">متوسط الحل الصفي، ${SUBJECTS[sk].grade}</h2><p class="soft">رصد المعلمة من الحل داخل الصف.</p>
+  <div class="tbl"><table class="tch"><thead><tr><th>الطالبة</th><th>المتوسط</th></tr></thead><tbody>${body}</tbody></table></div>
+  <details><summary>إضافة أو تعديل الدرجات</summary><p class="soft">كل طالبة في سطر: الاسم ثم الدرجة من 10.</p>
+  <textarea id="avg-${sk}" rows="10" dir="rtl" style="width:100%;font:inherit;padding:12px">${escH(list.map(r=>`${r.name}، ${r.score}`).join("\n"))}</textarea>
+  <p><button class="btn sm" data-avg="${sk}">حفظ الدرجات</button></p></details>`;
+}
+function bindAvg(){
+  document.querySelectorAll("[data-avg]").forEach(b=>b.onclick=async()=>{
+    const sk=b.dataset.avg,{rows,bad}=parseAvg($("#avg-"+sk).value);
+    if(bad.length){toast("راجعي هذا السطر: "+bad[0]);return}
+    try{
+      const FB=window.ATHMER_FB;
+      await FB.db.collection("users").doc(FB.auth.currentUser.uid).set({classAvg:{[sk]:rows}},{merge:true});
+      toast("حُفظت الدرجات");loadTeacher();
+    }catch(e){toast("تعذّر الحفظ: "+(e.code||e.message))}
+  });
+}
 async function loadTeacher(){
   const FB=window.ATHMER_FB, box=$("#tch"); if(!box)return;
   if(!isTeacher()){box.innerHTML='<p class="soft">هذه الصفحة للمعلمة فقط. سجّلي الدخول بحسابك المعتمد.</p>';return}
   try{
     const snap=await FB.db.collection("users").get();
     const rows=snap.docs.map(d=>({uid:d.id,...d.data()}));
-    box.innerHTML=tchTable("chem10",rows)+tchTable("env11",rows);
+    const avg=(rows.find(r=>r.uid===FB.auth.currentUser.uid)||{}).classAvg||{};
+    box.innerHTML=["chem10","env11"].map(sk=>tchTable(sk,rows)+avgBlock(sk,avg[sk]||[])).join("");
+    bindAvg();
   }catch(e){box.innerHTML=`<p class="soft">تعذّر تحميل النتائج (${escH(e.code||e.message)}). تأكدي من قواعد Firestore.</p>`}
 }
 function bind(r){
